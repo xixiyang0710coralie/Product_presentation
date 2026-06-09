@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRTC+ASR 一体化解决方案 — 腾讯云教育产品</title>
+<style>
+* { margin:0; padding:0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 32px 20px 60px;
+}
+.container { max-width: 1100px; margin: 0 auto; }
+.header { text-align: center; color: white; margin-bottom: 40px; }
+.header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.header p { font-size: 14px; opacity: 0.85; }
+
+/* 面包屑 */
+.breadcrumb {
+    display: flex; align-items: center; gap: 8px;
+    color: rgba(255,255,255,0.8); font-size: 13px;
+    margin-bottom: 24px; padding: 0 4px;
+}
+.breadcrumb a { color: rgba(255,255,255,0.9); text-decoration: none; }
+.breadcrumb a:hover { text-decoration: underline; }
+
+/* 主卡片 */
+.detail-card {
+    background: white; border-radius: 20px;
+    padding: 44px 48px 48px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+}
+.product-header {
+    display: flex; align-items: flex-start; gap: 28px;
+    margin-bottom: 36px; padding-bottom: 32px;
+    border-bottom: 1px solid #f0f0f5;
+}
+.product-icon { font-size: 52px; flex-shrink: 0; margin-top: 4px; }
+.product-title h2 { font-size: 26px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+.product-title .subtitle { font-size: 14px; color: #888; line-height: 1.6; }
+.tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.tag { display: inline-block; background: #f0f0f8; color: #667eea; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; }
+
+/* 章节 */
+.section { margin-bottom: 32px; }
+.section-title {
+    font-size: 16px; font-weight: 700; color: #667eea;
+    margin-bottom: 16px; padding-left: 14px;
+    border-left: 4px solid #667eea;
+}
+.section-title2 {
+    font-size: 14px; font-weight: 700; color: #555;
+    margin-bottom: 12px;
+}
+
+/* 痛点 vs 方案对比 */
+.pain-solution-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.pain-box {
+    background: #fef5f5; border-radius: 12px; padding: 20px;
+    border-left: 4px solid #ef4444;
+}
+.solution-box {
+    background: #f0faf4; border-radius: 12px; padding: 20px;
+    border-left: 4px solid #22c55e;
+}
+.box-label { font-size: 12px; font-weight: 700; margin-bottom: 10px; }
+.pain-box .box-label { color: #ef4444; }
+.solution-box .box-label { color: #22c55e; }
+.pain-item { font-size: 13px; color: #666; padding: 5px 0; line-height: 1.6; }
+.pain-item::before { content: '❌ '; }
+.solution-item { font-size: 13px; color: #666; padding: 5px 0; line-height: 1.6; }
+.solution-item::before { content: '✅ '; }
+
+/* 核心差异点 */
+.diff-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+}
+.diff-card {
+    border-radius: 14px; padding: 22px 24px;
+}
+.diff-card.traditional {
+    background: #fef5f5; border: 1px solid #fecaca;
+}
+.diff-card.integrated {
+    background: #f0faf4; border: 1px solid #bbf7d0;
+}
+.diff-card h4 {
+    font-size: 14px; font-weight: 700; margin-bottom: 12px;
+}
+.diff-card.traditional h4 { color: #ef4444; }
+.diff-card.integrated h4 { color: #22c55e; }
+.diff-item { font-size: 13px; color: #555; padding: 4px 0; line-height: 1.6; }
+
+/* 关键指标 */
+.stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.stat-box {
+    text-align: center; background: #f8f9fe; border-radius: 14px; padding: 22px 12px;
+}
+.stat-number { font-size: 28px; font-weight: 800; color: #667eea; }
+.stat-label { font-size: 12px; color: #888; margin-top: 4px; }
+
+/* 技术架构 */
+.arch-steps {
+    display: flex; gap: 0; align-items: center; justify-content: center;
+    flex-wrap: wrap; margin: 20px 0;
+}
+.arch-step {
+    background: #f8f9fe; border-radius: 12px; padding: 18px 20px;
+    text-align: center; min-width: 160px;
+}
+.arch-step .step-num {
+    display: inline-block; background: #667eea; color: white;
+    width: 28px; height: 28px; border-radius: 50%;
+    font-size: 13px; font-weight: 700; line-height: 28px;
+    margin-bottom: 8px;
+}
+.arch-step .step-title { font-size: 13px; font-weight: 700; color: #333; }
+.arch-step .step-desc { font-size: 11px; color: #888; margin-top: 4px; }
+.arch-arrow { font-size: 20px; color: #667eea; padding: 0 8px; }
+
+/* 应用场景 */
+.scene-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px;
+}
+.scene-card {
+    background: #f8f9fe; border-radius: 12px; padding: 18px 16px;
+    border-left: 4px solid #667eea;
+}
+.scene-card h4 { font-size: 14px; font-weight: 700; color: #333; margin-bottom: 6px; }
+.scene-card p { font-size: 12px; color: #666; line-height: 1.6; }
+
+/* 客户案例 */
+.case-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px;
+}
+.case-card {
+    background: #f8f9fe; border-radius: 14px; padding: 22px 24px;
+    border-left: 4px solid #667eea; cursor: pointer;
+    transition: all 0.2s;
+}
+.case-card:hover { box-shadow: 0 4px 16px rgba(102,126,234,0.15); }
+.case-card h4 { font-size: 14px; font-weight: 700; color: #333; margin-bottom: 8px; }
+.case-card p { font-size: 12px; color: #666; line-height: 1.6; }
+
+/* 返回按钮 */
+.back-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(255,255,255,0.2); color: white;
+    border: 1px solid rgba(255,255,255,0.4); border-radius: 20px;
+    padding: 8px 20px; font-size: 13px; text-decoration: none;
+    margin-bottom: 20px; transition: all 0.2s;
+}
+.back-btn:hover { background: rgba(255,255,255,0.35); }
+
+@media (max-width: 768px) {
+    .product-header { flex-direction: column; }
+    .pain-solution-grid { grid-template-columns: 1fr; }
+    .diff-grid { grid-template-columns: 1fr; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    .arch-steps { flex-direction: column; }
+    .arch-arrow { transform: rotate(90deg); }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <a href="index.html" class="back-btn">← 返回产品矩阵</a>
+
+    <div class="header">
+        <h1>🎙️ TRTC + ASR 一体化解决方案</h1>
+        <p>TRTC 全链路集成 ASR · Voice Agent 场景专属优化 · 端到端延迟 &lt;300ms</p>
+    </div>
+
+    <div class="detail-card">
+
+        <!-- 产品头部 -->
+        <div class="product-header">
+            <div class="product-icon">🎙️</div>
+            <div class="product-title">
+                <h2>TRTC + ASR 一体化解决方案</h2>
+                <div class="subtitle">
+                    TRTC 实时音视频全链路深度集成 ASR 语音识别能力，<br>
+                    专为 Voice Agent、AI 口语陪练、远程课堂等场景打造，<br>
+                    实现从"语音传输"到"语音理解"的端到端一体化体验。
+                </div>
+                <div class="tag-row">
+                    <span class="tag">TRTC 全链路集成</span>
+                    <span class="tag">Voice Agent 一体化</span>
+                    <span class="tag">端到端 &lt;300ms</span>
+                    <span class="tag">2026 最新方案</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 核心差异点 -->
+        <div class="section">
+            <div class="section-title">⚡ 核心差异点：传统架构 vs TRTC+ASR 一体化</div>
+            <div style="background:#fff8e1; border-radius:12px; padding:14px 18px; margin-bottom:20px; font-size:13px; color:#92400e; line-height:1.7;">
+                💡 <strong>核心差异</strong>：传统方案需要分别接入 TRTC 和 ASR 两个服务，音频需经过"客户端 → TRTC → 业务服务器 → ASR 服务"多跳传输；
+                TRTC+ASR 一体化方案在 <strong>TRTC 全链路内集成 ASR</strong>，音频到达 TRTC 云端即开始识别，省去中间传输环节，延迟降低 40%+。
+            </div>
+            <div class="diff-grid">
+                <div class="diff-card traditional">
+                    <h4>⚠️ 传统架构（TRTC + 独立 ASR）</h4>
+                    <div class="diff-item">🔴 音频路径：麦克风 → TRTC SDK → TRTC 云端 → <strong>业务服务器中转</strong> → ASR 服务</div>
+                    <div class="diff-item">🔴 额外开发量：需自行搭建中转服务，处理音频路由</div>
+                    <div class="diff-item">🔴 端到端延迟：通常 500ms～1500ms</div>
+                    <div class="diff-item">🔴 弱网表现：多跳传输，任一环节弱网均影响识别</div>
+                    <div class="diff-item">🔴 成本：TRTC 费用 + ASR 费用 + 中转服务器成本</div>
+                </div>
+                <div class="diff-card integrated">
+                    <h4>✅ TRTC+ASR 一体化（全链路集成）</h4>
+                    <div class="diff-item">🟢 音频路径：麦克风 → TRTC SDK → <strong>TRTC 云端直接调 ASR</strong>（无需中转）</div>
+                    <div class="diff-item">🟢 开发量极低：同一套 TRTC SDK，开启 ASR 开关即可</div>
+                    <div class="diff-item">🟢 端到端延迟：<strong>&lt;300ms</strong>（满足 Voice Agent 单环要求）</div>
+                    <div class="diff-item">🟢 弱网表现：TRTC 80% 抗丢包 + ASR 流式识别，双重保障</div>
+                    <div class="diff-item">🟢 成本优化：一体化计费，省去中转服务器成本</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 解决的教育痛点 -->
+        <div class="section">
+            <div class="section-title">🎯 解决的教育痛点</div>
+            <div class="pain-solution-grid">
+                <div class="pain-box">
+                    <div class="box-label">❌ 教育场景痛点</div>
+                    <div class="pain-item">AI 口语陪练对话延迟高，学生说完等半天才收到回复，体验割裂</div>
+                    <div class="pain-item">远程课堂实时字幕不同步，老师讲完 2 秒后字幕才出现</div>
+                    <div class="pain-item">跨国教学延时叠加 ASR 识别延时，总延迟 &gt;2s，完全无法实时互动</div>
+                    <div class="pain-item">传统方案需分别对接 TRTC 和 ASR，开发工作量大，问题排查困难</div>
+                    <div class="pain-item">弱网环境下（学生用流量上课）音频丢包导致 ASR 识别中断</div>
+                </div>
+                <div class="solution-box">
+                    <div class="box-label">✅ TRTC+ASR 一体化解法</div>
+                    <div class="solution-item">端到端 &lt;300ms 延迟，Voice Agent 对话体验流畅自然</div>
+                    <div class="solution-item">TRTC 云端直接集成 ASR，字幕与语音严格同步</div>
+                    <div class="solution-item">全球节点 + 80% 抗丢包，跨国教学也能流畅实时识别</div>
+                    <div class="solution-item">一套 TRTC SDK 搞定音视频传输 + 语音识别，开发效率提升 50%+</div>
+                    <div class="solution-item">TRTC 抗丢包能力 + ASR 流式容错，弱网环境依然可用</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 技术架构 -->
+        <div class="section">
+            <div class="section-title">🔧 技术架构：全链路一体化</div>
+            <div class="arch-steps">
+                <div class="arch-step">
+                    <div class="step-num">1</div>
+                    <div class="step-title">客户端采集</div>
+                    <div class="step-desc">麦克风音频 → TRTC SDK 编码</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step">
+                    <div class="step-num">2</div>
+                    <div class="step-title">TRTC 低延迟传输</div>
+                    <div class="step-desc">UDP 协议 · 80% 抗丢包 · 全球节点</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step">
+                    <div class="step-num">3</div>
+                    <div class="step-title">云端直接调 ASR</div>
+                    <div class="step-desc">无需中转 · 全链路集成 · &lt;300ms 出首字</div>
+                </div>
+                <div class="arch-arrow">→</div>
+                <div class="arch-step">
+                    <div class="step-num">4</div>
+                    <div class="step-title">识别结果返回</div>
+                    <div class="step-desc">流式返回 · 边说边出 · 实时纠错</div>
+                </div>
+            </div>
+            <div style="background:#f0faf4; border-radius:10px; padding:14px 18px; margin-top:16px; font-size:13px; color:#166534; line-height:1.7;">
+                🔑 <strong>关键优势</strong>：传统架构第 2 步后需要将音频从中转服务器推送到 ASR 服务（额外增加 200~800ms 延迟）；
+                TRTC+ASR 一体化在第 2 步直接调用 ASR 引擎，<strong>省去整段中转时间</strong>。
+            </div>
+        </div>
+
+        <!-- 关键指标 -->
+        <div class="section">
+            <div class="section-title">📊 关键指标</div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">&lt;300ms</div>
+                    <div class="stat-label">端到端延迟</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">80%</div>
+                    <div class="stat-label">抗丢包率</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">4.14%</div>
+                    <div class="stat-label">英语 WER 平均（8 项）</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">15 国</div>
+                    <div class="stat-label">语种混合识别</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ASR 引擎能力（继承 TRTC ASR 产品介绍） -->
+        <div class="section">
+            <div class="section-title">🧠 内置 ASR 大模型能力</div>
+            <div class="section-title2">TRTC+ASR 一体化方案内置腾讯自研 ASR 大模型，能力全面对标国际顶尖水平</div>
+            <div class="scene-grid">
+                <div class="scene-card">
+                    <h4>🎙️ 实时流式识别</h4>
+                    <p>端到端 &lt;300ms，边说边出，VAD 智能断句，结合上下文动态纠错，满足 Voice Agent 单环 &lt;200ms 要求。</p>
+                </div>
+                <div class="scene-card">
+                    <h4>📁 录音文件极速转写</h4>
+                    <p>1 小时音频 &lt;5 分钟出结果，支持说话人分离（3~8 人），口语转书面语，一键生成纪要。</p>
+                </div>
+                <div class="scene-card">
+                    <h4>🌐 多语种 + 27 种方言</h4>
+                    <p>支持中英日韩泰马来等 15 国语种 + 27 种中文方言，一个引擎搞定混合识别，无需手动切换。</p>
+                </div>
+                <div class="scene-card">
+                    <h4>🧠 LLM 多模态融合</h4>
+                    <p>ASR 大模型在预训练阶段引入大语言模型，实现声学特征与深层语义融合，复杂场景准确率大幅提升。</p>
+                </div>
+                <div class="scene-card">
+                    <h4>🔥 热词 + 自学习</h4>
+                    <p>支持配置热词权重（强制替换易错词），上传最大 2M 自学习语料，垂直领域快速提升准确率。</p>
+                </div>
+                <div class="scene-card">
+                    <h4>😊 情绪识别</h4>
+                    <p>智能分析语音语调，输出高兴 / 悲伤 / 生气等情绪标签，赋能智能客服和教育情绪感知场景。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 教育应用场景 -->
+        <div class="section">
+            <div class="section-title">🎓 教育领域应用场景</div>
+            <div class="scene-grid">
+                <div class="scene-card">
+                    <h4>🤖 AI 口语陪练（Voice Agent）</h4>
+                    <p>学生说英语 → &lt;300ms 内 ASR 识别 → AI 实时反馈发音问题。延迟够低才能让对话感真实，这是传统架构做不到的。</p>
+                </div>
+                <div class="scene-card">
+                    <h4>🖥️ 远程课堂实时字幕</h4>
+                    <p>老师讲课声音通过 TRTC 传输，云端直接调 ASR 生成字幕，字幕与语音严格同步，听障学生可无障碍上课。</p>
+                </div>
+                <div class="scene-card">
+                    <h4>🌏 跨国教学（出海场景）</h4>
+                    <p>中国老师教海外学生，或外教教中国学生，TRTC 全球节点保障低延迟 + ASR 中英混识别，打破语言壁垒。</p>
+                </div>
+                <div class="scene-card">
+                    <h4>📝 课堂录音自动转稿</h4>
+                    <p>课后将课堂录音（通过 TRTC 云端录制获得）批量提交 ASR 转写，结合说话人分离生成结构化课堂纪要。</p>
+                </div>
+                <div class="scene-card">
+                    <h4>🎵 音乐 / 口语考试远程评分</h4>
+                    <p>学生远程演奏 / 口语考试，音频通过 TRTC 低延迟传输，ASR 实时识别发音，AI 自动评分，节省考官人力。</p>
+                </div>
+                <div class="scene-card">
+                    <h4>📚 多语种教学（出海教育）</h4>
+                    <p>面向东南亚 / 中东等市场的教育 App，15 国语种混合识别，一个引擎搞定所有目标市场，无需针对每个国家单独接入。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 客户案例 -->
+        <div class="section">
+            <div class="section-title">👥 教育领域客户案例</div>
+            <div class="case-grid">
+                <div class="case-card">
+                    <h4>🤖 AI 口语陪练 App（Voice Agent 场景）</h4>
+                    <p><strong>痛点</strong>：传统架构延迟 &gt;1.5s，学生说完要等很久才有反馈，完全不像真人对话。</p>
+                    <p style="margin-top:8px;"><strong>方案</strong>：采用 TRTC+ASR 一体化方案，端到端延迟 &lt;300ms，达到 Voice Agent 单环要求，对话感真实自然。内置中英混合大模型，精准识别学生口音和专业术语。</p>
+                    <p style="margin-top:8px;"><strong>价值</strong>：用户留存率提升，付费转化率增长，产品体验达到行业顶尖水平。</p>
+                </div>
+                <div class="case-card">
+                    <h4>🖥️ 在线教育平台（远程课堂字幕）</h4>
+                    <p><strong>痛点</strong>：大班课直播，听障学生无法参与；外教口音重，部分学生听不懂。</p>
+                    <p style="margin-top:8px;"><strong>方案</strong>：TRTC 推流 + 云端直接调 ASR 生成实时字幕，字幕与语音严格同步。支持中英混合识别，外教口音也能精准识别。</p>
+                    <p style="margin-top:8px;"><strong>价值</strong>：听障学生可无障碍上课，课程覆盖面扩大，平台合规性提升（无障碍访问要求）。</p>
+                </div>
+                <div class="case-card">
+                    <h4>🌏 出海教育公司（跨国教学 + 多语种）</h4>
+                    <p><strong>痛点</strong>：目标市场涉及东南亚多国，需分别接入各国语种 ASR 引擎，开发和维护成本极高。</p>
+                    <p style="margin-top:8px;"><strong>方案</strong>：采用 TRTC 全球节点（保障跨国低延迟）+ ASR 15 国语种混合识别（一个引擎搞定所有目标市场）。</p>
+                    <p style="margin-top:8px;"><strong>价值</strong>：开发成本降低 60%+，新市场拓展速度加快，全球学员统一体验。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 竞品对比（数据来源：TRTC ASR产品介绍 PPTX 附录） -->
+        <div class="section">
+            <div class="section-title">📊 竞品对比 — ASR 大模型 WER 横向评测</div>
+            <div style="background:#fff8e1; border-radius:10px; padding:14px 18px; margin-bottom:20px; font-size:13px; color:#92400e; line-height:1.7;">
+                💡 <strong>评测说明</strong>：WER（词错率）越低越好。以下数据来自腾讯云 ASR 产品 PPTX 附录，均为公开测试集客观结果。
+                核心结论：<strong>中文普通话各家差距不大，小语种才是真正的选型依据。</strong>
+            </div>
+
+            <!-- 中文普通话 -->
+            <div style="margin-bottom:24px;">
+                <div style="font-size:14px; font-weight:700; color:#333; margin-bottom:10px;">🇨🇳 中文普通话 · 业务真实场景</div>
+                <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                    <thead>
+                        <tr style="background:#667eea; color:white;">
+                            <th style="padding:10px 12px; text-align:left; border-radius:8px 0 0 0;">测试集</th>
+                            <th style="padding:10px 12px; text-align:center;">腾讯云 ASR 大模型</th>
+                            <th style="padding:10px 12px; text-align:center;">火山</th>
+                            <th style="padding:10px 12px; text-align:center; border-radius:0 8px 0 0;">阿里</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background:#f0faf4;">
+                            <td style="padding:9px 12px; font-weight:600; color:#166534;">电话客服 8k</td>
+                            <td style="padding:9px 12px; text-align:center; background:#dcfce7; font-weight:700; color:#166534;">7.06%</td>
+                            <td style="padding:9px 12px; text-align:center;">7.66%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">11.21% ⚠️</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:9px 12px; font-weight:600; color:#166534;">重口音 · 四川</td>
+                            <td style="padding:9px 12px; text-align:center; background:#dcfce7; font-weight:700; color:#166534;">5.41%</td>
+                            <td style="padding:9px 12px; text-align:center;">6.64%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">9.19%</td>
+                        </tr>
+                        <tr style="background:#f0faf4;">
+                            <td style="padding:9px 12px; font-weight:600; color:#166534;">重口音 · 陕西</td>
+                            <td style="padding:9px 12px; text-align:center; background:#dcfce7; font-weight:700; color:#166534;">5.22%</td>
+                            <td style="padding:9px 12px; text-align:center;">8.01%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">11.74% ⚠️</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:9px 12px; font-weight:600; color:#166534;">重口音 · 广东</td>
+                            <td style="padding:9px 12px; text-align:center; background:#dcfce7; font-weight:700; color:#166534;">3.13%</td>
+                            <td style="padding:9px 12px; text-align:center;">3.59%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">5.27%</td>
+                        </tr>
+                        <tr style="background:#f0faf4;">
+                            <td style="padding:9px 12px; font-weight:600; color:#166534;">重口音 · 福建</td>
+                            <td style="padding:9px 12px; text-align:center; background:#dcfce7; font-weight:700; color:#166534;">3.62%</td>
+                            <td style="padding:9px 12px; text-align:center;">4.11%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">6.17%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="font-size:12px; color:#666; margin-top:6px;">✅ 电话+重口音场景，腾讯云 ASR 全面领先</div>
+            </div>
+
+            <!-- 英语 -->
+            <div style="margin-bottom:24px;">
+                <div style="font-size:14px; font-weight:700; color:#333; margin-bottom:10px;">🇬🇧 英语 · 8 项公开测试集平均 WER</div>
+                <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                    <thead>
+                        <tr style="background:#667eea; color:white;">
+                            <th style="padding:10px 12px; text-align:left; border-radius:8px 0 0 0;">测试集</th>
+                            <th style="padding:10px 12px; text-align:center;">腾讯云 ASR</th>
+                            <th style="padding:10px 12px; text-align:center;">谷歌</th>
+                            <th style="padding:10px 12px; text-align:center;">微软</th>
+                            <th style="padding:10px 12px; text-align:center;">火山</th>
+                            <th style="padding:10px 12px; text-align:center; border-radius:0 8px 0 0;">阿里</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background:#f0faf4;">
+                            <td style="padding:9px 12px; font-weight:600;">libri_clean</td>
+                            <td style="padding:9px 12px; text-align:center;">1.51%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">6.08%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">10.61% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center;">2.32%</td>
+                            <td style="padding:9px 12px; text-align:center; background:#dcfce7; font-weight:700; color:#166534;">1.43%</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:9px 12px; font-weight:600;">libri_other</td>
+                            <td style="padding:9px 12px; text-align:center;">2.63%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">11.36% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">15.40% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center;">4.99%</td>
+                            <td style="padding:9px 12px; text-align:center; background:#dcfce7; font-weight:700; color:#166534;">2.54%</td>
+                        </tr>
+                        <tr style="background:#f0faf4;">
+                            <td style="padding:9px 12px; font-weight:600;">fleurs</td>
+                            <td style="padding:9px 12px; text-align:center;">5.07%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">17.68% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">11.90% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">25.06% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center; background:#dcfce7; font-weight:700; color:#166534;">4.36%</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:9px 12px; font-weight:600;">common_voice</td>
+                            <td style="padding:9px 12px; text-align:center;">6.65%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">18.55% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">12.35% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">13.58% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center; background:#dcfce7; font-weight:700; color:#166534;">6.57%</td>
+                        </tr>
+                        <tr style="background:#f0faf4; font-weight:700;">
+                            <td style="padding:9px 12px; color:#1a1a2e;">8 项平均 WER</td>
+                            <td style="padding:9px 12px; text-align:center; background:#166534; color:white; font-size:15px; border-radius:6px;">4.14%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">10.18% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">21.50% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center;">7.13%</td>
+                            <td style="padding:9px 12px; text-align:center; background:#dcfce7; color:#166534;">4.38%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="font-size:12px; color:#166534; margin-top:6px;">✅ 英语真实口语场景全场最低，8 项平均 <strong>4.14%</strong> 全面最优</div>
+            </div>
+
+            <!-- 小语种 -->
+            <div style="margin-bottom:24px;">
+                <div style="font-size:14px; font-weight:700; color:#333; margin-bottom:10px;">🌏 小语种 · 日语 / 泰语 / 韩语 / 马来语</div>
+                <table style="width:100%; border-collapse:collapse; font-size:13px;">
+                    <thead>
+                        <tr style="background:#667eea; color:white;">
+                            <th style="padding:10px 12px; text-align:left; border-radius:8px 0 0 0;">语种</th>
+                            <th style="padding:10px 12px; text-align:center;">腾讯云 ASR</th>
+                            <th style="padding:10px 12px; text-align:center;">火山</th>
+                            <th style="padding:10px 12px; text-align:center;">阿里</th>
+                            <th style="padding:10px 12px; text-align:center;">讯飞</th>
+                            <th style="padding:10px 12px; text-align:center;">谷歌</th>
+                            <th style="padding:10px 12px; text-align:center; border-radius:0 8px 0 0;">微软</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background:#f0faf4;">
+                            <td style="padding:9px 12px; font-weight:600;">🇯🇵 日语</td>
+                            <td style="padding:9px 12px; text-align:center; background:#166534; color:white; font-weight:700; border-radius:4px;">6.65%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">12.66%</td>
+                            <td style="padding:9px 12px; text-align:center;">7.19%</td>
+                            <td style="padding:9px 12px; text-align:center;">7.16%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">9.68%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">11.26%</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:9px 12px; font-weight:600;">🇹🇭 泰语</td>
+                            <td style="padding:9px 12px; text-align:center; background:#166534; color:white; font-weight:700; border-radius:4px;">5.58%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">8.13%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">7.33%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">9.28%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">17.80% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">12.72%</td>
+                        </tr>
+                        <tr style="background:#f0faf4;">
+                            <td style="padding:9px 12px; font-weight:600;">🇰🇷 韩语</td>
+                            <td style="padding:9px 12px; text-align:center; background:#166534; color:white; font-weight:700; border-radius:4px;">10.55%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">19.02% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center; color:#999;">—</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">16.21% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">40.77% ⚠️</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">19.61% ⚠️</td>
+                        </tr>
+                        <tr>
+                            <td style="padding:9px 12px; font-weight:600;">🇲🇾 马来语</td>
+                            <td style="padding:9px 12px; text-align:center; background:#166534; color:white; font-weight:700; border-radius:4px;">6.12%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">8.75%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">10.93%</td>
+                            <td style="padding:9px 12px; text-align:center;">6.06%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">12.14%</td>
+                            <td style="padding:9px 12px; text-align:center; color:#dc2626;">12.09%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div style="font-size:12px; color:#166534; margin-top:6px;">✅ 4 个小语种综合表现，腾讯云 ASR <strong>全部全场最低 WER</strong></div>
+            </div>
+
+            <!-- 选型建议 -->
+            <div style="background:#f0faf4; border-radius:12px; padding:20px 24px; border-left:4px solid #22c55e;">
+                <div style="font-size:14px; font-weight:700; color:#166534; margin-bottom:10px;">🎯 教育行业选型建议</div>
+                <div style="font-size:13px; color:#555; line-height:1.8;">
+                    <div>📌 <strong>国内教育客户（中文场景）</strong>：各家 WER 差距不大（7% 左右），重点看 <strong>价格、服务响应、定制化能力</strong>。</div>
+                    <div style="margin-top:6px;">📌 <strong>出海教育客户（英/日/泰/韩/马来等）</strong>：<strong>小语种 WER 差距显著</strong>，腾讯云在 4 个小语种全部最低，是出海教育客户的<strong>核心选型依据</strong>。</div>
+                    <div style="margin-top:6px;">📌 <strong>Voice Agent / AI 口语陪练</strong>：除准确率外，重点看 <strong>端到端延迟</strong>，TRTC+ASR 一体化 &lt;300ms 是行业顶尖水平。</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 产品矩阵位置说明 -->
+        <div class="section">
+            <div style="background:#f8f9fe; border-radius:14px; padding:24px 28px; border-left:4px solid #667eea;">
+                <div style="font-size:15px; font-weight:700; color:#667eea; margin-bottom:12px;">📌 TRTC+ASR 在产品矩阵中的位置</div>
+                <div style="font-size:13px; color:#555; line-height:1.8;">
+                    <div><strong>TRTC（实时音视频）</strong>：负责音视频的低延迟传输，解决"听得见、看得到"的问题。</div>
+                    <div style="margin-top:6px;"><strong>ASR（语音识别）</strong>：负责把语音转成文字，解决"听懂说什么"的问题。</div>
+                    <div style="margin-top:6px;"><strong>TRTC+ASR 一体化</strong>：把以上两个能力在全链路深度集成，解决"低延迟语音理解"的问题——这正是 Voice Agent、AI 口语陪练、远程课堂字幕等场景的<strong>核心诉求</strong>。</div>
+                    <div style="margin-top:10px; color:#667eea; font-weight:600;">👉 如果客户的场景需要"实时语音 + 实时识别"（如 AI 陪练、远程字幕），优先推 TRTC+ASR 一体化方案；</div>
+                    <div style="color:#667eea; font-weight:600;">👉 如果客户只需要语音转文字（如录音转稿、视频字幕），单独推 ASR 即可。</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

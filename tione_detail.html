@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TI-One 功能详情</title>
+<style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body { font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }
+    .header { background: linear-gradient(135deg, #fee140 0%, #ffd89b 100%); color: #333; padding: 40px 20px; }
+    .header-inner { max-width: 1100px; margin: 0 auto; }
+    .back-link { color: rgba(0,0,0,0.5); font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 16px; }
+    .back-link:hover { color: #333; }
+    .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .header .subtitle { font-size: 14px; opacity: 0.7; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+
+    .section { background: white; border-radius: 12px; padding: 28px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .section-title { font-size: 16px; font-weight: 700; color: #1a1a2e; margin-bottom: 16px; padding-left: 12px; border-left: 4px solid #fee140; }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .feature-item { background: #fef9e7; border-radius: 8px; padding: 14px; border-left: 3px solid #fee140; }
+    .feature-name { font-size: 13px; font-weight: 700; color: #333; margin-bottom: 4px; }
+    .feature-desc { font-size: 12px; color: #666; line-height: 1.5; }
+
+    .scene-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .scene-tag { background: #fef9e7; color: #b8860b; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 500; }
+
+    .edu-case { background: #fef9e7; border-radius: 10px; padding: 16px; margin-top: 12px; border-left: 3px solid #fee140; }
+    .edu-case-title { font-size: 13px; font-weight: 700; color: #b8860b; margin-bottom: 8px; }
+    .edu-case-text { font-size: 12px; color: #666; line-height: 1.7; }
+
+    .module-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .module-nav-btn { padding: 6px 14px; border-radius: 20px; border: 1px solid #ddd; background: white; font-size: 12px; cursor: pointer; color: #555; transition: all 0.2s; }
+    .module-nav-btn:hover, .module-nav-btn.active { background: #fee140; color: #333; border-color: #fee140; font-weight: 600; }
+
+    .hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-inner">
+        <a class="back-link" href="tione.html">← 返回 TI-One 功能列表</a>
+        <h1 id="page-title">功能详情</h1>
+        <div class="subtitle" id="page-subtitle">加载中...</div>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- 模块导航 -->
+    <div class="module-nav" id="module-nav"></div>
+
+    <!-- 自动学习 AutoML -->
+    <div class="section module-content hidden" id="content-automl">
+        <div class="section-title">🤖 自动学习（AutoML）— 详细内容</div>
+        <p style="font-size:14px; color:#555; line-height:1.8; margin-bottom:16px;">
+            <strong>自动学习（AutoML）</strong>让非AI专业人员也能训练高质量模型。无需编写代码，只需上传标注数据，系统自动完成特征工程、模型选择、超参数调优，输出最优模型。
+        </p>
+        <div class="section-title" style="font-size:14px; color:#888;">核心功能</div>
+        <div class="feature-grid">
+            <div class="feature-item"><div class="feature-name">🖱️ 零代码建模</div><div class="feature-desc">图形化界面，教师也能操作，上传数据 → 选择场景 → 自动训练，3步完成模型开发</div></div>
+            <div class="feature-item"><div class="feature-name">🎯 自动超参调优</div><div class="feature-desc">自动搜索最优超参数组合，无需手动调参，模型效果提升10-30%</div></div>
+            <div class="feature-item"><div class="feature-name">📚 教育场景模板</div><div class="feature-desc">预置作文批改、作业分类、学生情绪识别等教育场景算法模板，开箱即用</div></div>
+            <div class="feature-item"><div class="feature-name">📊 自动模型评估</div><div class="feature-desc">自动生成模型评估报告（准确率、召回率、F1值），帮助教师理解模型效果</div></div>
+        </div>
+        <div class="section-title" style="font-size:14px; color:#888; margin-top:16px;">教育应用场景</div>
+        <div class="scene-tags">
+            <span class="scene-tag">AI作文自动批改</span>
+            <span class="scene-tag">作业图像分类</span>
+            <span class="scene-tag">学生情绪识别</span>
+            <span class="scene-tag">知识点自动标注</span>
+            <span class="scene-tag">学员流失预警</span>
+        </div>
+        <div class="edu-case">
+            <div class="edu-case-title">🏫 教育客户案例</div>
+            <div class="edu-case-text">
+                <strong>某K12教育机构</strong>：使用AutoML训练"作文自动批改模型"，无需AI工程师，2周内完成模型训练和部署，作批改效率提升90%，教师工作量减少70%，家长满意度提升40%。
+            </div>
+        </div>
+    </div>
+
+    <!-- 数据中心 -->
+    <div class="section module-content hidden" id="content-datacenter">
+        <div class="section-title">🗄️ 数据中心 — 详细内容</div>
+        <p style="font-size:14px; color:#555; line-height:1.8; margin-bottom:16px;">
+            <strong>数据中心</strong>提供统一的数据管理能力，支持数据集上传、标注、版本管理、数据共享。内置教育行业标注模板，大幅降低数据准备成本。
+        </p>
+        <div class="section-title" style="font-size:14px; color:#888;">核心功能</div>
+        <div class="feature-grid">
+            <div class="feature-item"><div class="feature-name">🏷️ 数据标注</div><div class="feature-desc">支持图像标注、文本标注、语音标注，内置教育场景标注模板（作业图像、作文文本、课堂录音）</div></div>
+            <div class="feature-item"><div class="feature-name">📂 数据集版本管理</div><div class="feature-desc">自动记录每次数据变更，支持版本回滚，确保模型训练可复现</div></div>
+            <div class="feature-item"><div class="feature-name">🔀 数据共享与权限</div><div class="feature-desc">支持数据集共享、协作标注，细粒度权限控制，保障教育数据隐私合规</div></div>
+            <div class="feature-item"><div class="feature-name">📊 数据质量分析</div><div class="feature-desc">自动检测标注不一致、数据缺失、类别不平衡等问题，提升模型训练质量</div></div>
+        </div>
+        <div class="section-title" style="font-size:14px; color:#888; margin-top:16px;">教育应用场景</div>
+        <div class="scene-tags">
+            <span class="scene-tag">教育数据集标注</span>
+            <span class="scene-tag">多教师协作标注</span>
+            <span class="scene-tag">学生数据隐私管理</span>
+            <span class="scene-tag">训练数据版本追踪</span>
+        </div>
+    </div>
+
+    <!-- 任务式建模 -->
+    <div class="section module-content hidden" id="content-modeling">
+        <div class="section-title">🧪 任务式建模 — 详细内容</div>
+        <p style="font-size:14px; color:#555; line-height:1.8; margin-bottom:16px;">
+            <strong>任务式建模</strong>通过可视化拖拽方式构建AI训练流程，支持自定义算法接入、预置教育场景算法模板。降低AI开发门槛，让教育工作者也能参与模型设计。
+        </p>
+        <div class="section-title" style="font-size:14px; color:#888;">核心功能</div>
+        <div class="feature-grid">
+            <div class="feature-item"><div class="feature-name">🎨 可视化拖拽建模</div><div class="feature-desc">拖拽式组装训练流程（数据接入→预处理→训练→评估→部署），无需写代码</div></div>
+            <div class="feature-item"><div class="feature-name">📚 教育算法模板</div><div class="feature-desc">预置10+教育场景算法模板：知识图谱构建、智能出题、错题分析、学习路径推荐</div></div>
+            <div class="feature-item"><div class="feature-name">🔌 自定义算法接入</div><div class="feature-desc">支持用户上传自定义算法脚本（PyTorch/TensorFlow），无缝集成到训练流程</div></div>
+            <div class="feature-item"><div class="feature-name">⚡ 分布式训练支持</div><div class="feature-desc">自动分配多GPU/TPU资源，支持千卡级分布式训练，大模型训练无压力</div></div>
+        </div>
+        <div class="section-title" style="font-size:14px; color:#888; margin-top:16px;">教育应用场景</div>
+        <div class="scene-tags">
+            <span class="scene-tag">知识图谱自动构建</span>
+            <span class="scene-tag">智能出题模型训练</span>
+            <span class="scene-tag">错题模式识别</span>
+            <span class="scene-tag">个性化学习路径</span>
+            <span class="scene-tag">教育大模型微调</span>
+        </div>
+    </div>
+
+    <!-- Notebook -->
+    <div class="section module-content hidden" id="content-notebook">
+        <div class="section-title">📓 交互式建模（Notebook）— 详细内容</div>
+        <p style="font-size:14px; color:#555; line-height:1.8; margin-bottom:16px;">
+            <strong>交互式建模（Notebook）</strong>提供完整的Jupyter Notebook开发环境，预置PyTorch/TensorFlow等主流框架，支持GPU/TPU算力按需调度，满足专业AI研究开发需求。
+        </p>
+        <div class="section-title" style="font-size:14px; color:#888;">核心功能</div>
+        <div class="feature-grid">
+            <div class="feature-item"><div class="feature-name">📓 Jupyter Notebook</div><div class="feature-desc">完整Notebook开发环境，支持代码、公式、可视化图表混合编辑，适合AI教学和实验记录</div></div>
+            <div class="feature-item"><div class="feature-name">⚡ GPU/TPU按需调度</div><div class="feature-desc">秒级申请GPU算力，用多少付多少，训练完自动释放，成本降低50%+</div></div>
+            <div class="feature-item"><div class="feature-name">📚 预置深度学习框架</div><div class="feature-desc">PyTorch、TensorFlow、MXNet等主流框架开箱即用，无需环境配置</div></div>
+            <div class="feature-item"><div class="feature-name">🤗 HuggingFace集成</div><div class="feature-desc">一键加载HugggingFace预训练模型，支持教育大模型（BERT、GPT）快速微调</div></div>
+        </div>
+        <div class="section-title" style="font-size:14px; color:#888; margin-top:16px;">教育应用场景</div>
+        <div class="scene-tags">
+            <span class="scene-tag">教育大模型微调</span>
+            <span class="scene-tag">AI教学实验记录</span>
+            <span class="scene-tag">学生算力按需使用</span>
+            <span class="scene-tag">NLP教育模型研发</span>
+        </div>
+    </div>
+
+    <!-- 模型管理 -->
+    <div class="section module-content hidden" id="content-modelmgmt">
+        <div class="section-title">🗂️ 模型管理 — 详细内容</div>
+        <p style="font-size:14px; color:#555; line-height:1.8; margin-bottom:16px;">
+            <strong>模型管理</strong>提供模型全生命周期管理能力，支持模型版本管理、模型评估对比、模型转换（适配不同推理框架），让教育AI模型可追溯、可管理、可复用。
+        </p>
+        <div class="section-title" style="font-size:14px; color:#888;">核心功能</div>
+        <div class="feature-grid">
+            <div class="feature-item"><div class="feature-name">📚 模型版本管理</div><div class="feature-desc">自动记录每次训练产生的模型版本，支持版本对比、版本回滚，模型演化可追溯</div></div>
+            <div class="feature-item"><div class="feature-name">📊 模型评估对比</div><div class="feature-desc">自动生成多版本模型评估报告，可视化对比准确率和损失曲线，帮助选择最优模型</div></div>
+            <div class="feature-item"><div class="feature-name">🔄 模型转换</div><div class="feature-desc">支持ONNX、TensorRT、TFLite等格式转换，适配云端/移动端/边缘端不同推理框架</div></div>
+            <div class="feature-item"><div class="feature-name">🔒 模型权限管理</div><div class="feature-desc">细粒度模型访问控制，支持模型共享、协作开发，保障教育AI模型资产安全</div></div>
+        </div>
+    </div>
+
+    <!-- TI-ACC -->
+    <div class="section module-content hidden" id="content-tiacc">
+        <div class="section-title">⚡ TI-ACC 训练加速 — 详细内容</div>
+        <p style="font-size:14px; color:#555; line-height:1.8; margin-bottom:16px;">
+            <strong>TI-ACC</strong>是腾讯自研的AI训练加速引擎，支持混合精度训练、梯度累积、分布式训练加速，训练速度提升2-3倍，同等效果下算力成本降低50%+。
+        </p>
+        <div class="section-title" style="font-size:14px; color:#888;">核心功能</div>
+        <div class="feature-grid">
+            <div class="feature-item"><div class="feature-name">⚡ 混合精度训练</div><div class="feature-desc">自动使用FP16/FP32混合精度，训练速度提升2倍，显存占用降低50%，模型效果几乎无损</div></div>
+            <div class="feature-item"><div class="feature-name">📦 梯度累积</div><div class="feature-desc">模拟大batch size训练效果，在小显存GPU上也能训练大模型，降低硬件门槛</div></div>
+            <div class="feature-item"><div class="feature-name">🌐 分布式训练加速</div><div class="feature-desc">支持数据并行、模型并行、流水线并行，千卡级分布式训练线性加速比>0.9</div></div>
+            <div class="feature-item"><div class="feature-name">📊 训练性能分析</div><div class="feature-desc">自动分析训练瓶颈（数据加载/前向/反向），给出优化建议，训练效率提升30%+</div></div>
+        </div>
+        <div class="edu-case">
+            <div class="edu-case-title">🏫 教育客户案例</div>
+            <div class="edu-case-text">
+                <strong>某教育大模型公司</strong>：使用TI-ACC训练教育领域大模型（10B参数），训练时间从14天缩短至5天，GPU成本降低60%，模型效果（准确率）提升2.3%。
+            </div>
+        </div>
+    </div>
+
+    <!-- 模型服务 -->
+    <div class="section module-content hidden" id="content-serving">
+        <div class="section-title">🚀 模型服务（Serving）— 详细内容</div>
+        <p style="font-size:14px; color:#555; line-height:1.8; margin-bottom:16px;">
+            <strong>模型服务（Serving）</strong>将训练好的模型一键部署为HTTP API服务，支持自动扩缩容、灰度发布、流量监控，让AI模型快速上线为可用的教育产品功能。
+        </p>
+        <div class="section-title" style="font-size:14px; color:#888;">核心功能</div>
+        <div class="feature-grid">
+            <div class="feature-item"><div class="feature-name">🚀 一键部署</div><div class="feature-desc">选择模型 → 配置算力 → 一键发布，3步将模型变为HTTP API，无需写部署脚本</div></div>
+            <div class="feature-item"><div class="feature-name">📈 自动扩缩容</div><div class="feature-desc">根据API调用量自动增减实例，高峰期不宕机，低谷期不浪费算力，成本优化40%+</div></div>
+            <div class="feature-item"><div class="feature-name">🎯 灰度发布</div><div class="feature-desc">支持新模型灰度上线（1% → 10% → 100%），降低模型上线风险，教育场景零事故发布</div></div>
+            <div class="feature-item"><div class="feature-name">📊 流量监控与告警</div><div class="feature-desc">实时监控API调用量、延时、错误率，异常自动告警，保障教育AI服务稳定性99.9%+</div></div>
+        </div>
+        <div class="section-title" style="font-size:14px; color:#888; margin-top:16px;">教育应用场景</div>
+        <div class="scene-tags">
+            <span class="scene-tag">AI作文批改API</span>
+            <span class="scene-tag">智能出题API</span>
+            <span class="scene-tag">口语评测API</span>
+            <span class="scene-tag">知识图谱查询API</span>
+        </div>
+    </div>
+
+    <!-- Tikit SDK -->
+    <div class="section module-content hidden" id="content-tikit">
+        <div class="section-title">📱 Tikit SDK（端侧推理）— 详细内容</div>
+        <p style="font-size:14px; color:#555; line-height:1.8; margin-bottom:16px;">
+            <strong>Tikit SDK</strong>将训练好的模型部署到移动端/边缘设备，支持iOS/Android/Edge，离线推理，保护数据隐私，适合教育硬件（学习机、智能笔）等场景。
+        </p>
+        <div class="section-title" style="font-size:14px; color:#888;">核心功能</div>
+        <div class="feature-grid">
+            <div class="feature-item"><div class="feature-name">📱 iOS/Android SDK</div><div class="feature-desc">提供移动端SDK，2行代码集成AI模型，支持离线推理，无网环境下也能使用AI功能</div></div>
+            <div class="feature-item"><div class="feature-name">🔒 数据隐私保护</div><div class="feature-desc">模型运行在端侧，敏感数据（学生作业、表情）不上传云端，满足教育数据合规要求</div></div>
+            <div class="feature-item"><div class="feature-name">⚡ 端侧推理加速</div><div class="feature-desc">自研推理加速引擎，移动端推理速度提升3-5倍，千元机也能流畅运行AI模型</div></div>
+            <div class="feature-item"><div class="feature-name">🎓 教育硬件适配</div><div class="feature-desc">支持学习机、智能笔、教育机器人等教育硬件，提供专用SDK和参考设计</div></div>
+        </div>
+        <div class="section-title" style="font-size:14px; color:#888; margin-top:16px;">教育应用场景</div>
+        <div class="scene-tags">
+            <span class="scene-tag">学习机AI功能</span>
+            <span class="scene-tag">智能笔离线识别</span>
+            <span class="scene-tag">教育机器人端侧AI</span>
+            <span class="scene-tag">无网环境AI学习</span>
+        </div>
+        <div class="edu-case">
+            <div class="edu-case-title">🏫 教育客户案例</div>
+            <div class="edu-case-text">
+                <strong>某学习机厂商</strong>：使用Tikit SDK将"作业拍照批改模型"部署到学习机端侧，无网环境下学生也能用AI批改作业，数据不上传云端（家长更放心），学习机销量提升35%。
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    const modules = {
+        automl:  { title:'🤖 自动学习（AutoML）', subtitle:'零代码AI模型训练，教师也能开发AI' },
+        datacenter: { title:'🗄️ 数据中心', subtitle:'统一管理教育AI数据集，支持标注、版本管理' },
+        modeling:  { title:'🧪 任务式建模', subtitle:'可视化拖拽建模，预置教育算法模板' },
+        notebook:  { title:'📓 交互式建模（Notebook）', subtitle:'Jupyter开发环境，GPU按需调度' },
+        modelmgmt: { title:'🗂️ 模型管理', subtitle:'模型全生命周期管理，版本可追溯' },
+        tiacc:     { title:'⚡ TI-ACC 训练加速', subtitle:'自研加速引擎，训练成本降低50%+' },
+        serving:   { title:'🚀 模型服务（Serving）', subtitle:'一键部署模型为API，自动扩缩容' },
+        tikit:     { title:'📱 Tikit SDK（端侧推理）', subtitle:'移动端/边缘端AI部署，离线推理，数据隐私保护' },
+    };
+
+    // 生成模块导航按钮
+    const nav = document.getElementById('module-nav');
+    Object.entries(modules).forEach(([key, val]) => {
+        const btn = document.createElement('button');
+        btn.className = 'module-nav-btn';
+        btn.textContent = val.title.split(' ')[0]; // 只取emoji+中文名
+        btn.onclick = () => showModule(key);
+        btn.dataset.module = key;
+        nav.appendChild(btn);
+    });
+
+    function showModule(key) {
+        // 隐藏所有
+        document.querySelectorAll('.module-content').forEach(el => el.classList.add('hidden'));
+        // 显示目标
+        const target = document.getElementById('content-' + key);
+        if (target) target.classList.remove('hidden');
+        // 更新标题
+        if (modules[key]) {
+            document.getElementById('page-title').textContent = modules[key].title;
+            document.getElementById('page-subtitle').textContent = modules[key].subtitle;
+        }
+        // 更新导航按钮状态
+        document.querySelectorAll('.module-nav-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.module === key);
+        });
+        // 滚动到顶部
+        window.scrollTo({ top:0, behavior:'smooth' });
+    }
+
+    // 初始加载：读取URL参数
+    const params = new URLSearchParams(location.search);
+    const initModule = params.get('module') || 'automl';
+    showModule(initModule);
+</script>
+</body>
+</html>

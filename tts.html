@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTS 语音合成 - 腾讯云教育产品详情</title>
+<style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body { font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }
+    .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 20px; }
+    .header-inner { max-width: 1100px; margin: 0 auto; }
+    .back-link { color: rgba(255,255,255,0.8); font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 16px; }
+    .back-link:hover { color: white; }
+    .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .header .subtitle { font-size: 14px; opacity: 0.85; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+
+    .section { background: white; border-radius: 12px; padding: 28px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .section-title { font-size: 16px; font-weight: 700; color: #1a1a2e; margin-bottom: 16px; padding-left: 12px; border-left: 4px solid #667eea; }
+
+    .pain-list { list-style: none; }
+    .pain-list li { padding: 10px 0; border-bottom: 1px solid #f0f0f0; display: flex; gap: 10px; align-items: flex-start; }
+    .pain-list li:last-child { border-bottom: none; }
+    .pain-icon { flex-shrink: 0; width: 22px; height: 22px; background: #fff0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px; }
+    .pain-text { font-size: 13px; color: #555; line-height: 1.7; }
+    .pain-text strong { color: #c0392b; }
+
+    .scene-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .scene-tag { background: #f0f4ff; color: #667eea; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 500; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
+    .stat-box { background: #f8f9fe; border-radius: 10px; padding: 18px; text-align: center; }
+    .stat-number { font-size: 26px; font-weight: 800; color: #667eea; }
+    .stat-label { font-size: 12px; color: #888; margin-top: 4px; }
+
+    /* 音色展示 */
+    .voice-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .voice-item { background: #f8f9fe; border-radius: 10px; padding: 16px; border-left: 3px solid #667eea; position: relative; }
+    .voice-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+    .voice-name { font-size: 14px; font-weight: 700; color: #333; }
+    .voice-tags { display: flex; gap: 4px; }
+    .tag-llm { background: #667eea; color: white; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+    .tag-std { background: #43e97b; color: white; font-size: 10px; padding: 2px 7px; border-radius: 4px; font-weight: 600; }
+    .voice-meta { font-size: 12px; color: #888; margin-bottom: 6px; }
+    .voice-scene { font-size: 12px; color: #555; line-height: 1.5; }
+    .play-btn { 
+        position: absolute; top: 14px; right: 14px;
+        width: 32px; height: 32px; border-radius: 50%;
+        background: #667eea; color: white; border: none; cursor: pointer;
+        font-size: 13px; display: flex; align-items: center; justify-content: center;
+        transition: all 0.2s;
+    }
+    .play-btn:hover { background: #5a6fd6; transform: scale(1.1); }
+    .play-btn.playing { background: #e74c3c; }
+    .audio-status { font-size: 11px; color: #999; margin-top: 8px; }
+
+    /* 客户案例 */
+    .case-expandable { border-bottom: 1px solid #f0f0f0; padding: 14px 0; cursor: pointer; }
+    .case-expandable:last-child { border-bottom: none; }
+    .case-toggle { display: flex; align-items: center; justify-content: space-between; }
+    .case-company { font-size: 14px; font-weight: 600; color: #333; }
+    .case-arrow { color: #667eea; font-size: 12px; transition: transform 0.2s; }
+    .case-expandable.expanded .case-arrow { transform: rotate(90deg); }
+    .case-detail { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+    .case-expandable.expanded .case-detail { max-height: 600px; padding-top: 12px; }
+    .case-detail-row { margin-bottom: 8px; }
+    .case-detail-label { font-size: 11px; font-weight: 600; color: #667eea; margin-bottom: 2px; }
+    .case-detail-text { font-size: 12px; color: #666; line-height: 1.6; }
+
+    /* 竞品对比表格 */
+    .competitor-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+    .competitor-table th { background: #f8f9fe; color: #333; font-weight: 600; padding: 10px 12px; text-align: left; border-bottom: 2px solid #e8e8e8; font-size: 12px; }
+    .competitor-table td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: middle; }
+    .competitor-table tr:last-child td { border-bottom: none; }
+    .competitor-table .tencent-advantage { background: #e8f8ef; color: #27ae60; font-weight: 600; padding: 4px 8px; border-radius: 4px; display: inline-block; }
+    .competitor-table .provider-name { font-weight: 600; color: #333; }
+    .competitor-table .check-mark { color: #27ae60; font-weight: 700; }
+    .competitor-table .cross-mark { color: #e74c3c; }
+    
+    .scenario-tip { background: #f0f9ff; border-left: 3px solid #667eea; padding: 14px 16px; border-radius: 6px; margin-top: 16px; }
+    .scenario-tip-title { font-size: 13px; font-weight: 700; color: #667eea; margin-bottom: 8px; }
+    .scenario-tip ul { list-style: none; padding: 0; }
+    .scenario-tip li { font-size: 12px; color: #555; line-height: 1.8; padding-left: 16px; position: relative; }
+    .scenario-tip li:before { content: "→"; position: absolute; left: 0; color: #667eea; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-inner">
+        <a class="back-link" href="index.html">← 返回产品矩阵</a>
+        <h1>🔊 TTS 语音合成</h1>
+        <div class="subtitle">将文本转化为拟人化语音，为教育内容生产提供高效AI语音能力</div>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- 产品定义 -->
+    <div class="section">
+        <div class="section-title">产品定义</div>
+        <p style="font-size:14px; color:#555; line-height:1.8;">
+            <strong>TTS（Text To Speech）</strong>是将文字转化为拟人化语音的PaaS服务。提供<b>46个音色</b>、<b>11种情感</b>，支持大模型音色（超高拟人度）。适用于教材朗读、AI口语陪练、听力素材制作、有声读物等教育场景，让教育内容生产降本增效。
+        </p>
+    </div>
+
+    <!-- 解决痛点 -->
+    <div class="section">
+        <div class="section-title">🎯 解决的教育痛点</div>
+        <ul class="pain-list">
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：真人录音成本高、周期长。</strong> 教材朗读、课件配音需要专业配音员，成本高、迭代慢，多语种覆盖几乎不可能。</div>
+            </li>
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：传统TTS发音机械，学员不爱听。</strong> 早期语音合成音色僵硬，用于教育场景会降低学员学习兴趣和完成率。</div>
+            </li>
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：外语发音示范不标准、不统一。</strong> 缺乏高质量的外语发音示范素材，教师发音水平参差不齐，影响学员听力训练效果。</div>
+            </li>
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：AI口语陪练反馈单一，无声音情感。</strong> AI教育产品需要提供有温度的声音反馈，机械音严重影响用户体验和留存。</div>
+            </li>
+        </ul>
+    </div>
+
+    <!-- 应用场景 -->
+    <div class="section">
+        <div class="section-title">📚 教育应用场景</div>
+        <div class="scene-tags">
+            <span class="scene-tag">教材/绘本朗读</span>
+            <span class="scene-tag">AI口语陪练发音示范</span>
+            <span class="scene-tag">听力训练素材制作</span>
+            <span class="scene-tag">有声读物/知识付费</span>
+            <span class="scene-tag">多语种教学内容</span>
+            <span class="scene-tag">AI虚拟教师</span>
+            <span class="scene-tag">作业/成绩语音通知</span>
+            <span class="scene-tag">外语学习发音评测</span>
+        </div>
+    </div>
+
+    <!-- 关键指标 -->
+    <div class="section">
+        <div class="section-title">📊 关键指标</div>
+        <div class="stats-grid">
+            <div class="stat-box"><div class="stat-number">46</div><div class="stat-label">可用音色</div></div>
+            <div class="stat-box"><div class="stat-number">11</div><div class="stat-label">情感类型</div></div>
+            <div class="stat-box"><div class="stat-number">150+</div><div class="stat-label">字数/次请求</div></div>
+            <div class="stat-box"><div class="stat-number">1500万+</div><div class="stat-label">服务客户数</div></div>
+            <div class="stat-box"><div class="stat-number">100+</div><div class="stat-label">国家/地区覆盖</div></div>
+        </div>
+    </div>
+
+    <!-- 推荐音色 -->
+    <div class="section">
+        <div class="section-title">🎵 推荐音色（教育/外语方向）</div>
+        <div class="voice-grid">
+
+            <div class="voice-item">
+                <div class="voice-header">
+                    <span class="voice-name">WeWinny</span>
+                    <div class="voice-tags"><span class="tag-llm">大模型</span></div>
+                </div>
+                <div class="voice-meta">🇬🇧 英语女声 · 推荐采样率：16000Hz</div>
+                <div class="voice-scene">外语内容讲解、听力素材、英语口语示范发音</div>
+                <button class="play-btn" onclick="togglePlay(this,'WeWinny')">▶</button>
+                <audio preload="none" src="http://127.0.0.1:8080/audio/WeWinny.mp3"></audio>
+                <div class="audio-status">点击播放试听</div>
+            </div>
+
+            <div class="voice-item">
+                <div class="voice-header">
+                    <span class="voice-name">WeJames</span>
+                    <div class="voice-tags"><span class="tag-llm">大模型</span></div>
+                </div>
+                <div class="voice-meta">🇺🇸 英语男声 · 推荐采样率：16000Hz</div>
+                <div class="voice-scene">外语内容讲解、男性发音示范、英语听力素材</div>
+                <button class="play-btn" onclick="togglePlay(this,'WeJames')">▶</button>
+                <audio preload="none" src="http://127.0.0.1:8080/audio/WeJames.mp3"></audio>
+                <div class="audio-status">点击播放试听</div>
+            </div>
+
+            <div class="voice-item">
+                <div class="voice-header">
+                    <span class="voice-name">智斌</span>
+                    <div class="voice-tags"><span class="tag-llm">大模型</span></div>
+                </div>
+                <div class="voice-meta">🇨🇳 中文男声 · 推荐采样率：16000Hz</div>
+                <div class="voice-scene">教材朗读、知识讲解、有声读物、教育类内容播报</div>
+                <button class="play-btn" onclick="togglePlay(this,'ZhiBin')">▶</button>
+                <audio preload="none" src="http://127.0.0.1:8080/audio/ZhiBin.mp3"></audio>
+                <div class="audio-status">点击播放试听</div>
+            </div>
+
+            <div class="voice-item">
+                <div class="voice-header">
+                    <span class="voice-name">智菊</span>
+                    <div class="voice-tags"><span class="tag-llm">大模型</span></div>
+                </div>
+                <div class="voice-meta">🇨🇳 中文女声 · 推荐采样率：16000Hz</div>
+                <div class="voice-scene">绘本朗读、儿童教育内容、温柔亲和力教育场景</div>
+                <button class="play-btn" onclick="togglePlay(this,'ZhiJu')">▶</button>
+                <audio preload="none" src="http://127.0.0.1:8080/audio/ZhiJu.mp3"></audio>
+                <div class="audio-status">点击播放试听</div>
+            </div>
+
+            <div class="voice-item">
+                <div class="voice-header">
+                    <span class="voice-name">智宇</span>
+                    <div class="voice-tags"><span class="tag-llm">大模型</span></div>
+                </div>
+                <div class="voice-meta">🇨🇳 中文男声 · 推荐采样率：16000Hz</div>
+                <div class="voice-scene">知识讲解、新闻播报风格、正式教育内容</div>
+                <button class="play-btn" onclick="togglePlay(this,'ZhiYu')">▶</button>
+                <audio preload="none" src="http://127.0.0.1:8080/audio/ZhiYu.mp3"></audio>
+                <div class="audio-status">点击播放试听</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- 客户案例 -->
+    <div class="section">
+        <div class="section-title">👥 教育领域客户案例（点击展开详情）</div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">📚 阅文集团 — 有声内容生产</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">阅文集团旗下拥有海量网文IP，需要将文字内容转化为有声书，覆盖更广泛用户群体，提升内容消费时长。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">采用TTS大模型音色，批量将网文转化为有声书，支持多角色情感切换，音质自然度接近真人配音。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值（教育关联）</div>
+                    <div class="case-detail-text">有声书用户收听时长显著提升，可用于教育类有声读物制作，降低制作成本90%+，缩短上线周期从周级到小时级。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">🤖 Kimi — AI助手语音播报</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">Kimi作为AI助手产品，需要为超长文本提供语音播报能力，让用户在通勤、运动等场景下通过"听"来消费内容。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">集成TTS API，支持10万字超长文本一次性合成，提供多种音色选择，支持语速/音调调节。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值（教育关联）</div>
+                    <div class="case-detail-text">适用于AI教育助手的"朗读"功能，学员可将学习资料转为语音，随时随地听学，提升学习效率和产品粘性。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">📱 外语学习App — 发音示范与口语评测</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">外语学习产品需要为学员提供标准发音示范，以及AI口语陪练的有声反馈，传统TTS发音机械，学习效果差。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">使用WeWinny、WeJames等标准音色，为学员提供纯正英语发音示范；结合ASR实现跟读对比和口语评分反馈。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值</div>
+                    <div class="case-detail-text">学员可听标准发音→跟读→AI评分，形成完整口语学习闭环。大模型音色让AI反馈更有温度，提升学习完成率30%+。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">🏫 在线教育平台 — 课件语音化</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">在线教育平台拥有大量图文课件，学员在阅读长文本时容易疲劳，且缺乏音频形式的学习素材，无法满足碎片化学习需求。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">将图文课件自动转化为语音讲解，支持多语种切换（中英日韩），智斌/智菊等中文大模型音色用于母语内容，WeWinny用于英语内容。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值</div>
+                    <div class="case-detail-text">课件音频化后，学员可利用通勤/运动时间"听课件"，学习时长提升40%+。同时降低真人配音成本，多语种覆盖无障碍。</div>
+                </div>
+            </div>
+        </div>
+
+    <!-- 竞品对比 -->
+    <div class="section">
+        <div class="section-title">📊 竞品对比</div>
+        <table class="competitor-table">
+            <thead>
+                <tr>
+                    <th style="width: 20%;">对比维度</th>
+                    <th style="width: 16%;">腾讯云 TTS</th>
+                    <th style="width: 16%;">Azure TTS</th>
+                    <th style="width: 16%;">AWS Polly</th>
+                    <th style="width: 16%;">阿里云 智能语音</th>
+                    <th style="width: 16%;">讯飞语音</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight: 600; color: #555;">音色数量</td>
+                    <td><span class="tencent-advantage">46个音色</span></td>
+                    <td>400+ 种（含多语言）</td>
+                    <td>60+ 种</td>
+                    <td>120+ 种</td>
+                    <td>100+ 种</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600; color: #555;">情感支持</td>
+                    <td><span class="tencent-advantage">11种情感</span></td>
+                    <td>部分SSML支持</td>
+                    <td>有限支持</td>
+                    <td>8种情感</td>
+                    <td>8种情感</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600; color: #555;">大模型音色</td>
+                    <td><span class="tencent-advantage">支持（高拟人度）</span></td>
+                    <td>Neural TTS（高拟人度）</td>
+                    <td>Neural TTS</td>
+                    <td>支持（有限）</td>
+                    <td>支持</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600; color: #555;">SSML支持</td>
+                    <td><span class="tencent-advantage">✓ 完善支持</span></td>
+                    <td>✓ 支持</td>
+                    <td>✓ 支持</td>
+                    <td>✓ 支持</td>
+                    <td>✓ 支持</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600; color: #555;">流式合成延迟</td>
+                    <td><span class="tencent-advantage">低延迟</span></td>
+                    <td>中等</td>
+                    <td>中等</td>
+                    <td>中等</td>
+                    <td>中等</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600; color: #555;">中文音质</td>
+                    <td><span class="tencent-advantage">优秀</span></td>
+                    <td>良好</td>
+                    <td>良好</td>
+                    <td>优秀</td>
+                    <td>优秀</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600; color: #555;">价格优势</td>
+                    <td><span class="tencent-advantage">低至 ¥0.2/万字符</span></td>
+                    <td>较高</td>
+                    <td>较高</td>
+                    <td>中等</td>
+                    <td>中等</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: 600; color: #555;">教育场景适配</td>
+                    <td><span class="tencent-advantage">多情感+大模型音色</span></td>
+                    <td>通用场景</td>
+                    <td>通用场景</td>
+                    <td>通用场景</td>
+                    <td>教育场景支持</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="scenario-tip">
+            <div class="scenario-tip-title">🎯 教育场景选型建议</div>
+            <ul>
+                <li><strong>AI口语陪练场景：</strong>优选<b>大模型音色</b>（WeWinny、WeJames、智斌、智菊），拟人度高，提供有温度的声音反馈，提升学员留存率</li>
+                <li><strong>教材朗读场景：</strong>优选<b>多情感音色</b>（支持11种情感），可根据故事情节切换情感，增强学习沉浸感</li>
+                <li><strong>听力训练素材：</strong>使用<b>标准音色</b>（英文用WeWinny/WeJames，中文用智斌/智菊），发音标准、语速可调</li>
+                <li><strong>多语种教学：</strong>腾讯云TTS支持<b>100+国家/地区</b>语言，适合多语种教育产品开发</li>
+            </ul>
+        </div>
+    </div>
+
+    </div>
+</div>
+
+<script>
+    let currentAudio = null, currentBtn = null;
+    function togglePlay(btn, id) {
+        const item = btn.closest('.voice-item');
+        const audio = item ? item.querySelector('audio') : null;
+        if (!audio) return;
+        if (currentAudio && currentAudio !== audio) { currentAudio.pause(); if(currentBtn) { currentBtn.textContent='▶'; currentBtn.classList.remove('playing'); } }
+        if (audio.paused) {
+            audio.play().then(() => {
+                btn.textContent='⏸'; btn.classList.add('playing');
+                item.querySelector('.audio-status').textContent='🔊 播放中...';
+                currentAudio = audio; currentBtn = btn;
+            }).catch(()=>{
+                item.querySelector('.audio-status').textContent='⚠️ 无法播放，请检查音频文件';
+            });
+        } else {
+            audio.pause();
+            btn.textContent='▶'; btn.classList.remove('playing');
+            item.querySelector('.audio-status').textContent='点击播放试听';
+            currentAudio = null; currentBtn = null;
+        }
+    }
+    document.querySelectorAll('audio').forEach(a => {
+        a.addEventListener('ended', () => {
+            document.querySelectorAll('.play-btn').forEach(b => { b.textContent='▶'; b.classList.remove('playing'); });
+            currentAudio = null; currentBtn = null;
+        });
+    });
+    function toggleCase(el) { el.classList.toggle('expanded'); }
+</script>
+</body>
+</html>

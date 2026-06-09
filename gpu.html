@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPU云服务器 - 腾讯云教育AI Native</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+        background: #f5f7fa;
+        color: #1a1a2e;
+        line-height: 1.6;
+    }
+    .header {
+        background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        color: white;
+        padding: 40px 20px 30px;
+        text-align: center;
+    }
+    .header h1 { font-size: 26px; font-weight: 700; margin-bottom: 6px; }
+    .header p { font-size: 13px; opacity: 0.85; }
+    .back-link {
+        display: inline-block;
+        margin: 20px 0 0 20px;
+        color: #f5576c;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+    }
+    .back-link:hover { text-decoration: underline; }
+    .container { max-width: 960px; margin: 0 auto; padding: 20px; }
+    .product-hero {
+        background: white;
+        border-radius: 16px;
+        padding: 32px 28px;
+        margin-bottom: 24px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        border-left: 5px solid #f093fb;
+    }
+    .product-hero h2 { font-size: 20px; color: #1a1a2e; margin-bottom: 10px; }
+    .product-hero .desc {
+        font-size: 13.5px;
+        color: #555;
+        line-height: 1.8;
+        margin-bottom: 14px;
+    }
+    .tag-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tag {
+        background: #fdf2f8;
+        color: #f5576c;
+        padding: 4px 14px;
+        border-radius: 20px;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .section {
+        background: white;
+        border-radius: 16px;
+        padding: 28px 24px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .section-title {
+        font-size: 16px;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+        gap: 14px;
+    }
+    .stat-item {
+        background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+        border-radius: 12px;
+        padding: 18px 16px;
+        text-align: center;
+    }
+    .stat-number {
+        font-size: 26px;
+        font-weight: 800;
+        color: #f5576c;
+    }
+    .stat-label {
+        font-size: 12px;
+        color: #777;
+        margin-top: 4px;
+    }
+
+    .pain-list { list-style: none; }
+    .pain-list li {
+        padding: 10px 0 10px 20px;
+        position: relative;
+        font-size: 13.5px;
+        color: #444;
+        line-height: 1.7;
+        border-bottom: 1px solid #f5f5f5;
+    }
+    .pain-list li:last-child { border-bottom: none; }
+    .pain-list li::before {
+        content: '✅';
+        position: absolute;
+        left: 0;
+        top: 10px;
+    }
+
+    .feature-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+    .feature-card {
+        background: #fafafa;
+        border-radius: 12px;
+        padding: 18px 16px;
+        border-top: 3px solid #f093fb;
+    }
+    .feature-name {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 6px;
+    }
+    .feature-desc {
+        font-size: 12.5px;
+        color: #666;
+        line-height: 1.6;
+    }
+
+    .case-card {
+        background: #fafafa;
+        border-radius: 12px;
+        padding: 18px 20px;
+        margin-bottom: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+    .case-card:hover { background: #f5f5ff; }
+    .case-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 6px;
+    }
+    .case-summary {
+        font-size: 12.5px;
+        color: #666;
+        line-height: 1.6;
+    }
+    .case-detail {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+        font-size: 12.5px;
+        color: #555;
+        line-height: 1.7;
+        margin-top: 10px;
+    }
+    .case-card.expanded .case-detail { max-height: 600px; }
+    .case-card.expanded .case-toggle { transform: rotate(180deg); }
+    .case-toggle {
+        float: right;
+        transition: transform 0.2s;
+        font-size: 12px;
+        color: #999;
+    }
+
+    .edu-scenarios {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+    }
+    .edu-card {
+        background: linear-gradient(135deg, #fdf2f8, #fce7f3);
+        border-radius: 12px;
+        padding: 18px 16px;
+    }
+    .edu-card-title {
+        font-size: 14px;
+        font-weight: 700;
+        color: #f5576c;
+        margin-bottom: 8px;
+    }
+    .edu-card p {
+        font-size: 12.5px;
+        color: #555;
+        line-height: 1.6;
+    }
+
+    .gpu-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+        margin-top: 12px;
+    }
+    .gpu-table th {
+        background: #f093fb;
+        color: white;
+        padding: 10px 12px;
+        text-align: center;
+        font-weight: 600;
+        font-size: 12.5px;
+    }
+    .gpu-table td {
+        padding: 10px 12px;
+        border-bottom: 1px solid #f0f0f0;
+        text-align: center;
+        font-size: 12.5px;
+        color: #444;
+    }
+    .gpu-table tr:hover td { background: #fdf2f8; }
+    .gpu-table .best { background: #dcfce7 !important; font-weight: 700; color: #166534; }
+    .gpu-table .second { background: #eef2ff !important; font-weight: 600; color: #4338ca; }
+
+    .roadmap-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 12px;
+    }
+    .roadmap-item {
+        background: #fafafa;
+        border-radius: 10px;
+        padding: 14px 16px;
+        border-left: 3px solid #f093fb;
+    }
+    .roadmap-quarter {
+        font-size: 12px;
+        font-weight: 700;
+        color: #f5576c;
+        margin-bottom: 6px;
+    }
+    .roadmap-item ul {
+        font-size: 12px;
+        color: #555;
+        padding-left: 16px;
+        line-height: 1.7;
+    }
+
+    .footer { text-align: center; font-size: 12px; color: #aaa; padding: 20px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <h1>🖥️ GPU 云服务器</h1>
+    <p>腾讯云教育AI Native · 产品详情 v1.0 · 2026-06-09</p>
+</div>
+
+<a href="index.html" class="back-link">← 返回产品矩阵</a>
+
+<div class="container">
+
+    <!-- 产品定义 -->
+    <div class="product-hero">
+        <h2>GPU 云服务器（Cloud GPU Service）</h2>
+        <div class="desc">
+            GPU云服务器是基于<strong>虚拟化技术</strong>，提供快速、稳定、弹性的GPU算力弹性计算服务。具备和标准CVM云服务器一致的便捷管理方式，具备超强的<strong>并行计算能力</strong>，广泛服务于生成式AI、自动驾驶、深度学习训练、科学计算、图形图像处理、视频编解码等计算密集型场景。<br><br>
+            <strong>高性能计算集群（HCC）</strong>是基于云服务器实例提供高速低延时RDMA网络互联（低至2-3μs），面向大规模AI训练、大规模高性能计算场景的专用集群方案。<br><br>
+            🎓 <strong>教育领域核心价值</strong>：为高校科研、AI实训、教育大模型训练/推理提供弹性GPU算力，支持多卡并行训练，显著降低科研与教学算力成本。
+        </div>
+        <div class="tag-row">
+            <span class="tag">一云多芯</span>
+            <span class="tag">软硬协同</span>
+            <span class="tag">HCC高性能集群</span>
+            <span class="tag">RDMA 2-3μs</span>
+            <span class="tag">支持7大硬件生态</span>
+            <span class="tag">教育科研算力</span>
+        </div>
+    </div>
+
+    <!-- 关键指标 -->
+    <div class="section">
+        <div class="section-title">📊 关键指标</div>
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">7大</div>
+                <div class="stat-label">支持硬件生态</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2-3μs</div>
+                <div class="stat-label">RDMA网络时延</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">92%</div>
+                <div class="stat-label">千卡训练扩展比</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">1.5-2.5x</div>
+                <div class="stat-label">TACO Infer推理加速</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 解决痛点 -->
+    <div class="section">
+        <div class="section-title">💡 GPU云服务器解决的教育行业痛点</div>
+        <ul class="pain-list">
+            <li><strong>科研算力成本高</strong>：高校AI实验室采购GPU服务器一次性投入大，利用率低。GPU云服务器按需付费，显著降低科研成本。</li>
+            <li><strong>大模型训练资源不足</strong>：教育大模型（＞70B参数）训练需要多卡并行，本地算力难以满足。HCC高性能集群提供8卡/16卡/更大规模并行训练能力。</li>
+            <li><strong>AI实训环境搭建复杂</strong>：高校AI实训课程需要为学生批量提供GPU环境，部署运维工作量大。GPU云服务器支持快速创建、镜像复制，一键部署实训环境。</li>
+            <li><strong>推理资源弹性需求</strong>：教育AI应用（智能题库、作文批改、口语测评）推理流量有波峰波谷，固定算力利用率低。GPU云服务器支持弹性伸缩，按量计费。</li>
+            <li><strong>国产化替代需求</strong>：美国AI出口管制政策收紧，H20等特供版卡型受限。国产卡（海光BW1000、昆仑芯P800）已充分验证，支持CUDA代码迁移，工作量低。</li>
+            <li><strong>多地域部署需求</strong>：在线教育业务需要就近部署GPU推理资源，降低端到端时延。腾讯云支持国内多地域及海外（新加坡、法兰克福）部署。</li>
+        </ul>
+    </div>
+
+    <!-- 核心能力 -->
+    <div class="section">
+        <div class="section-title">🧠 核心能力</div>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-name">🌐 一云多芯 · 支持7大硬件生态</div>
+                <div class="feature-desc">支持 NVIDIA（H20/A800/H800/L20/L40/N50p等）、海光（BW1000/BW1101）、昆仑芯（P800）、紫霄V2、天数（天垓150）等7大硬件生态，为客户提供多样化选型。</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-name">⚡ 高性能网络 · RDMA 2-3μs</div>
+                <div class="feature-desc">高性能计算集群（HCC）提供高速低延时RDMA网络互联，时延低至2-3μs，多机并行计算线性扩展比高达92%，保障大规模AI训练效率。</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-name">🚀 TACO Infer · 推理加速1.5-2.5x</div>
+                <div class="feature-desc">自研推理加速引擎TACO Infer，通过continuous batching、显存优化、FP8/INT4量化等技术，提升推理性能1.5-2.5倍，降低推理成本。</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-name">📦 HAI · 部署时间减少95%</div>
+                <div class="feature-desc">高性能应用服务HAI，即插即用，支持主流AI模型和框架，部署时间减少95%，让开发者专注于模型和业务逻辑。</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-name">🔧 Hyper Drive · 性能提升30%+</div>
+                <div class="feature-desc">自研高性能通信库Hyper Drive，高加速比，在多机多卡训练场景下性能提升30%+，显著提升训练效率。</div>
+            </div>
+            <div class="feature-card">
+                <div class="feature-name">🖥️ qGPU · GPU利用率极致提升</div>
+                <div class="feature-desc">自研GPU虚拟化技术qGPU，提供显存+算力+故障强隔离，支持在离线混部，极致提升GPU利用率，降低算力成本。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 教育领域应用场景 -->
+    <div class="section">
+        <div class="section-title">🎓 教育领域应用场景</div>
+        <div class="edu-scenarios">
+            <div class="edu-card">
+                <div class="edu-card-title">🤖 教育大模型训练/推理</div>
+                <p>支持教育大模型（Qwen、DeepSeek、GLM等）的训练和推理。大模型训练（＞70B）推荐H20/HCC+BW1000/P800，推理推荐N50p/GC88/GC50。某教育AI公司使用千卡H20集群训练自适应学习模型。</p>
+            </div>
+            <div class="edu-card">
+                <div class="edu-card-title">🔬 高校科研算力</div>
+                <p>为高校AI实验室、科研院所提供弹性GPU算力，支持深度学习训练、科学计算、蛋白质结构预测等科研场景。按量付费，无需一次性采购，显著降低科研成本。</p>
+            </div>
+            <div class="edu-card">
+                <div class="edu-card-title">📚 AI实训教学</div>
+                <p>为高校AI实训课程提供批量GPU环境，支持Jupyter Notebook、PyTorch、TensorFlow等主流框架。快速创建、镜像复制，一键部署实训环境，降低教学准备工作量。</p>
+            </div>
+            <div class="edu-card">
+                <div class="edu-card-title">🎨 云渲染/云游戏实训</div>
+                <p>支持图形渲染、云游戏开发实训，提供L20/L40等渲染专用GPU实例。支持OpenGL、DirectX、Unity、Unreal Engine等图形开发框架，满足数字媒体、游戏设计等专业实训需求。</p>
+            </div>
+            <div class="edu-card">
+                <div class="edu-card-title">🗣️ 语音/多模态AI</div>
+                <p>支持语音识别（ASR）、语音合成（TTS）、多模态大模型等教育AI应用。GPU云服务器提供高性能推理能力，支持高并发、低时延的教育场景应用。</p>
+            </div>
+            <div class="edu-card">
+                <div class="edu-card-title">🌍 中企出海 · 海外教育</div>
+                <p>腾讯云海外地域（新加坡、法兰克福等）提供GPU云服务器，支持教育AI企业中企出海，就近部署推理资源，降低海外用户访问时延。2026年持续开区。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- GPU实例选型参考 -->
+    <div class="section">
+        <div class="section-title">🖥️ GPU实例选型参考（教育场景）</div>
+        <table class="gpu-table">
+            <thead>
+                <tr>
+                    <th>应用场景</th>
+                    <th>典型模型</th>
+                    <th>推荐实例</th>
+                    <th>国产卡选项</th>
+                    <th>备注</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">大模型训练（＞70B）</td>
+                    <td style="font-size:12px;">Qwen3-235B、DeepSeek-R1、Llama3.1-405B</td>
+                    <td class="best">H20 / HCC</td>
+                    <td>BW1000 / P800</td>
+                    <td style="font-size:11px;color:#666;">对显存容量、带宽要求高</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">中小模型训练（＜70B）</td>
+                    <td style="font-size:12px;">Qwen2.5-32B、Llama3.3-70B</td>
+                    <td>H20 / N50p</td>
+                    <td>BW1000 / BW1101</td>
+                    <td style="font-size:11px;color:#666;">N50p-72G性价比较高</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">大模型推理（＞200B）</td>
+                    <td style="font-size:12px;">DeepSeek-R1-671B、Qwen3-235B</td>
+                    <td class="best">H20 / N50p-72G</td>
+                    <td>BW1000 / 紫霄V3</td>
+                    <td style="font-size:11px;color:#666;">需多卡分布式推理</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">中等模型推理（14~200B）</td>
+                    <td style="font-size:12px;">Qwen2.5-72B、Qwen3-32B</td>
+                    <td>N50p-72G / GC88</td>
+                    <td>N50p-48G / N88a</td>
+                    <td style="font-size:11px;color:#666;">性价比优先场景</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">小模型推理（＜14B）</td>
+                    <td style="font-size:12px;">Qwen2.5-7B、Qwen3-8B</td>
+                    <td>GC50 / N88a</td>
+                    <td>N50p-48G / BW151</td>
+                    <td style="font-size:11px;color:#666;">低时延、高吞吐</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">云渲染/云游戏</td>
+                    <td style="font-size:12px;">Unity、Unreal Engine、OpenGL</td>
+                    <td>L20 / L40</td>
+                    <td>BW151 / 天垓150</td>
+                    <td style="font-size:11px;color:#666;">图形专用GPU</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">传统AI（CV/NLP）</td>
+                    <td style="font-size:12px;">ResNet、BERT、YOLO</td>
+                    <td>L20 / N88a</td>
+                    <td>BW151 / 天垓150</td>
+                    <td style="font-size:11px;color:#666;">性价比优先</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="background:#fdf2f8;border-radius:10px;padding:12px 16px;margin-top:16px;font-size:12.5px;color:#9d174d;line-height:1.7;">
+            💡 <strong>选型建议</strong>：教育场景优先推荐国产卡（海光BW1000/BW1101、昆仑芯P800），性价比高，供应链稳定。CUDA代码迁移工作量低（海光/BW1000 torch代码可直接运行，适配vllm 0.9.2）。
+        </div>
+    </div>
+
+    <!-- 国产卡性能对比 -->
+    <div class="section">
+        <div class="section-title">📊 国产卡性能对比（vs H20/NVIDIA L20）</div>
+        <p style="font-size:13px;color:#666;margin-bottom:14px;">数据来源：腾讯云GPU云服务器产品介绍PPTX（2026）</p>
+
+        <p style="font-size:13.5px;font-weight:700;color:#1a1a2e;margin-bottom:8px;">海光 BW1000 vs H20（自动驾驶及泛视觉训练）</p>
+        <table class="gpu-table">
+            <thead>
+                <tr>
+                    <th>测评场景</th>
+                    <th style="background:#f093fb;">海光 BW1000_H</th>
+                    <th>H20</th>
+                    <th>性能比（BW1000/H20）</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">自动驾驶训练（平均）</td>
+                    <td class="best">1.34x</td>
+                    <td>1.00x</td>
+                    <td style="color:#f5576c;font-weight:700;">+34%</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Qwen3系列训练（32k序列长度）</td>
+                    <td class="best">1.2x</td>
+                    <td>1.00x</td>
+                    <td style="color:#f5576c;font-weight:700;">+20%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size:13.5px;font-weight:700;color:#1a1a2e;margin-bottom:8px;margin-top:20px;">昆仑芯 P800 vs H20（DeepSeek推理）</p>
+        <table class="gpu-table">
+            <thead>
+                <tr>
+                    <th>测评场景</th>
+                    <th style="background:#f093fb;">昆仑芯 P800</th>
+                    <th>H20</th>
+                    <th>性能比（P800/H20）</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">DeepSeek推理（平均）</td>
+                    <td class="best">优于H20</td>
+                    <td>1.00x</td>
+                    <td style="color:#f5576c;font-weight:700;">持续提升中</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">自动驾驶场景（平均）</td>
+                    <td class="best">1.53x</td>
+                    <td>1.00x</td>
+                    <td style="color:#f5576c;font-weight:700;">+53%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size:13.5px;font-weight:700;color:#1a1a2e;margin-bottom:8px;margin-top:20px;">天数天垓150 / 海光BW151 vs L20（推理/DiT/传统AI）</p>
+        <table class="gpu-table">
+            <thead>
+                <tr>
+                    <th>测评场景</th>
+                    <th style="background:#f093fb;">天数天垓150</th>
+                    <th style="background:#f093fb;">海光BW151</th>
+                    <th>L20</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">大模型推理（平均 vs L20）</td>
+                    <td class="best">1.35x</td>
+                    <td>持续优化中</td>
+                    <td>1.00x</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">开源DiT（平均 vs L20）</td>
+                    <td class="best">1.96x</td>
+                    <td class="second">1.92x</td>
+                    <td>1.00x</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">传统AI ResNet/BERT（平均 vs L20）</td>
+                    <td class="best">1.78x</td>
+                    <td class="second">1.78x</td>
+                    <td>1.00x</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="background:#f0fdf4;border-radius:10px;padding:12px 16px;margin-top:16px;font-size:12.5px;color:#166534;line-height:1.7;">
+            ✅ <strong>国产卡优势总结</strong>：海光BW1000在训练场景性能优于H20约20-34%；昆仑芯P800在自动驾驶场景性能优于H20约53%；天数天垓150在推理/DiT/传统AI场景性能优于L20约35-96%。国产卡已充分验证，CUDA代码迁移工作量低。
+        </div>
+    </div>
+
+    <!-- 竞品对比 -->
+    <div class="section">
+        <div class="section-title">🏆 竞品对比 - GPU云服务器</div>
+        <div style="background:#fdf2f8;border-radius:10px;padding:12px 16px;margin-bottom:16px;font-size:12.5px;color:#9d174d;line-height:1.7;">
+            💡 <strong>对比说明</strong>：数据来自腾讯云GPU云服务器产品介绍PPTX。腾讯云GPU云服务器支持一云多芯（7大硬件生态），HCC高性能集群支持云原生、VPC互联、公有云镜像体系，竞品（阿里云灵骏、百度云等）在部分能力上存在差异。
+        </div>
+
+        <p style="font-size:13.5px;font-weight:700;color:#1a1a2e;margin-bottom:8px;">HCC高性能集群竞品对比</p>
+        <table class="gpu-table">
+            <thead>
+                <tr>
+                    <th>对比维度</th>
+                    <th style="background:#f093fb;">腾讯云 HCC</th>
+                    <th>阿里云灵骏</th>
+                    <th>火山引擎</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">云原生</td>
+                    <td class="best">✅ 支持</td>
+                    <td>❌ 否</td>
+                    <td>✅ 支持</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">网络互通</td>
+                    <td class="best">VPC互联</td>
+                    <td>专线互联（收费）</td>
+                    <td>VPC互联</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">镜像体系</td>
+                    <td class="best">公有云体系</td>
+                    <td>独立体系</td>
+                    <td>公有云体系</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">资源管理</td>
+                    <td class="best">项目、标签</td>
+                    <td>独立体系</td>
+                    <td>项目、标签</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">故障处理</td>
+                    <td class="best">故障迁移</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size:13.5px;font-weight:700;color:#1a1a2e;margin-bottom:8px;margin-top:20px;">国产卡实例竞品对比（HCCPD1/HCCPK1/PD1i vs 阿里云/百度云）</p>
+        <table class="gpu-table">
+            <thead>
+                <tr>
+                    <th>厂商</th>
+                    <th style="background:#f093fb;">腾讯云</th>
+                    <th>阿里云</th>
+                    <th>百度云</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">国产训练机型</td>
+                    <td class="best">HCCPD1（BW1000）<br>HCCPK1（P800）</td>
+                    <td>p16en（P800）</td>
+                    <td>P800</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">CPU型号</td>
+                    <td class="best">AMD Genoa 3.7GHz</td>
+                    <td>Intel EMR 2.6GHz</td>
+                    <td>AMD Genoa 3.7GHz</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">CUDA兼容性</td>
+                    <td class="best">海光/BW1000 torch代码可直接运行</td>
+                    <td>需适配</td>
+                    <td>需适配</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">性价比</td>
+                    <td class="best">国产卡性价比高</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- 客户案例 -->
+    <div class="section">
+        <div class="section-title">👥 客户案例</div>
+
+        <div class="case-card" onclick="toggleCase(this)">
+            <div class="case-title">某头部自动驾驶客户 · 海光BW1000国产卡训练 🔗 <span class="case-toggle">▼</span></div>
+            <div class="case-summary">从H20迁移到海光BW1000，1天完成模型迁移（业务代码无改动），性能优化后达到H20的75%+，千卡训练扩展比高达92%。</div>
+            <div class="case-detail">
+                <p><strong>业务场景</strong>：端到端自研模型自动驾驶训练。</p>
+                <p><strong>痛点</strong>：美国AI出口管制政策收紧，H20等特供版卡型受限，需要国产卡替代方案。</p>
+                <p><strong>方案</strong>：基于海光BW1000提供CUDA兼容的自驾训练方案，1天内完成自研模型适配，重点适配客户需求的Torch 2.0.1版本进行算子及框架适配。</p>
+                <p><strong>效果</strong>：</p>
+                <ul style="padding-left:20px;margin-top:6px;">
+                    <li>模型迁移：1天时间完成迁移，业务代码无入侵无改动</li>
+                    <li>性能优化：一周时间性能从开箱H20的50%，提升到75%以上</li>
+                    <li>性价比：综合对比H20持平，千卡训练扩展比高达92%</li>
+                    <li>规模：目前已有1000卡用于客户最新业务模型训练</li>
+                </ul>
+                <p style="margin-top:8px;"><strong>教育领域启示</strong>：国产卡已充分验证，CUDA代码迁移工作量低，适合高校科研和国产化替代需求场景。</p>
+            </div>
+        </div>
+
+        <div class="case-card" onclick="toggleCase(this)">
+            <div class="case-title">某头部智能终端厂商 · AI助手推理 🔗 <span class="case-toggle">▼</span></div>
+            <div class="case-summary">GPU云服务器稳定承载手机/PC终端AI助手推理业务，支持Qwen、DeepSeek-R1等多个大语言模型，满足国内及海外多AZ部署需求。</div>
+            <div class="case-detail">
+                <p><strong>业务场景</strong>：手机/PC终端产品内置AI助手，支持图片识别、AI对话等功能。</p>
+                <p><strong>模型</strong>：Qwen-7B/14B、DeepSeek-R1满血版及自研模型。</p>
+                <p><strong>痛点</strong>：</p>
+                <ul style="padding-left:20px;margin-top:6px;">
+                    <li>AI助手应用接入多个大语言模型，不同使用场景对算力需求差异大</li>
+                    <li>业务在国内及海外均有大量推理算力需求</li>
+                    <li>客户对业务稳定性要求高，对不同地域下GPU资源有多AZ要求</li>
+                </ul>
+                <p style="margin-top:8px;"><strong>方案</strong>：GPU云服务器提供多地域、多AZ部署能力，支持弹性伸缩，满足业务波峰波谷需求。</p>
+                <p><strong>效果</strong>：稳定承载AI助手推理业务，满足国内及海外多地域部署需求。</p>
+                <p style="margin-top:8px;"><strong>教育领域启示</strong>：教育AI应用（智能题库、作文批改、口语测评）推理流量有波峰波谷，GPU云服务器弹性伸缩能力适合此类场景。</p>
+            </div>
+        </div>
+
+        <div class="case-card" onclick="toggleCase(this)">
+            <div class="case-title">某AI Coding客户 · 国产卡训练验证 🔗 <span class="case-toggle">▼</span></div>
+            <div class="case-summary">国产卡在AI Coding场景已充分验证，落地超千卡集群规模，支持代码生成、代码补全、代码审查等AI辅助编程场景。</div>
+            <div class="case-detail">
+                <p><strong>业务场景</strong>：AI辅助编程，包括代码生成、代码补全、代码审查、Bug修复等。</p>
+                <p><strong>方案</strong>：使用海光BW1000国产卡进行模型训练，CUDA代码可直接运行，适配vllm的最新版本。</p>
+                <p><strong>效果</strong>：</p>
+                <ul style="padding-left:20px;margin-top:6px;">
+                    <li>国产卡在AI Coding场景已充分验证</li>
+                    <li>落地超千卡集群规模</li>
+                    <li>CUDA代码迁移工作量低</li>
+                </ul>
+                <p style="margin-top:8px;"><strong>教育领域启示</strong>：AI Coding是教育AI的重要方向，GPU云服务器可支持编程教育、代码评测、AI辅助编程教学等场景。</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 产品规划 Roadmap -->
+    <div class="section">
+        <div class="section-title">🗺️ 产品规划 Roadmap（2026）</div>
+        <div class="roadmap-grid">
+            <div class="roadmap-item">
+                <div class="roadmap-quarter">Q1 2026</div>
+                <ul>
+                    <li>HCCPK1（昆仑芯P800）机型产品化上线</li>
+                    <li>HCCPD1/HCCPD1h（海光BW1000）机型产品化上线</li>
+                    <li>GC88（N88a）机型产品化上线</li>
+                </ul>
+            </div>
+            <div class="roadmap-item">
+                <div class="roadmap-quarter">Q2 2026</div>
+                <ul>
+                    <li>法兰克福/新加坡 PNV6s 开区</li>
+                    <li>GC50/GC50s（N50p）机型持续迭代</li>
+                    <li>GC59c（N59c）机型产品化上线</li>
+                </ul>
+            </div>
+            <div class="roadmap-item">
+                <div class="roadmap-quarter">H2 2026</div>
+                <ul>
+                    <li>海外多地域 H20/N50p/N60 GPU实例持续开区</li>
+                    <li>满足中企出海及TCI海外客户需求</li>
+                    <li>紫霄V3等新一代国产卡规划中</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">腾讯云教育AI Native · GPU云服务器产品卡片 v1.0 · 2026-06-09</div>
+
+<script>
+    function toggleCase(el) {
+        el.classList.toggle('expanded');
+    }
+</script>
+
+</body>
+</html>

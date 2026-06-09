@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOD 云点播 - 腾讯云教育产品详情</title>
+<style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body { font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }
+    .header { background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; padding: 40px 20px; }
+    .header-inner { max-width: 1100px; margin: 0 auto; }
+    .back-link { color: rgba(255,255,255,0.8); font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 16px; }
+    .back-link:hover { color: white; }
+    .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .header .subtitle { font-size: 14px; opacity: 0.85; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+
+    .section { background: white; border-radius: 12px; padding: 28px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .section-title { font-size: 16px; font-weight: 700; color: #1a1a2e; margin-bottom: 16px; padding-left: 12px; border-left: 4px solid #43e97b; }
+
+    .pain-list { list-style: none; }
+    .pain-list li { padding: 10px 0; border-bottom: 1px solid #f0f0f0; display: flex; gap: 10px; align-items: flex-start; }
+    .pain-list li:last-child { border-bottom: none; }
+    .pain-icon { flex-shrink: 0; width: 22px; height: 22px; background: #fff0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px; }
+    .pain-text { font-size: 13px; color: #555; line-height: 1.7; }
+    .pain-text strong { color: #c0392b; }
+
+    .feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .feature-item { background: #f0faf4; border-radius: 8px; padding: 14px; border-left: 3px solid #43e97b; }
+    .feature-name { font-size: 13px; font-weight: 700; color: #333; margin-bottom: 4px; }
+    .feature-desc { font-size: 12px; color: #666; line-height: 1.5; }
+
+    .scene-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .scene-tag { background: #f0faf4; color: #43e97b; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 500; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
+    .stat-box { background: #f8f9fe; border-radius: 10px; padding: 18px; text-align: center; }
+    .stat-number { font-size: 26px; font-weight: 800; color: #43e97b; }
+    .stat-label { font-size: 12px; color: #888; margin-top: 4px; }
+
+    .case-expandable { border-bottom: 1px solid #f0f0f0; padding: 14px 0; cursor: pointer; }
+    .case-expandable:last-child { border-bottom: none; }
+    .case-toggle { display: flex; align-items: center; justify-content: space-between; }
+    .case-company { font-size: 14px; font-weight: 600; color: #333; }
+    .case-arrow { color: #43e97b; font-size: 12px; transition: transform 0.2s; }
+    .case-expandable.expanded .case-arrow { transform: rotate(90deg); }
+    .case-detail { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+    .case-expandable.expanded .case-detail { max-height: 600px; padding-top: 12px; }
+    .case-detail-row { margin-bottom: 8px; }
+    .case-detail-label { font-size: 11px; font-weight: 600; color: #43e97b; margin-bottom: 2px; }
+    .case-detail-text { font-size: 12px; color: #666; line-height: 1.6; }
+
+    .competitor-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 12px; }
+    .competitor-table th { background: #f8f9fe; color: #333; font-weight: 600; padding: 10px 12px; text-align: left; border-bottom: 2px solid #43e97b; }
+    .competitor-table td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; vertical-align: top; }
+    .competitor-table tr:last-child td { border-bottom: none; }
+    .competitor-table .provider-name { font-weight: 600; color: #333; white-space: nowrap; }
+    .competitor-table .tencent-advantage { background: #e8f8ef; color: #1a7a3a; font-weight: 600; }
+    .competitor-table .neutral { color: #666; }
+    .advantage-tag { display: inline-block; background: #43e97b; color: white; font-size: 10px; padding: 2px 6px; border-radius: 3px; margin-left: 4px; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-inner">
+        <a class="back-link" href="index.html">← 返回产品矩阵</a>
+        <h1>🎬 VOD 云点播</h1>
+        <div class="subtitle">音视频全生命周期VPaaS，为教育内容提供上传、存储、转码、加速、播放一体化服务</div>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="section">
+        <div class="section-title">产品定义</div>
+        <p style="font-size:14px; color:#555; line-height:1.8;">
+            <strong>VOD（Video On Demand）</strong>是腾讯云提供的音视频全生命周期VPaaS服务。集成了音视频<strong>上传、存储、转码、加速、播放、AI理解、版权保护</strong>等全链路能力，支持极速高清转码（节省50%+带宽）、HLS加密、AI视频理解，为录播课程、直播回放、教育内容分发提供完整解决方案。
+        </p>
+    </div>
+
+    <div class="section">
+        <div class="section-title">🎯 解决的教育痛点</div>
+        <ul class="pain-list">
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：录播课程存储和带宽成本高，利润被压缩。</strong> 教育平台课程视频体积大，CDN流量费用高昂，中小教育机构难以承受。</div>
+            </li>
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：课程视频被盗版传播，知识版权受损。</strong> 缺乏有效的视频加密和版权保护机制，付费课程被非法传播和倒卖。</div>
+            </li>
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：海外学员播放卡顿，全球分发体验差。</strong> 缺乏全球加速节点，海外学员观看课程缓冲时间长，完课率低。</div>
+            </li>
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：视频内容无法被AI理解，缺乏智能检索和摘要。</strong> 海量课程视频内容无法被搜索和自动分析，学员查找知识点效率低。</div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="section-title">⚙️ 核心功能</div>
+        <div class="feature-grid">
+            <div class="feature-item"><div class="feature-name">📤 极速上传</div><div class="feature-desc">多端上传SDK，断点续传，99.5%上传成功率，支持TB级课程视频批量上传</div></div>
+            <div class="feature-item"><div class="feature-name">✂️ 极速高清转码</div><div class="feature-desc">AI智能压缩，节省50%+带宽成本，画质几乎无损，支持多清晰度自适应</div></div>
+            <div class="feature-item"><div class="feature-name">🔐 HLS加密 + 防盗链</div><div class="feature-desc">多重版权保护，防止课程视频被盗版传播，支持倍速播放、禁止下载等限制</div></div>
+            <div class="feature-item"><div class="feature-name">🌏 全球加速播放</div><div class="feature-desc">腾讯云全球2800+CDN节点，海外学员无缝观看，首屏加载<1s</div></div>
+            <div class="feature-item"><div class="feature-name">🤖 AI视频理解</div><div class="feature-desc">自动生成视频摘要、知识点标签、智能检索，学员可搜索视频内的讲解内容</div></div>
+            <div class="feature-item"><div class="feature-name">📊 播放数据分析</div><div class="feature-desc">学员观看行为分析（完播率、热点段落），帮助教师优化课程设计</div></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">📚 教育应用场景</div>
+        <div class="scene-tags">
+            <span class="scene-tag">录播课程托管</span>
+            <span class="scene-tag">直播回放管理</span>
+            <span class="scene-tag">课程版权保护</span>
+            <span class="scene-tag">全球课程分发</span>
+            <span class="scene-tag">AI视频检索</span>
+            <span class="scene-tag">学习行为分析</span>
+            <span class="scene-tag">多清晰度自适应</span>
+            <span class="scene-tag">倍速播放控制</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">📊 关键指标</div>
+        <div class="stats-grid">
+            <div class="stat-box"><div class="stat-number">50%+</div><div class="stat-label">带宽成本节省</div></div>
+            <div class="stat-box"><div class="stat-number">99.5%</div><div class="stat-label">上传成功率</div></div>
+            <div class="stat-box"><div class="stat-number">&lt;1s</div><div class="stat-label">首屏加载时间</div></div>
+            <div class="stat-box"><div class="stat-number">2800+</div><div class="stat-label">全球CDN节点</div></div>
+            <div class="stat-box"><div class="stat-number">10万+</div><div class="stat-label">服务企业客户</div></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">👥 教育领域客户案例（点击展开详情）</div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">🏫 腾讯课堂 — 录播课程托管</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">腾讯课堂作为国内最大在线教育平台之一，拥有海量录播课程，需要稳定、低成本、高可用性的视频托管和分发服务。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">VOD极速高清转码 + 全球CDN加速 + HLS加密版权保护，实现课程视频低成本存储、高速分发、防盗版三重保障。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值</div>
+                    <div class="case-detail-text">带宽成本降低55%，课程上传成功率99.5%+，海外学员播放卡顿率降低90%，盗版传播减少95%，平台完课率提升25%。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">🎓 K12教育平台 — 版权保护 + 学习分析</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">K12教育平台付费课程被大量盗版传播，同时缺乏学员观看行为数据，无法针对性优化课程设计。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">VOD HLS加密 + 防盗链 + 播放数据分析，实现课程视频全链路版权保护，同时采集学员观看行为（完播率、热点段落）。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值</div>
+                    <div class="case-detail-text">盗版传播减少98%，根据观看行为数据优化课程设计后，学员完课率提升35%，续课率提升28%。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">🌏 出海教育平台 — 全球课程分发</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">出海教育平台服务东南亚/欧美学员，海外观看卡顿严重，首屏加载时间>5s，学员流失率高。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">VOD全球2800+CDN节点加速，智能路由选择最优节点，支持多清晰度自适应（根据学员带宽自动调整）。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值</div>
+                    <div class="case-detail-text">海外学员首屏加载时间从5s降至<1s，卡顿率降低95%，完课率提升40%，助力教育出海业务快速增长。</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <div class="section-title">📊 竞品对比</div>
+        <p style="font-size:13px; color:#666; margin-bottom:16px; line-height:1.7;">VOD 与主流云厂商视频点播服务的核心指标对比，腾讯云在<strong style="color:#43e97b;">存储成本、全球加速节点、AI视频理解</strong>等维度具备显著优势。</p>
+
+        <table class="competitor-table">
+            <thead>
+                <tr>
+                    <th style="width:16%;">对比维度</th>
+                    <th style="width:17%;">腾讯云 VOD</th>
+                    <th style="width:17%;">阿里云 VOD</th>
+                    <th style="width:17%;">AWS MediaConvert</th>
+                    <th style="width:17%;">Azure Media Services</th>
+                    <th style="width:16%;">华为云 VOD</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="provider-name">存储成本</td>
+                    <td class="tencent-advantage">极速高清转码，节省50%+流量成本 <span class="advantage-tag">优势</span></td>
+                    <td class="neutral">转码节省约30%</td>
+                    <td class="neutral">按转码时长计费，成本较高</td>
+                    <td class="neutral">按编码单位计费，成本中等</td>
+                    <td class="neutral">转码节省约35%</td>
+                </tr>
+                <tr>
+                    <td class="provider-name">上传成功率</td>
+                    <td class="tencent-advantage">99.5% <span class="advantage-tag">优势</span></td>
+                    <td class="neutral">99.0%</td>
+                    <td class="neutral">98.5%</td>
+                    <td class="neutral">98.8%</td>
+                    <td class="neutral">99.0%</td>
+                </tr>
+                <tr>
+                    <td class="provider-name">全球加速节点</td>
+                    <td class="tencent-advantage">2800+ CDN节点 <span class="advantage-tag">优势</span></td>
+                    <td class="neutral">2800+ 节点</td>
+                    <td class="neutral">400+ CloudFront节点</td>
+                    <td class="neutral">130+ 国家/地区</td>
+                    <td class="neutral">2500+ 节点</td>
+                </tr>
+                <tr>
+                    <td class="provider-name">AI视频理解</td>
+                    <td class="tencent-advantage">自动生成摘要、知识点标签、智能检索 <span class="advantage-tag">优势</span></td>
+                    <td class="neutral">支持视频标签、审核</td>
+                    <td class="neutral">需配合AWS AI服务</td>
+                    <td class="neutral">需配合Azure AI服务</td>
+                    <td class="neutral">基础视频分析</td>
+                </tr>
+                <tr>
+                    <td class="provider-name">版权保护（DRM）</td>
+                    <td class="tencent-advantage">HLS加密 + 防盗链 + DRM全景 <span class="advantage-tag">优势</span></td>
+                    <td class="neutral">HLS加密 + DRM</td>
+                    <td class="neutral">支持DRM</td>
+                    <td class="neutral">支持DRM</td>
+                    <td class="neutral">HLS加密</td>
+                </tr>
+                <tr>
+                    <td class="provider-name">教育场景适配</td>
+                    <td class="tencent-advantage">课件摘要、倍速控制、学习行为分析 <span class="advantage-tag">优势</span></td>
+                    <td class="neutral">基础播放统计</td>
+                    <td class="neutral">通用方案，需定制</td>
+                    <td class="neutral">通用方案，需定制</td>
+                    <td class="neutral">基础播放统计</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="margin-top:20px; padding:16px; background:#f0faf4; border-radius:8px; border-left:3px solid #43e97b;">
+            <div style="font-size:13px; font-weight:700; color:#333; margin-bottom:8px;">🎯 教育场景核心优势总结</div>
+            <div style="font-size:12px; color:#555; line-height:1.8;">
+                <strong>① 版权保护（DRM）：</strong>HLS加密 + 防盗链 + 倍速播放控制，防止付费课程被非法传播和倒卖，盗版传播可减少95%+<br>
+                <strong>② 视频AI理解：</strong>自动生成课件摘要、知识点标签、支持视频内容智能检索，学员可搜索视频内的讲解内容，提升学习效率<br>
+                <strong>③ 全球加速（出海教育）：</strong>2800+ CDN节点覆盖全球，海外学员首屏加载<1s，卡顿率降低95%，助力教育出海业务增长
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleCase(el) { el.classList.toggle('expanded'); }
+</script>
+</body>
+</html>

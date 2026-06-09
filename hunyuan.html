@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>混元大模型 - 产品详情</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: -apple-system, 'PingFang SC', 'Noto Sans SC', sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }
+
+        .header { background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%); color: white; padding: 30px 40px; display: flex; align-items: center; gap: 24px; }
+        .back-link { color: #94a3b8; text-decoration: none; font-size: 14px; }
+        .back-link:hover { color: white; }
+        .header-icon { font-size: 48px; }
+        .header h1 { font-size: 24px; font-weight: 700; }
+        .header p { font-size: 14px; color: #94a3b8; margin-top: 4px; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 30px 24px; }
+
+        .section { background: white; border-radius: 16px; padding: 28px; margin-bottom: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); }
+        .section-title { font-size: 17px; font-weight: 700; color: #1a1a2e; margin-bottom: 18px; padding-left: 14px; border-left: 4px solid #6366f1; }
+
+        /* 痛点 */
+        .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .pain-item { display: flex; gap: 14px; padding: 16px; background: #f8f9fe; border-radius: 12px; border-left: 4px solid #6366f1; }
+        .pain-icon { font-size: 28px; flex-shrink: 0; }
+        .pain-title { font-size: 14px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+        .pain-desc { font-size: 12.5px; color: #666; line-height: 1.65; }
+        .pain-solution { font-size: 12px; color: #6366f1; margin-top: 6px; font-weight: 600; }
+
+        /* 功能矩阵 */
+        .feature-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+        .feature-card { background: #f8f9fe; border-radius: 12px; padding: 18px 16px; border-top: 3px solid #6366f1; }
+        .feature-name { font-size: 14px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+        .feature-desc { font-size: 12.5px; color: #666; line-height: 1.6; }
+
+        /* 模型矩阵 */
+        .model-matrix { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; margin-bottom: 18px; }
+        .model-card { background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border-radius: 12px; padding: 18px 14px; text-align: center; }
+        .model-card.orange { background: linear-gradient(135deg, #f59e0b, #f97316); }
+        .model-card.green { background: linear-gradient(135deg, #10b981, #059669); }
+        .model-card.rose { background: linear-gradient(135deg, #f43f5e, #e11d48); }
+        .model-card.teal { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+        .model-card.purple { background: linear-gradient(135deg, #8b5cf6, #7c3aed); }
+        .model-size { font-size: 20px; font-weight: 800; }
+        .model-label { font-size: 11px; opacity: 0.85; margin-top: 2px; }
+
+        /* 应用场景 */
+        .scene-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+        .scene-card { background: #f8f9fe; border-radius: 12px; padding: 18px 16px; }
+        .scene-name { font-size: 14px; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+        .scene-desc { font-size: 12.5px; color: #666; line-height: 1.6; }
+
+        /* 竞品对比 */
+        .comp-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .comp-table th { background: #6366f1; color: white; padding: 10px 12px; text-align: left; }
+        .comp-table th:first-child { border-radius: 8px 0 0 0; }
+        .comp-table th:last-child { border-radius: 0 8px 0 0; }
+        .comp-table td { padding: 9px 12px; border-bottom: 1px solid #f0f0f0; }
+        .comp-table tr:nth-child(even) td { background: #f8f9fe; }
+        .comp-table .highlight { background: #eef2ff !important; font-weight: 700; color: #4338ca; }
+        .badge-green { background: #dcfce7; color: #166534; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+        .badge-gray { background: #f3f4f6; color: #6b7280; padding: 2px 8px; border-radius: 4px; font-size: 12px; }
+
+        /* 客户案例 */
+        .case-item { font-size: 13px; color: #555; padding: 12px 0; border-bottom: 1px solid #e8e8e8; cursor: pointer; }
+        .case-item:last-child { border-bottom: none; }
+        .case-toggle { display: flex; align-items: center; justify-content: space-between; }
+        .case-company { font-weight: 600; color: #333; }
+        .case-arrow { font-size: 12px; color: #6366f1; transition: transform 0.2s; }
+        .case-item.expanded .case-arrow { transform: rotate(90deg); }
+        .case-detail { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+        .case-item.expanded .case-detail { max-height: 600px; padding-top: 10px; }
+        .case-detail-label { font-size: 11px; font-weight: 600; color: #6366f1; margin-bottom: 2px; }
+        .case-detail-text { font-size: 12px; color: #666; line-height: 1.55; }
+
+        /* 关键指标 */
+        .stats { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+        .stat-item { text-align: center; background: linear-gradient(135deg, #eef2ff, #e0e7ff); border-radius: 12px; padding: 18px 10px; }
+        .stat-number { font-size: 26px; font-weight: 800; color: #4338ca; }
+        .stat-label { font-size: 12px; color: #6366f1; margin-top: 2px; }
+
+        /*  Benchmark 表格 */
+        .bench-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 14px; }
+        .bench-table th { background: #1a1a2e; color: white; padding: 10px 12px; text-align: center; }
+        .bench-table td { padding: 9px 12px; border-bottom: 1px solid #f0f0f0; text-align: center; }
+        .bench-table tr:nth-child(even) td { background: #f8f9fe; }
+        .bench-table .best { background: #dcfce7 !important; font-weight: 700; color: #166534; }
+        .bench-table .second { background: #eef2ff !important; font-weight: 600; color: #4338ca; }
+
+        /* 评测数据图片展示 */
+        .benchmark-gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .benchmark-card { background: white; border-radius: 12px; border: 1px solid #e5e7eb; overflow: hidden; transition: all 0.2s; cursor: pointer; }
+        .benchmark-card:hover { border-color: #dc2626; box-shadow: 0 4px 16px rgba(220,38,38,0.1); transform: translateY(-2px); }
+        .benchmark-card img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        .benchmark-info { padding: 12px 14px; }
+        .benchmark-title { font-size: 13px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+        .benchmark-desc { font-size: 11.5px; color: #666; line-height: 1.5; }
+        .benchmark-tag { display: inline-block; background: #fef2f2; color: #dc2626; font-size: 10px; padding: 2px 8px; border-radius: 10px; margin-top: 6px; font-weight: 600; }
+
+        /* 图片弹窗 */
+        .img-modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 1000; justify-content: center; align-items: center; }
+        .img-modal.active { display: flex; }
+        .img-modal img { max-width: 90%; max-height: 90%; border-radius: 8px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); }
+        .img-modal-close { position: absolute; top: 20px; right: 30px; color: white; font-size: 32px; cursor: pointer; }
+
+        .footer { text-align: center; font-size: 12px; color: #aaa; padding: 20px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <a href="index.html" class="back-link">← 返回产品矩阵</a>
+    <div style="flex:1;">
+        <div style="display:flex;align-items:center;gap:16px;">
+            <div style="font-size:48px;">🧠</div>
+            <div>
+                <div class="header-tag" style="display:inline-block;background:rgba(255,255,255,0.15);color:#a5b4fc;font-size:11px;padding:3px 10px;border-radius:20px;margin-bottom:6px;">全链路自研 · 国产大模型 · 2025最新</div>
+                <h1>混元大模型</h1>
+                <p>腾讯全链路自研大模型，Hybrid Mamba-MoE 架构，LMSYS Arena 全球前八</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+
+    <!-- 产品定义 -->
+    <div class="section">
+        <div class="section-title">📌 产品定义</div>
+        <div style="font-size:14px;color:#555;line-height:1.8;">
+            <p>混元大模型是腾讯全链路自研的大语言模型，坚持"做创新的长期主义者"，自2020年起投入新一代大模型技术研发。2025年陆续发布 <strong>TurboS</strong>（Hybrid Mamba-MoE 架构）、<strong>T1</strong>（推理模型）、<strong>A13B</strong>（开源Agent模型）、<strong>小尺寸模型</strong>（0.5B~7B）等新一代模型，在中文大模型评测中持续领先。</p>
+            <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
+                <span style="background:#eef2ff;color:#4338ca;padding:5px 14px;border-radius:20px;font-size:12.5px;font-weight:600;">全链路自研</span>
+                <span style="background:#eef2ff;color:#4338ca;padding:5px 14px;border-radius:20px;font-size:12.5px;font-weight:600;">Hybrid Mamba-MoE</span>
+                <span style="background:#eef2ff;color:#4338ca;padding:5px 14px;border-radius:20px;font-size:12.5px;font-weight:600;">LMSYS Arena 全球前八</span>
+                <span style="background:#eef2ff;color:#4338ca;padding:5px 14px;border-radius:20px;font-size:12.5px;font-weight:600;">600+内部业务验证</span>
+                <span style="background:#eef2ff;color:#4338ca;padding:5px 14px;border-radius:20px;font-size:12.5px;font-weight:600;">通过腾讯云对外输出</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- 关键指标 -->
+    <div class="section">
+        <div class="section-title">📊 关键指标</div>
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">295B</div>
+                <div class="stat-label">Hy3 preview 总参数</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">21B</div>
+                <div class="stat-label">Hy3 preview 激活参数</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">54%</div>
+                <div class="stat-label">Hy3 首token延迟降低</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">99.99%+</div>
+                <div class="stat-label">Hy3 任务成功率</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">🧠 混元模型矩阵（2025最新）</div>
+        <div class="model-matrix">
+            <div class="model-card" style="background:linear-gradient(135deg, #dc2626, #ef4444);">
+                <div class="model-size">Hy3 preview</div>
+                <div class="model-label">最新旗舰 · 2025.06 开源</div>
+            </div>
+            <div class="model-card teal">
+                <div class="model-size">TurboS</div>
+                <div class="model-label">旗舰基础模型 · 2025.02</div>
+            </div>
+            <div class="model-card rose">
+                <div class="model-size">T1</div>
+                <div class="model-label">推理模型 · 2025.03</div>
+            </div>
+            <div class="model-card orange">
+                <div class="model-size">A13B</div>
+                <div class="model-label">开源Agent模型 · 2025.06</div>
+            </div>
+        </div>
+        <div style="font-size:13px;color:#666;line-height:1.7;">
+            <p>🔥 <strong>Hy3 preview</strong>（2025.06 发布并开源）：快慢思考融合的混合专家模型，总参数<strong>295B</strong>，激活参数<strong>21B</strong>，最大支持<strong>256K</strong>上下文。首token延迟降低<strong>54%</strong>，端到端时长降低<strong>47%</strong>，成功率提升至<strong>99.99%+</strong>。在SWE-Bench Verified、Terminal-Bench 2.0、BrowseComp、WideSearch等基准中取得强竞争力结果。</p>
+            <p style="margin-top:6px;">📌 <strong>TurboS</strong>（2025.02.27发布）：业界首个超大规模 Hybrid-Transformer-Mamba MoE 架构，总参数560B，激活56B。首字时延降低44%，输出速度翻倍。LMSYS Arena 全球前八（1356分），MMLU 89.5。</p>
+            <p style="margin-top:6px;">📌 <strong>T1</strong>（2025.03发布）：基于TurboS的推理模型，MMLU-PRO 87.2（仅次于OpenAI o1），MATH-500 96.2，推理速度60-80 tokens/s，定价1元/百万输入token。</p>
+            <p style="margin-top:6px;">📌 <strong>A13B</strong>（2025.06.27发布）：总参数80B，激活13B，开源。AIME2024 87.3（超过DeepSeek-R1 79.8和OpenAI o1），Agent能力强化，支持超30种智能体指令。</p>
+        </div>
+    </div>
+
+    <!-- Hy3 preview 核心能力 -->
+    <div class="section" style="border:2px solid #dc2626;">
+        <div class="section-title">🔥 Hy3 preview - 最新旗舰模型（2025.06 发布并开源）</div>
+        <div style="font-size:14px;color:#555;line-height:1.8;margin-bottom:18px;">
+            <p>Hy3 preview 是腾讯混元重建后训练的第一个模型，也是混元迄今最智能的模型。这是一个<strong>快慢思考融合的混合专家模型</strong>，总参数<strong>295B</strong>，激活参数<strong>21B</strong>，最大支持<strong>256K</strong>上下文长度。</p>
+            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+                <span style="background:#fef2f2;color:#dc2626;padding:5px 14px;border-radius:20px;font-size:12.5px;font-weight:600;">快慢思考融合</span>
+                <span style="background:#fef2f2;color:#dc2626;padding:5px 14px;border-radius:20px;font-size:12.5px;font-weight:600;">295B总参数/21B激活</span>
+                <span style="background:#fef2f2;color:#dc2626;padding:5px 14px;border-radius:20px;font-size:12.5px;font-weight:600;">首token延迟降低54%</span>
+                <span style="background:#fef2f2;color:#dc2626;padding:5px 14px;border-radius:20px;font-size:12.5px;font-weight:600;">已在GitHub/HuggingFace开源</span>
+            </div>
+        </div>
+
+        <div style="font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:12px;">核心能力大幅提升</div>
+        <div class="feature-grid" style="margin-bottom:18px;">
+            <div class="feature-card" style="border-top-color:#dc2626;">
+                <div class="feature-name">🧠 复杂推理</div>
+                <div class="feature-desc">在FrontierScience Olympiad、IMO Answer Bench等高难度理工科推理任务中表现突出，通过清华大学求真书院数学博资考（26春）和全国中学生生物学联赛（CHSBO 2025）。</div>
+            </div>
+            <div class="feature-card" style="border-top-color:#dc2626;">
+                <div class="feature-name">📚 上下文学习和指令遵循</div>
+                <div class="feature-desc">基于CL-bench和CL-bench-Life评估，显著提升上下文学习和指令遵循能力，理解杂乱冗长的上下文并遵从复杂多变的规则。</div>
+            </div>
+            <div class="feature-card" style="border-top-color:#dc2626;">
+                <div class="feature-name">💻 代码和智能体</div>
+                <div class="feature-desc">提升最为显著的方向。在SWE-Bench Verified、Terminal-Bench 2.0等代码智能体基准和BrowseComp、WideSearch等搜索智能体基准中取得强竞争力结果。</div>
+            </div>
+            <div class="feature-card" style="border-top-color:#dc2626;">
+                <div class="feature-name">💬 自然对话和用户理解</div>
+                <div class="feature-desc">事实性错误显著降低，能更精准理解用户的模糊意图和碎片化输入，回复风格更加共情，内容更具深度。在元宝灰度测试中用户活跃度大幅增长。</div>
+            </div>
+        </div>
+
+        <div style="font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:12px;">产品落地反馈</div>
+        <div style="font-size:13px;color:#555;line-height:1.8;">
+            <p>✅ <strong>已在以下产品上线</strong>：元宝、CodeBuddy、WorkBuddy、QQ、ima、QQ浏览器、腾讯文档、腾讯乐享、微信公众号、腾讯新闻、腾讯自选股、和平精英、腾讯客服</p>
+            <p style="margin-top:8px;">✅ <strong>已支持开源智能体产品</strong>：OpenClaw、OpenCode、KiloCode</p>
+            <p style="margin-top:8px;">✅ <strong>开源平台</strong>：GitHub、HuggingFace、ModelScope、GitCode，支持vLLM、SGLang等主流推理框架</p>
+            <p style="margin-top:8px;">✅ <strong>腾讯云API</strong>：个人版定价最低28元/月，成本相比上一代模型大幅下降</p>
+        </div>
+    </div>
+
+    <!-- Hy3 preview 评测数据图表 -->
+    <div class="section" style="border:2px solid #dc2626;">
+        <div class="section-title">📊 Hy3 preview 评测数据图表（点击放大查看）</div>
+        <div style="font-size:13px;color:#666;line-height:1.6;margin-bottom:16px;">
+            以下图表来自混元官方微信公众号发布的 Hy3 preview 评测数据，展示 Hy3 preview 与 Hy2、GLM-5、Kimi-K2.5、Gemini-3.1-Pro、GPT-5.4 xhigh、Claude-Opus-4.6 等主流模型的详细对比。<strong>点击任意图表可放大查看。</strong>
+        </div>
+        <div class="benchmark-gallery">
+            <div class="benchmark-card" onclick="openModal('images/hunyuan_benchmarks/reasoning.png')">
+                <img src="images/hunyuan_benchmarks/reasoning.png" alt="复杂推理评测">
+                <div class="benchmark-info">
+                    <div class="benchmark-title">🧠 复杂推理评测</div>
+                    <div class="benchmark-desc">FrontierScience Olympiad、IMO Answer Bench、HLE、GPQA-Diamond、清华求真书院数学博资考、CHSBO 2025</div>
+                    <span class="benchmark-tag">6项基准测试</span>
+                </div>
+            </div>
+            <div class="benchmark-card" onclick="openModal('images/hunyuan_benchmarks/context_learning.png')">
+                <img src="images/hunyuan_benchmarks/context_learning.png" alt="上下文学习评测">
+                <div class="benchmark-info">
+                    <div class="benchmark-title">📚 上下文学习与指令遵循</div>
+                    <div class="benchmark-desc">AdvancedIF、AA-LCR、LongBench v2、CL-bench、CL-bench Life 等创新性评测</div>
+                    <span class="benchmark-tag">5项基准测试</span>
+                </div>
+            </div>
+            <div class="benchmark-card" onclick="openModal('images/hunyuan_benchmarks/coding_agent.png')">
+                <img src="images/hunyuan_benchmarks/coding_agent.png" alt="代码和智能体评测">
+                <div class="benchmark-info">
+                    <div class="benchmark-title">💻 代码和智能体评测</div>
+                    <div class="benchmark-desc">SWE-Bench Verified、Terminal-Bench 2.0、BrowseComp、WideSearch（含Hy2对比趋势）</div>
+                    <span class="benchmark-tag">4项基准测试 + 趋势</span>
+                </div>
+            </div>
+            <div class="benchmark-card" onclick="openModal('images/hunyuan_benchmarks/claw_eval.png')">
+                <img src="images/hunyuan_benchmarks/claw_eval.png" alt="ClawEval和WildClawBench">
+                <div class="benchmark-info">
+                    <div class="benchmark-title">🤖 通用智能体评测</div>
+                    <div class="benchmark-desc">WildClawBench (text-only) 和 ClawEval (pass^3) 智能体综合能力对比</div>
+                    <span class="benchmark-tag">2项Agent基准</span>
+                </div>
+            </div>
+            <div class="benchmark-card" onclick="openModal('images/hunyuan_benchmarks/internal_eval.png')">
+                <img src="images/hunyuan_benchmarks/internal_eval.png" alt="内部评测集">
+                <div class="benchmark-info">
+                    <div class="benchmark-title">🔬 内部真实场景评测</div>
+                    <div class="benchmark-desc">Hy-Backend（后端工程）、Hy-Vibe（用户开发交互）、Hy-SWE Max（高难度软件工程）</div>
+                    <span class="benchmark-tag">3项内部评测</span>
+                </div>
+            </div>
+            <div class="benchmark-card" onclick="openModal('images/hunyuan_benchmarks/agent_benchmarks.png')">
+                <img src="images/hunyuan_benchmarks/agent_benchmarks.png" alt="Agent Benchmarks综合对比">
+                <div class="benchmark-info">
+                    <div class="benchmark-title">📈 Agent Benchmarks综合对比</div>
+                    <div class="benchmark-desc">16项Agent基准综合评分 vs 模型参数规模，Hy3 preview以295B参数达到高性价比</div>
+                    <span class="benchmark-tag">综合性价比</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 解决痛点 -->
+    <div class="section">
+        <div class="section-title">🎯 解决的教育痛点</div>
+        <div class="pain-grid">
+            <div class="pain-item">
+                <div class="pain-icon">📝</div>
+                <div>
+                    <div class="pain-title">❌ 教学内容创作效率低</div>
+                    <div class="pain-desc">教师需花费大量时间撰写教案、出题、总结，重复性劳动占用教学精力。</div>
+                    <div class="pain-solution">✅ 混元大模型：一句话生成教案/试卷/课件，续写润色校对一站式完成</div>
+                </div>
+            </div>
+            <div class="pain-item">
+                <div class="pain-icon">🤖</div>
+                <div>
+                    <div class="pain-title">❌ 智能答疑/陪练效果差</div>
+                    <div class="pain-desc">传统AI客服式答疑机械生硬，无法理解复杂上下文，学生体验差。</div>
+                    <div class="pain-solution">✅ 混元大模型：多轮对话理解能力强，支持Function Call调用教学工具，拟人化答疑</div>
+                </div>
+            </div>
+            <div class="pain-item">
+                <div class="pain-icon">📊</div>
+                <div>
+                    <div class="pain-title">❌ 学习数据分析门槛高</div>
+                    <div class="pain-desc">教育机构缺乏数据分析能力，海量学习行为数据无法转化为教学洞察。</div>
+                    <div class="pain-solution">✅ 混元ChatBI：自然语言提问→自动生成图表+分析结论，小白也会数据分析</div>
+                </div>
+            </div>
+            <div class="pain-item">
+                <div class="pain-icon">🔒</div>
+                <div>
+                    <div class="pain-title">❌ 数据隐私/私有化部署难</div>
+                    <div class="pain-desc">教育数据敏感，公有云大模型无法打消学校/机构的合规顾虑。</div>
+                    <div class="pain-solution">✅ 混元支持私有化部署，全链路自研自主可控，通过可信AI最高评估</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 核心能力 -->
+    <div class="section">
+        <div class="section-title">⚙️ 核心能力 / 功能矩阵</div>
+        <div class="feature-grid">
+            <div class="feature-card" style="border-top-color:#6366f1;">
+                <div class="feature-name">📝 文本生成与创作</div>
+                <div class="feature-desc">遵循指令进行各类文本创作，支持续写、润色、校阅、翻译、总结。教育场景：教案生成、作文批改、知识点总结。</div>
+            </div>
+            <div class="feature-card" style="border-top-color:#f59e0b;">
+                <div class="feature-name">🔁 多轮对话理解</div>
+                <div class="feature-desc">支持超长上下文（256K+），精准理解复杂指令和上下文关联。教育场景：AI口语陪练、智能答疑助手。</div>
+            </div>
+            <div class="feature-card" style="border-top-color:#10b981;">
+                <div class="feature-name">🛠️ Function Call</div>
+                <div class="feature-desc">理解用户意图并调用外部工具/API，实现复杂任务自动化。教育场景：调用题库API自动出题、调用阅卷系统查询成绩。</div>
+            </div>
+            <div class="feature-card" style="border-top-color:#f43f5e;">
+                <div class="feature-name">🖼️ 多模态理解（图生文）</div>
+                <div class="feature-desc">支持图片输入，理解图像内容并生成描述/答案。教育场景：拍题答疑、试卷图片转文字、图表理解。</div>
+            </div>
+            <div class="feature-card" style="border-top-color:#8b5cf6;">
+                <div class="feature-name">💻 代码生成与补全</div>
+                <div class="feature-desc">支持自然语言生成代码、代码补全、漏洞检测、自动修复。教育场景：编程教学辅助、代码作业自动批改。</div>
+            </div>
+            <div class="feature-card" style="border-top-color:#06b6d4;">
+                <div class="feature-name">📊 ChatBI 数据分析</div>
+                <div class="feature-desc">自然语言提问→自动生成SQL/图表/分析结论。教育场景：学习进度分析、班级成绩对比、知识掌握度可视化。</div>
+            </div>
+            <div class="feature-card" style="border-top-color:#f59e0b;">
+                <div class="feature-name">🎨 文生图 / 多模态生成</div>
+                <div class="feature-desc">支持根据文本描述生成配图，多模态MoE模型效果国内第一。教育场景：教学配图自动生成、课件插图创作。</div>
+            </div>
+            <div class="feature-card" style="border-top-color:#6366f1;">
+                <div class="feature-name">📚 RAG 知识库问答</div>
+                <div class="feature-desc">接入业务知识库，基于私有文档精准问答，维护成本低。教育场景：校本知识库问答、课程大纲答疑、政策文件解读。</div>
+            </div>
+            <div class="feature-card" style="border-top-color:#10b981;">
+                <div class="feature-name">🔐 私有化部署</div>
+                <div class="feature-desc">支持私有化部署，数据不出校/机构，通过可信AI最高评估。教育场景：学校智慧校园、教育局区域平台、合规要求高的场景。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 应用场景 -->
+    <div class="section">
+        <div class="section-title">🏫 教育应用场景</div>
+        <div class="scene-grid">
+            <div class="scene-card">
+                <div class="scene-name">📝 AI教学助手（腾讯文档式体验）</div>
+                <div class="scene-desc">一句话生成教案/课件/PPT/思维导图，续写润色校对一站式完成。支持全品类文档生成，跨品类信息处理和形态切换。</div>
+            </div>
+            <div class="scene-card">
+                <div class="scene-name">🤖 AI口语陪练 / 智能答疑</div>
+                <div class="scene-desc">多轮对话理解能力强，支持Function Call调用教学工具，拟人化答疑体验。结合TTS+ASR实现语音交互闭环。</div>
+            </div>
+            <div class="scene-card">
+                <div class="scene-name">📊 教育数据分析（ChatBI）</div>
+                <div class="scene-desc">老师/管理员自然语言提问，自动生成学习进度图表、班级成绩对比、知识掌握度可视化，小白也会用。</div>
+            </div>
+            <div class="scene-card">
+                <div class="scene-name">🖼️ AI拍题答疑 / 多模态</div>
+                <div class="scene-desc">学生拍照上传题目，混元多模态理解图片内容，生成解题步骤和知识点讲解。支持试卷图片转文字。</div>
+            </div>
+            <div class="scene-card">
+                <div class="scene-name">💻 编程教学辅助</div>
+                <div class="scene-desc">代码生成、补全、漏洞检测、自动修复。支持编程作业自动批改，降低教师批改负担。</div>
+            </div>
+            <div class="scene-card">
+                <div class="scene-name">📚 校本知识库问答（RAG）</div>
+                <div class="scene-desc">接入学校/机构自有知识库（教案、大纲、政策文件），精准回答师生问题，维护成本低，开箱即用。</div>
+            </div>
+            <div class="scene-card">
+                <div class="scene-name">🎓 智慧校园 / 私有化部署</div>
+                <div class="scene-desc">混元支持私有化部署，数据不出校，通过可信AI最高评估。适用于教育局区域平台、高校智慧校园。</div>
+            </div>
+            <div class="scene-card">
+                <div class="scene-name">📹️ 腾讯会议AI小助手（远程教育）</div>
+                <div class="scene-desc">远程课堂前/中/后全流程AI辅助：会前议程生成、会中实时问答、会后自动总结，提升远程教学效率。</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 竞品对比 - 详细性能对比 -->
+    <div class="section">
+        <div class="section-title">📊 竞品对比 - 性能基准测试</div>
+        <div style="background:#fefce8;border-radius:10px;padding:14px 18px;margin-bottom:18px;font-size:13px;color:#92400e;line-height:1.7;">
+            💡 <strong>评测说明</strong>：数据来自第三方评测机构SuperCLUE、LMSYS Chatbot Arena、以及官方技术报告。Hy3 preview 是混元重建后最智能的模型，在复杂推理、代码和智能体能力上实现大幅提升。
+        </div>
+        
+        <p style="font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:12px;">📊 Hy3 preview 详细评测数据（来源：混元官方公众号）</p>
+
+        <p style="font-size:13px;font-weight:600;color:#1a1a2e;margin-bottom:8px;margin-top:18px;">🧠 复杂推理评测</p>
+        <table class="bench-table">
+            <thead>
+                <tr>
+                    <th>基准测试</th>
+                    <th style="background:#dc2626;">Hy3 preview</th>
+                    <th>Hy2</th>
+                    <th>GLM-5</th>
+                    <th>Kimi-K2.5</th>
+                    <th>Gemini-3.1-Pro</th>
+                    <th>GPT-5.4 xhigh</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">FrontierScience Olympiad</td>
+                    <td class="best">70.0</td>
+                    <td>63.3</td>
+                    <td>65.9</td>
+                    <td>67.8</td>
+                    <td>76.8</td>
+                    <td>76.8</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">IMO Answer Bench</td>
+                    <td>84.3</td>
+                    <td>74.9</td>
+                    <td>81.8</td>
+                    <td>82.5</td>
+                    <td>89.2</td>
+                    <td class="best">91.8</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">HLE</td>
+                    <td>30.0</td>
+                    <td>17.5</td>
+                    <td>30.5</td>
+                    <td>31.5</td>
+                    <td>39.8</td>
+                    <td class="best">44.4</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">GPQA-Diamond</td>
+                    <td>87.2</td>
+                    <td>80.9</td>
+                    <td>86.0</td>
+                    <td>87.6</td>
+                    <td>92.8</td>
+                    <td class="best">94.3</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">清华求真书院数学博资考</td>
+                    <td>88.4</td>
+                    <td>66.5</td>
+                    <td>77.7</td>
+                    <td>81.5</td>
+                    <td>95.5</td>
+                    <td class="best">99.3</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">CHSBO 2025</td>
+                    <td class="best">87.8</td>
+                    <td>82.9</td>
+                    <td>70.7</td>
+                    <td>78.0</td>
+                    <td>78.0</td>
+                    <td>85.4</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size:13px;font-weight:600;color:#1a1a2e;margin-bottom:8px;margin-top:24px;">📚 上下文学习与指令遵循</p>
+        <table class="bench-table">
+            <thead>
+                <tr>
+                    <th>基准测试</th>
+                    <th style="background:#dc2626;">Hy3 preview</th>
+                    <th>Hy2</th>
+                    <th>GLM-5</th>
+                    <th>Kimi-K2.5</th>
+                    <th>Gemini-3.1-Pro</th>
+                    <th>GPT-5.4 xhigh</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">AdvancedIF (CIF&CC)</td>
+                    <td>79.5</td>
+                    <td>72.4</td>
+                    <td>77.2</td>
+                    <td>78.5</td>
+                    <td>83.4</td>
+                    <td class="best">86.7</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">AA-LCR</td>
+                    <td>66.3</td>
+                    <td>56.0</td>
+                    <td>63.0</td>
+                    <td>65.3</td>
+                    <td>72.7</td>
+                    <td class="best">74.0</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">LongBench v2</td>
+                    <td>65.4</td>
+                    <td>56.4</td>
+                    <td>62.5</td>
+                    <td>65.6</td>
+                    <td>67.1</td>
+                    <td class="best">67.4</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">CL-bench</td>
+                    <td>22.8</td>
+                    <td>17.2</td>
+                    <td>19.3</td>
+                    <td>20.1</td>
+                    <td>21.3</td>
+                    <td class="best">26.7</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">CL-bench Life</td>
+                    <td>15.7</td>
+                    <td>8.5</td>
+                    <td>13.0</td>
+                    <td>13.0</td>
+                    <td>16.5</td>
+                    <td class="best">19.2</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size:13px;font-weight:600;color:#1a1a2e;margin-bottom:8px;margin-top:24px;">💻 代码和智能体评测</p>
+        <table class="bench-table">
+            <thead>
+                <tr>
+                    <th>基准测试</th>
+                    <th style="background:#dc2626;">Hy3 preview</th>
+                    <th>Hy2</th>
+                    <th style="font-size:12px;color:#666;">提升幅度</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">SWE-Bench Verified</td>
+                    <td class="best">74.4%</td>
+                    <td>53.0%</td>
+                    <td style="color:#dc2626;font-weight:700;">↑ 40.4%</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Terminal-Bench 2.0</td>
+                    <td class="best">54.4%</td>
+                    <td>23.2%</td>
+                    <td style="color:#dc2626;font-weight:700;">↑ 134.5%</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">BrowseComp</td>
+                    <td class="best">67.1%</td>
+                    <td>28.7%</td>
+                    <td style="color:#dc2626;font-weight:700;">↑ 133.8%</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">WideSearch</td>
+                    <td class="best">70.2%</td>
+                    <td>53.9%</td>
+                    <td style="color:#dc2626;font-weight:700;">↑ 30.2%</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size:13px;font-weight:600;color:#1a1a2e;margin-bottom:8px;margin-top:24px;">🤖 通用智能体评测</p>
+        <table class="bench-table">
+            <thead>
+                <tr>
+                    <th>基准测试</th>
+                    <th style="background:#dc2626;">Hy3 preview</th>
+                    <th>Hy2</th>
+                    <th>GLM-5</th>
+                    <th>Kimi-K2.5</th>
+                    <th>Claude-Opus-4.6</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">WildClawBench</td>
+                    <td>45.3</td>
+                    <td>33.7</td>
+                    <td>39.5</td>
+                    <td>46.4</td>
+                    <td class="best">60.4</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">ClawEval (pass^3)</td>
+                    <td>55.0</td>
+                    <td>32.4</td>
+                    <td>52.9</td>
+                    <td>57.7</td>
+                    <td class="best">66.3</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size:13px;font-weight:600;color:#1a1a2e;margin-bottom:8px;margin-top:24px;">🔬 内部真实场景评测</p>
+        <table class="bench-table">
+            <thead>
+                <tr>
+                    <th>基准测试</th>
+                    <th style="background:#dc2626;">Hy3 preview</th>
+                    <th>Hy2</th>
+                    <th>GLM-5</th>
+                    <th>Kimi-K2.5</th>
+                    <th>Claude-Opus-4.6</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Hy-Backend (后端工程)</td>
+                    <td class="best">54.7</td>
+                    <td>24.3</td>
+                    <td>48.6</td>
+                    <td>51.8</td>
+                    <td>65.2</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Hy-Vibe (用户开发交互)</td>
+                    <td>50.5</td>
+                    <td>28.5</td>
+                    <td>44.0</td>
+                    <td>60.0</td>
+                    <td class="best">70.0</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Hy-SWE Max (高难度软件工程)</td>
+                    <td>30.0</td>
+                    <td>8.3</td>
+                    <td>22.7</td>
+                    <td>31.3</td>
+                    <td class="best">44.7</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div style="background:#fef2f2;border-radius:10px;padding:14px 18px;margin-top:24px;font-size:13px;color:#7f1d1d;line-height:1.7;">
+            🔥 <strong>Hy3 preview 核心亮点</strong>：
+            <ul style="margin-top:6px;padding-left:20px;">
+                <li>代码和智能体能力提升最为显著：SWE-Bench Verified <strong>74.4%</strong>（vs Hy2 53.0%，提升40.4%），Terminal-Bench 2.0 <strong>54.4%</strong>（vs Hy2 23.2%，提升134.5%）</li>
+                <li>复杂推理全面领先：CHSBO 2025 <strong>87.8</strong>（全场最高），清华求真书院数学博资考 <strong>88.4</strong>（vs Hy2 66.5，提升32.9%）</li>
+                <li>上下文学习大幅提升：CL-bench <strong>22.8</strong>（vs Hy2 17.2，提升32.6%），CL-bench Life <strong>15.7</strong>（vs Hy2 8.5，提升84.7%）</li>
+                <li>高性价比：295B参数，Agent Benchmarks综合评分约57，远超Hy2（400B参数，约35分）</li>
+            </ul>
+        </div>
+
+        <p style="font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:12px;margin-top:24px;">混元 TurboS/T1 vs 主流大模型（基准测试）</p>
+        <table class="bench-table">
+            <thead>
+                <tr>
+                    <th>基准测试</th>
+                    <th style="background:#4338ca;">混元 TurboS</th>
+                    <th style="background:#4338ca;">混元 T1</th>
+                    <th>OpenAI GPT-4o</th>
+                    <th>OpenAI o1</th>
+                    <th>DeepSeek R1</th>
+                    <th>LLaMA 3.1</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">MMLU</td>
+                    <td class="best">89.5</td>
+                    <td>—</td>
+                    <td>88.7</td>
+                    <td>—</td>
+                    <td>88.4</td>
+                    <td>85.2</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">MMLU-PRO</td>
+                    <td>—</td>
+                    <td class="best">87.2</td>
+                    <td>—</td>
+                    <td>89.3</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">MATH-500</td>
+                    <td>—</td>
+                    <td class="best">96.2</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>96.0</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">GPQA-Diamond</td>
+                    <td>—</td>
+                    <td class="second">69.3</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">LiveCodeBench</td>
+                    <td>—</td>
+                    <td class="second">64.9</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">ArenaHard</td>
+                    <td>—</td>
+                    <td class="second">91.9</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">LMSYS Arena</td>
+                    <td class="best">1356 (全球前8)</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                    <td>—</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p style="font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:12px;margin-top:24px;">💰 主流大模型 API Token 价格对比（元/百万tokens）</p>
+        <div style="background:#f0fdf4;border-radius:10px;padding:14px 18px;margin-bottom:18px;font-size:13px;color:#166534;line-height:1.7;">
+            💡 <strong>说明</strong>：价格为各模型官方API输入/输出单价（人民币元/百万tokens），带 * 为美元换算（≈7.2）。缓存命中/折扣价未计入。混元 Hy3 preview 按 TokenHub 后付费标准价，Token Plan 包月可低至 <strong>0.72元/百万tokens</strong>。
+        </div>
+        <table class="bench-table">
+            <thead>
+                <tr>
+                    <th>模型</th>
+                    <th>上下文</th>
+                    <th>输入价格</th>
+                    <th>输出价格</th>
+                    <th>性价比亮点</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr style="background:#fef2f2;">
+                    <td style="font-weight:700;color:#dc2626;text-align:left;">混元 Hy3 preview</td>
+                    <td>256K</td>
+                    <td class="best">1.2～2.0 元</td>
+                    <td class="best">4～8 元</td>
+                    <td style="font-size:12px;color:#dc2626;">Token Plan低至 0.72元/百万tokens</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">混元 TurboS</td>
+                    <td>256K</td>
+                    <td>0.96 元</td>
+                    <td>2.4 元</td>
+                    <td style="font-size:12px;color:#666;">性价比旗舰</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">混元 T1</td>
+                    <td>256K</td>
+                    <td>1.0 元</td>
+                    <td>4.0 元</td>
+                    <td style="font-size:12px;color:#666;">推理模型，1元/百万输入</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">混元 A13B</td>
+                    <td>32K</td>
+                    <td>0.6 元</td>
+                    <td>2.4 元</td>
+                    <td style="font-size:12px;color:#666;">开源Agent模型</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">GPT-5.5</td>
+                    <td>270K</td>
+                    <td>36* 元</td>
+                    <td>216* 元</td>
+                    <td style="font-size:12px;color:#666;">旗舰最高价</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">GPT-5.4</td>
+                    <td>270K</td>
+                    <td>18* 元</td>
+                    <td>108* 元</td>
+                    <td style="font-size:12px;color:#666;">高性价比旗舰</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">GPT-5.4 mini</td>
+                    <td>270K</td>
+                    <td>5.4* 元</td>
+                    <td>32.4* 元</td>
+                    <td style="font-size:12px;color:#666;">轻量版</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Gemini 3 Pro Preview</td>
+                    <td>1M</td>
+                    <td>14.4*～28.8* 元</td>
+                    <td>86.4*～129.6* 元</td>
+                    <td style="font-size:12px;color:#666;">>200K 加价</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Gemini 2.5 Pro</td>
+                    <td>1M</td>
+                    <td>9*～18* 元</td>
+                    <td>72*～108* 元</td>
+                    <td style="font-size:12px;color:#666;">生产推荐</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Gemini 2.5 Flash</td>
+                    <td>1M</td>
+                    <td>2.16* 元</td>
+                    <td>18* 元</td>
+                    <td style="font-size:12px;color:#666;">高性价比</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Gemini 2.5 Flash-Lite</td>
+                    <td>1M</td>
+                    <td class="best">0.72* 元</td>
+                    <td>2.88* 元</td>
+                    <td style="font-size:12px;color:#666;">超低输入价</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">MiniMax M3（512K内）</td>
+                    <td>1M</td>
+                    <td>2.1～4.2 元</td>
+                    <td>—</td>
+                    <td style="font-size:12px;color:#666;">限时5折 2.1元</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">MiniMax M2.7</td>
+                    <td>1M</td>
+                    <td>2.1 元</td>
+                    <td>8.4 元</td>
+                    <td style="font-size:12px;color:#666;">缓存命中 0.42元</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Qwen3-Max（≤32K）</td>
+                    <td>252K</td>
+                    <td>2.5 元</td>
+                    <td>10 元</td>
+                    <td style="font-size:12px;color:#666;">阿里旗舰</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Qwen3.5-Plus（≤128K）</td>
+                    <td>256K</td>
+                    <td>0.8 元</td>
+                    <td>4.8 元</td>
+                    <td style="font-size:12px;color:#666;">高性价比</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Qwen-Long</td>
+                    <td>10M</td>
+                    <td class="best">0.5 元</td>
+                    <td>2 元</td>
+                    <td style="font-size:12px;color:#666;">超长文本最低价</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Doubao-Seed-2.0-mini</td>
+                    <td>256K</td>
+                    <td class="best">0.2 元</td>
+                    <td>2 元</td>
+                    <td style="font-size:12px;color:#666;">火山最低价</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">Doubao-Seed-2.0-lite</td>
+                    <td>256K</td>
+                    <td>0.6 元</td>
+                    <td>3.6 元</td>
+                    <td style="font-size:12px;color:#666;">均衡性价比</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">LLaMA 4 Scout</td>
+                    <td>10M</td>
+                    <td class="best">0.58* 元</td>
+                    <td>2.16* 元</td>
+                    <td style="font-size:12px;color:#666;">Meta 开源最低价</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">LLaMA 4 Maverick</td>
+                    <td>1M</td>
+                    <td>1.08* 元</td>
+                    <td>4.32* 元</td>
+                    <td style="font-size:12px;color:#666;">开源旗舰</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="background:#eff6ff;border-radius:10px;padding:14px 18px;margin-top:12px;font-size:13px;color:#1e40af;line-height:1.7;">
+            📊 <strong>价格小结</strong>：
+            <ul style="margin-top:6px;padding-left:20px;">
+                <li><strong>最低输入价</strong>：Doubao-Seed-2.0-mini（0.2元）、LLaMA 4 Scout（0.58*元）、Qwen-Long（0.5元）</li>
+                <li><strong>中文场景性价比最高</strong>：混元 Hy3 preview Token Plan（低至0.72元/百万tokens）+ 中文能力领先</li>
+                <li><strong>超长上下文（>256K）最便宜</strong>：Qwen-Long（10M上下文，0.5元/百万tokens输入）</li>
+                <li><strong>输出最贵</strong>：GPT-5.5（216*元/百万tokens），是混元 Hy3 preview 的27倍</li>
+            </ul>
+        </div>
+
+        <p style="font-size:14px;font-weight:700;color:#1a1a2e;margin-bottom:12px;margin-top:24px;">综合对比</p>
+        <table class="comp-table">
+            <thead>
+                <tr>
+                    <th>对比维度</th>
+                    <th style="background:#4338ca;">混元大模型</th>
+                    <th>OpenAI GPT-4o</th>
+                    <th>Meta LLaMA 3.1</th>
+                    <th>DeepSeek R1</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;">中文能力</td>
+                    <td class="highlight">国内第一</td>
+                    <td>英文强/中文较好</td>
+                    <td>英文强/中文一般</td>
+                    <td>国内前列</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;">架构创新</td>
+                    <td class="highlight">Hybrid Mamba-MoE</td>
+                    <td>MoE</td>
+                    <td>Transformer</td>
+                    <td>MoE + 推理</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;">推理速度</td>
+                    <td class="highlight">TurboS: 2x加速</td>
+                    <td>标准</td>
+                    <td>标准</td>
+                    <td>T1: 60-80 tok/s</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;">首字时延</td>
+                    <td class="highlight">降低44%</td>
+                    <td>标准</td>
+                    <td>标准</td>
+                    <td>—</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;">上下文长度</td>
+                    <td class="highlight">256K (小尺寸)</td>
+                    <td>128K</td>
+                    <td>128K</td>
+                    <td>64K</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;">开源版本</td>
+                    <td class="highlight">✅ A13B/7B等</td>
+                    <td>❌ 仅API</td>
+                    <td>✅ 开源</td>
+                    <td>✅ 开源</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;">Agent能力</td>
+                    <td class="highlight">A13B BFCL 78.3</td>
+                    <td>强</td>
+                    <td>中等</td>
+                    <td>56.9</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;">价格优势</td>
+                    <td class="highlight">TurboS: 0.8元/百万tok</td>
+                    <td>较高</td>
+                    <td>开源免费</td>
+                    <td>较低</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;">私有化部署</td>
+                    <td class="highlight">✅ 全栈自主可控</td>
+                    <td>❌ 仅API</td>
+                    <td>✅ 支持</td>
+                    <td>✅ 支持</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="font-size:12px;color:#666;margin-top:10px;">✅ 混元核心差异化：<strong>Hybrid Mamba-MoE架构创新 + 推理速度优势 + 中文能力领先 + 腾讯生态整合 + 私有化部署能力</strong></div>
+    </div>
+
+    <!-- Hy3 preview 产品落地性能提升 -->
+    <div class="section" style="border:2px solid #dc2626;background:#fef2f2;">
+        <div class="section-title">🔥 Hy3 preview 产品落地性能提升（对比上一代Hy2）</div>
+        <table class="bench-table">
+            <thead>
+                <tr>
+                    <th>应用场景</th>
+                    <th style="background:#dc2626;">性能提升</th>
+                    <th>详细数据</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">CodeBuddy/WorkBuddy</td>
+                    <td class="best">首token延迟降低54%</td>
+                    <td>端到端时长降低47%，成功率提升至99.99%+，可稳定驱动最长495步复杂Agent工作流</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">腾讯文档AI PPT</td>
+                    <td class="best">生成成功率提升20%</td>
+                    <td>评测得分提升10%，生成耗时缩短20%，模版选择/色彩匹配/大纲生成表现优异</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">QQ小Q助手</td>
+                    <td class="best">响应速度显著提升</td>
+                    <td>长文本首字节时延、整体响应速度、流式输出效率优化，数学推理表现提升明显</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">元宝产品</td>
+                    <td class="best">用户活跃度大幅增长</td>
+                    <td>事实性错误显著降低，精准理解模糊意图和碎片化输入，回复风格更共情</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">微信公众号AI客服</td>
+                    <td class="best">意图理解全面升级</td>
+                    <td>复杂上下文承接和知识信息组织更成熟，过度脑补/主观代入/情绪化表达显著减少</td>
+                </tr>
+                <tr>
+                    <td style="font-weight:600;text-align:left;">和平精英AI NPC</td>
+                    <td class="best">拟人化扮演能力突出</td>
+                    <td>精准理解角色设定，针对开放性问题输出高关联/高增量内容，回复节奏贴近真实玩家</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="font-size:13px;color:#555;line-height:1.7;margin-top:14px;">
+            <p>📌 <strong>开源与商业化</strong>：Hy3 preview 的模型权重、代码已在 GitHub、HuggingFace、ModelScope、GitCode 等平台开源，支持 vLLM、SGLang 等主流推理框架。腾讯云API个人版定价最低<strong>28元/月</strong>。</p>
+            <p style="margin-top:6px;">📌 <strong>已上线产品</strong>：元宝、CodeBuddy、WorkBuddy、QQ、ima、QQ浏览器、腾讯文档、腾讯乐享、微信公众号、腾讯新闻、腾讯自选股、和平精英、腾讯客服</p>
+        </div>
+    </div>
+
+    <!-- 客户案例 -->
+    <div class="section">
+        <div class="section-title">👥 标杆案例（点击展开详情）</div>
+
+        <div class="case-item" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <div class="case-company">📝 腾讯文档 — AI智能助手</div>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-label">项目背景</div>
+                <div class="case-detail-text">腾讯文档是腾讯内部高频使用的协作工具，用户需要在文档/表格/PPT等品类中提升创作效率，降低重复性劳动。</div>
+                <div class="case-detail-label" style="margin-top:8px;">解决方案</div>
+                <div class="case-detail-text">接入混元大模型，实现「一句话生成全品类文档」（Word/Excel/PPT/思维导图/收集表），支持文本创作/续写/润色/校阅/翻译，表格支持自然语言生成250+内置函数。</div>
+                <div class="case-detail-label" style="margin-top:8px;">客户价值</div>
+                <div class="case-detail-text">显著提升用户创作效率，跨品类信息处理打破文档形态隔离，AI智能助手成为腾讯文档核心差异化功能。</div>
+            </div>
+        </div>
+
+        <div class="case-item" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <div class="case-company">🎥 腾讯会议 — AI小助手</div>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-label">项目背景</div>
+                <div class="case-detail-text">远程会议场景需要AI辅助提升会议效率，包括会前议程生成、会中实时问答、会后自动总结等全流程需求。</div>
+                <div class="case-detail-label" style="margin-top:8px;">解决方案</div>
+                <div class="case-detail-text">混元大模型深度集成腾讯会议，AI小助手支持理解用户指令并与会议API交互，实现会议总结、会议问答、关联问题推荐等功能。</div>
+                <div class="case-detail-label" style="margin-top:8px;">客户价值</div>
+                <div class="case-detail-text">全面提升远程会议效率，会前/中/后全流程AI覆盖，特别适用于远程教学、在线培训等教育场景。</div>
+            </div>
+        </div>
+
+        <div class="case-item" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <div class="case-company">💻 工蜂 Copilot — IDE编程助手</div>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-label">项目背景</div>
+                <div class="case-detail-text">开发者在IDE中需要AI辅助编程，包括代码生成、补全、漏洞检测、自动修复等，提升开发效率。</div>
+                <div class="case-detail-label" style="margin-top:8px;">解决方案</div>
+                <div class="case-detail-text">混元代码模型接入工蜂IDE，支持文本生成代码（根据注释生成对应代码）、代码补全（基于上下文智能补全）、智能检测（识别代码漏洞）、自动修复（生成修复方案及代码）。</div>
+                <div class="case-detail-label" style="margin-top:8px;">客户价值</div>
+                <div class="case-detail-text">显著提升开发者效率，代码补全准确率高，漏洞检测能力降低生产环境故障率。适用于编程教学场景的AI辅助。</div>
+            </div>
+        </div>
+
+        <div class="case-item" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <div class="case-company">📊 ChatBI — 智能数据分析</div>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-label">项目背景</div>
+                <div class="case-detail-text">大量业务人员和教师不具备SQL/数据分析技能，但又有强烈的数据分析需求，传统BI工具门槛太高。</div>
+                <div class="case-detail-label" style="margin-top:8px;">解决方案</div>
+                <div class="case-detail-text">混元大模型+ChatBI，用户语音/文本输入问题后，智能理解并生成对应图表和分析结论，并告知计算推理过程，支持切换折线图/柱图/饼图/表格等多种形式。</div>
+                <div class="case-detail-label" style="margin-top:8px;">客户价值</div>
+                <div class="case-detail-text">真正实现"小白也会数据分析"，大幅降低数据分析门槛。教育场景：老师可自然语言查询班级成绩分布、知识掌握度等。</div>
+            </div>
+        </div>
+
+        <div class="case-item" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <div class="case-company">🤖 王者荣耀 — 智能客服</div>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-label">项目背景</div>
+                <div class="case-detail-text">游戏客服场景需要应对大量玩家咨询，传统小模型无法处理复杂多轮对话，且维护成本高。</div>
+                <div class="case-detail-label" style="margin-top:8px;">解决方案</div>
+                <div class="case-detail-text">接入混元大模型，支持多轮长句复杂问答，结合业务特点进行上下文理解和情感安抚，答复准确率和用户满意度大幅提升。</div>
+                <div class="case-detail-label" style="margin-top:8px;">客户价值</div>
+                <div class="case-detail-text">使用混元模型后，客服回复满意率<strong>89%</strong>，达到历史最优。适用于教育机构的智能客服/学员答疑场景。</div>
+            </div>
+        </div>
+
+        <div class="case-item" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <div class="case-company">📚 腾讯乐享 — 知识管理+AI问答</div>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-label">项目背景</div>
+                <div class="case-detail-text">企业需要完整的知识管理解决方案，包括知识库建设、AI问答、权限管理等，传统方案维护成本高且体验差。</div>
+                <div class="case-detail-label" style="margin-top:8px;">解决方案</div>
+                <div class="case-detail-text">腾讯乐享智能问答模块，知识库一键批量导入，结合混元大模型生成能力实现RAG精准问答，支持权限管理、问答反馈通知、离职成员文档转让等全生命周期知识管理。</div>
+                <div class="case-detail-label" style="margin-top:8px;">客户价值</div>
+                <div class="case-detail-text">形成通用产品化方案支持开箱即用。适用于学校/教育机构的校本知识库建设+AI问答场景。</div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 产品矩阵位置说明 -->
+    <div class="section" style="background:#f8f9fe;">
+        <div class="section-title">📌 在产品矩阵中的位置</div>
+        <div style="font-size:13.5px;color:#555;line-height:1.8;">
+            <p>混元大模型是<strong>腾讯云AI产品矩阵的底层智能引擎</strong>，为TTS/ASR/TRTC/VOD等所有产品提供智能理解能力：</p>
+            <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+                <span style="background:#eef2ff;color:#4338ca;padding:5px 14px;border-radius:20px;font-size:12.5px;">混元 + TTS → AI口语陪练拟人语音</span>
+                <span style="background:#eef2ff;color:#4338ca;padding:5px 14px;border-radius:20px;font-size:12.5px;">混元 + ASR → 语音理解+意图识别</span>
+                <span style="background:#eef2ff;color:#4338ca;padding:5px 14px;border-radius:20px;font-size:12.5px;">混元 + TRTC → AI课堂实时互动</span>
+                <span style="background:#eef2ff;color:#4338ca;padding:5px 14px;border-radius:20px;font-size:12.5px;">混元 + VOD → 视频内容AI理解</span>
+                <span style="background:#eef2ff;color:#4338ca;padding:5px 14px;border-radius:20px;font-size:12.5px;">混元 + ChatBI → 教育数据分析</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="footer">腾讯云教育AI Native · 混元大模型产品卡片 v3.0 · Hy3 preview 最新版 · 2026-06-08</div>
+
+<!-- 图片弹窗 -->
+<div class="img-modal" id="imgModal" onclick="closeModal()">
+    <span class="img-modal-close">&times;</span>
+    <img id="modalImg" src="" alt="评测数据">
+</div>
+
+<script>
+    function toggleCase(el) {
+        el.classList.toggle('expanded');
+    }
+
+    function openModal(src) {
+        document.getElementById('modalImg').src = src;
+        document.getElementById('imgModal').classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+        document.getElementById('imgModal').classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    // ESC键关闭弹窗
+    document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') closeModal();
+    });
+</script>
+</body>
+</html>

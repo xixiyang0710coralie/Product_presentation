@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRTC 实时音视频 - 腾讯云教育产品详情</title>
+<style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body { font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }
+    .header { background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; padding: 40px 20px; }
+    .header-inner { max-width: 1100px; margin: 0 auto; }
+    .back-link { color: rgba(255,255,255,0.8); font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 16px; }
+    .back-link:hover { color: white; }
+    .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .header .subtitle { font-size: 14px; opacity: 0.85; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+
+    .section { background: white; border-radius: 12px; padding: 28px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .section-title { font-size: 16px; font-weight: 700; color: #1a1a2e; margin-bottom: 16px; padding-left: 12px; border-left: 4px solid #f093fb; }
+
+    .pain-list { list-style: none; }
+    .pain-list li { padding: 10px 0; border-bottom: 1px solid #f0f0f0; display: flex; gap: 10px; align-items: flex-start; }
+    .pain-list li:last-child { border-bottom: none; }
+    .pain-icon { flex-shrink: 0; width: 22px; height: 22px; background: #fff0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px; }
+    .pain-text { font-size: 13px; color: #555; line-height: 1.7; }
+    .pain-text strong { color: #c0392b; }
+
+    .scene-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+    .scene-card { background: #f8f9fe; border-radius: 10px; padding: 16px; border-left: 3px solid #f093fb; }
+    .scene-name { font-size: 14px; font-weight: 700; color: #333; margin-bottom: 6px; }
+    .scene-desc { font-size: 12px; color: #666; line-height: 1.6; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
+    .stat-box { background: #f8f9fe; border-radius: 10px; padding: 18px; text-align: center; }
+    .stat-number { font-size: 26px; font-weight: 800; color: #f093fb; }
+    .stat-label { font-size: 12px; color: #888; margin-top: 4px; }
+
+    .case-expandable { border-bottom: 1px solid #f0f0f0; padding: 14px 0; cursor: pointer; }
+    .case-expandable:last-child { border-bottom: none; }
+    .case-toggle { display: flex; align-items: center; justify-content: space-between; }
+    .case-company { font-size: 14px; font-weight: 600; color: #333; }
+    .case-arrow { color: #f093fb; font-size: 12px; transition: transform 0.2s; }
+    .case-expandable.expanded .case-arrow { transform: rotate(90deg); }
+    .case-detail { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+    .case-expandable.expanded .case-detail { max-height: 600px; padding-top: 12px; }
+    .case-detail-row { margin-bottom: 8px; }
+    .case-detail-label { font-size: 11px; font-weight: 600; color: #f093fb; margin-bottom: 2px; }
+    .case-detail-text { font-size: 12px; color: #666; line-height: 1.6; }
+    .comparison-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+    .comparison-table th { background: #f8f9fe; padding: 10px 12px; text-align: center; font-weight: 600; color: #333; border-bottom: 2px solid #f093fb; font-size: 12px; }
+    .comparison-table td { padding: 10px 12px; border-bottom: 1px solid #f0f0f0; text-align: center; vertical-align: middle; font-size: 12px; color: #555; }
+    .comparison-table tr:last-child td { border-bottom: none; }
+    .comparison-table tr:hover { background: #fafafa; }
+    .comp-dim { text-align: left; font-weight: 600; color: #333; background: #f8f9fe; }
+    .comp-advantage { color: #f093fb; font-weight: 700; }
+    .advantage-badge { display: inline-block; background: linear-gradient(135deg, #f093fb22, #f5576c22); color: #f5576c; font-size: 10px; padding: 1px 7px; border-radius: 8px; margin-left: 4px; font-weight: 600; }
+    .comp-check { color: #43a047; font-weight: 700; }
+    .comp-missing { color: #bbb; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-inner">
+        <a class="back-link" href="index.html">← 返回产品矩阵</a>
+        <h1>📹 TRTC 实时音视频</h1>
+        <div class="subtitle">基于腾讯24年音视频技术积累，为教育场景提供全球超低延时实时互动能力</div>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="section">
+        <div class="section-title">产品定义</div>
+        <p style="font-size:14px; color:#555; line-height:1.8;">
+            <strong>TRTC（Tencent Real-Time Communication）</strong>是基于腾讯24年音视频技术积累构建的实时互动PaaS服务。支持小程序、H5、App、PC等全平台互通，端到端延时 <b>&lt;300ms</b>，抗丢包率超过<b>80%</b>，覆盖全球300+节点，为在线教育提供稳定可靠的实时音视频通信能力。
+        </p>
+    </div>
+
+    <div class="section">
+        <div class="section-title">🎯 解决的教育痛点</div>
+        <ul class="pain-list">
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：跨国/跨区域教学延时高，师生互动体验差。</strong> 外教1v1、跨国小班课场景中，高延时导致师生对话中断、互动不流畅，严重影响教学效果。</div>
+            </li>
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：弱网/带宽不足场景下卡顿严重，课堂无法正常进行。</strong> 学生端网络环境复杂，弱网下音视频卡顿、画质模糊，导致学员流失。</div>
+            </li>
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：大班课无法支持学生实时上台互动，仅能单向观看。</strong> 传统大班课产品学生只能"听"，无法"说"，互动率极低，完课率低。</div>
+            </li>
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：在线音乐/美术教学音质差，高音质需求无法满足。</strong> 音乐教学需要高保真音质，普通RTC产品采样率低、码率不足，无法满足专业教学需求。</div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="section-title">📚 教育应用场景</div>
+        <div class="scene-grid">
+            <div class="scene-card">
+                <div class="scene-name">🎓 小班课（2-20人）</div>
+                <div class="scene-desc">腾讯会议同款3A引擎，智能降噪，全终端互通，支持超低延时互动 + 云端录制，适合外教1v1、精品小班。</div>
+            </div>
+            <div class="scene-card">
+                <div class="scene-name">🏟️ 大班课（千人互动）</div>
+                <div class="scene-desc">支持百万观众大房间，学生端延时 &lt;1s，无缝上下麦，支持互动白板 + 课件同步，适合K12大班、公开课。</div>
+            </div>
+            <div class="scene-card">
+                <div class="scene-name">👥 超级小班课</div>
+                <div class="scene-desc">业务层子房间及推拉流风格API设计，大班切小班，兼顾规模与互动，学生分组讨论体验更佳。</div>
+            </div>
+            <div class="scene-card">
+                <div class="scene-name">🎵 在线音乐教学</div>
+                <div class="scene-desc">48kHz采样率 + 192kbps码率，高保真还原乐器音色，支持麦克风/乐器多路音频采集，适合音乐、声乐教学。</div>
+            </div>
+            <div class="scene-card">
+                <div class="scene-name">🤖 AI课堂 / 虚拟教师</div>
+                <div class="scene-desc">服务端推流方案，高性能SDK，降低终端算力消耗，支持AI虚拟教师实时互动，降低硬件成本。</div>
+            </div>
+            <div class="scene-card">
+                <div class="scene-name">🌏 出海教育 / 跨境外教</div>
+                <div class="scene-desc">全球300+加速节点，海外学员无缝接入，支持东南亚/欧美/中东等区域低延时教学，助力教育出海。</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">📊 关键指标</div>
+        <div class="stats-grid">
+            <div class="stat-box"><div class="stat-number">&lt;300ms</div><div class="stat-label">端到端延时</div></div>
+            <div class="stat-box"><div class="stat-number">80%+</div><div class="stat-label">抗丢包率</div></div>
+            <div class="stat-box"><div class="stat-number">300+</div><div class="stat-label">全球加速节点</div></div>
+            <div class="stat-box"><div class="stat-number">30亿+</div><div class="stat-label">日上行时长</div></div>
+            <div class="stat-box"><div class="stat-number">100万+</div><div class="stat-label">客户月活（分钟）</div></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">👥 教育领域客户案例（点击展开详情）</div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">🏫 大班直播课平台 — 超低延时大班课</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">大型在线教育平台需要支持千人以上同时在线的大班课，传统方案延时高、互动差，学生只能观看无法参与，完课率低。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">采用TRTC大班课方案，学生端延时 &lt;1s，支持百万级大房间，无缝上下麦，结合互动白板实现"老师讲 + 学生互动"的完整课堂体验。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值</div>
+                    <div class="case-detail-text">学生互动率提升5倍+，完课率提升35%，支持超大规模公开课和常态化大班教学，单房间支持百万级并发。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">🎵 在线音乐教学平台 — 高保真音乐教学</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">在线音乐教学对音质要求极高，需要高采样率、高码率传输乐器音色和人声，传统RTC产品音质无法满足专业教学需求。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">TRTC 48kHz采样率 + 192kbps码率，全链路高保真音频传输，支持麦克风和乐器多路音频同时采集，专业级音乐教学体验。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值</div>
+                    <div class="case-detail-text">音质达到专业级标准，学员可清晰听到乐器细节和老师指导，音乐教学完课率提升40%，支持钢琴、吉他、声乐等各类音乐教学场景。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">🌏 出海教育平台 — 跨境外教1v1</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">教育出海企业需要连接海外外教与中国学员，跨国网络延时高、连接不稳定，严重影响1v1教学体验，家长投诉率高。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">TRTC全球300+加速节点，智能路由选择最优链路，端到端延时 &lt;300ms，抗丢包80%+，即使在东南亚/中东等网络基础设施薄弱地区也能稳定教学。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值</div>
+                    <div class="case-detail-text">跨国教学体验接近本地教学，家长满意度提升50%+，支持欧美/东南亚/中东等多区域外教资源调度，助力教育出海业务快速增长。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">🤖 AI教育产品 — AI虚拟课堂</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">AI教育产品需要24小时不间断提供虚拟教师服务，传统终端推流方案对学员设备算力要求高，低端设备无法流畅运行。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">TRTC服务端推流方案 + 高性能SDK，AI虚拟教师运行在云端，学员端仅需接收音视频流，降低终端算力消耗90%+，支持低端设备流畅互动。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值</div>
+                    <div class="case-detail-text">支持全机型覆盖（包括千元机），AI课堂可用性提升至99.5%+，24小时不间断服务，单位算力成本降低70%。</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <div class="section-title">📊 竞品对比</div>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th class="comp-dim">对比维度</th>
+                    <th style="color:#f093fb;">TRTC（腾讯云）</th>
+                    <th>Agora（声网）</th>
+                    <th>Zego（即构）</th>
+                    <th>阿里云 RTC</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="comp-dim">端到端延迟</td>
+                    <td class="comp-advantage">&lt;300ms <span class="advantage-badge">领先</span></td>
+                    <td>&lt;400ms</td>
+                    <td>&lt;300ms</td>
+                    <td>&lt;400ms</td>
+                </tr>
+                <tr>
+                    <td class="comp-dim">抗丢包率</td>
+                    <td class="comp-advantage">80%+ <span class="advantage-badge">领先</span></td>
+                    <td>70%</td>
+                    <td>70%</td>
+                    <td>70%</td>
+                </tr>
+                <tr>
+                    <td class="comp-dim">全球加速节点</td>
+                    <td class="comp-advantage">300+ <span class="advantage-badge">领先</span></td>
+                    <td>200+</td>
+                    <td>150+</td>
+                    <td>280+</td>
+                </tr>
+                <tr>
+                    <td class="comp-dim">大班课支持</td>
+                    <td class="comp-advantage">百万级 <span class="advantage-badge">领先</span></td>
+                    <td>十万级</td>
+                    <td>十万级</td>
+                    <td>五十万级</td>
+                </tr>
+                <tr>
+                    <td class="comp-dim">音乐教学模式（48kHz）</td>
+                    <td class="comp-advantage">✓ 原生支持 <span class="advantage-badge">优势</span></td>
+                    <td>✓ 支持</td>
+                    <td>✓ 支持（需配置）</td>
+                    <td>✓ 支持</td>
+                </tr>
+                <tr>
+                    <td class="comp-dim">小班课（10人互动）</td>
+                    <td class="comp-advantage">✓ 原生支持 <span class="advantage-badge">优势</span></td>
+                    <td>✓ 支持</td>
+                    <td>✓ 支持</td>
+                    <td>✓ 支持</td>
+                </tr>
+                <tr>
+                    <td class="comp-dim">AI课堂服务端推流</td>
+                    <td class="comp-advantage">✓ 支持 <span class="advantage-badge">优势</span></td>
+                    <td>✓ 支持</td>
+                    <td>✓ 支持</td>
+                    <td>✓ 支持</td>
+                </tr>
+            </tbody>
+        </table>
+        <div style="margin-top:14px; font-size:12px; color:#999; line-height:1.8;">
+            <span style="display:inline-block; background:rgba(240,147,251,0.1); border:1px solid rgba(240,147,251,0.3); border-radius:4px; padding:2px 10px; color:#f5576c; font-size:11px; font-weight:600;">说明</span>
+            标注 <span class="advantage-badge">领先</span> / <span class="advantage-badge">优势</span> 项为腾讯云 TRTC 核心竞争优势，源于腾讯24年音视频技术积累及教育场景深度打磨。
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleCase(el) { el.classList.toggle('expanded'); }
+</script>
+</body>
+</html>

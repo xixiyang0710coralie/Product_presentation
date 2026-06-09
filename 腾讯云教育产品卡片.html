@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>腾讯云教育产品卡片 - 教育场景快速参考</title>
+    <style>
+        * { margin:0; padding:0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            line-height:1.6;
+        }
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            padding: 30px 20px;
+        }
+        .header h1 { font-size: 36px; margin-bottom: 10px; font-weight: 600; }
+        .header p { font-size: 18px; opacity:0.9; }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(440px, 1fr));
+            gap: 28px;
+            max-width: 1800px;
+            margin:0 auto;
+        }
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+        }
+        .product-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom:3px solid #f0f0f0;
+        }
+        .product-icon { font-size: 40px; margin-right: 15px; }
+        .product-title { font-size: 24px; font-weight: 600; color: #333; }
+        .product-subtitle { font-size: 14px; color: #666; margin-top: 4px; }
+
+        .section { margin-bottom: 18px; }
+        .section-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: #667eea;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width:4px;
+            height: 16px;
+            background: #667eea;
+            margin-right: 8px;
+            border-radius:2px;
+        }
+
+        /* 痛点板块 */
+        .pain-list { list-style: none; padding:0; }
+        .pain-item {
+            padding: 10px 12px;
+            margin-bottom: 8px;
+            background: #fff8f0;
+            border-left: 4px solid #fa8c16;
+            border-radius: 0 8px 8px 0;
+            font-size: 13px;
+            color: #555;
+            line-height: 1.6;
+        }
+        .pain-item:last-child { margin-bottom: 0; }
+        .pain-title { font-weight: 600; color: #d4380d; margin-bottom: 2px; }
+        .pain-solution { font-size: 12px; color: #389e0d; margin-top: 3px; }
+
+        .features-list { list-style: none; padding:0; }
+        .features-list li {
+            padding: 6px 0;
+            font-size: 14px;
+            color: #555;
+            border-bottom:1px solid #f5f5f5;
+        }
+        .features-list li:last-child { border-bottom: none; }
+        .features-list li::before {
+            content: '✓';
+            color: #667eea;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 10px;
+        }
+        .stat-item {
+            text-align: center;
+            padding: 12px;
+            background: #f8f9ff;
+            border-radius:10px;
+        }
+        .stat-number { font-size: 20px; font-weight: 600; color: #667eea; }
+        .stat-label { font-size: 12px; color: #666; margin-top: 4px; }
+
+        /* 可展开案例（折叠时显示摘要） */
+        .case-expandable {
+            padding: 10px 0;
+            border-bottom: 1px solid #e8e8e8;
+            cursor: pointer;
+        }
+        .case-expandable:last-child { border-bottom: none; }
+        .case-toggle {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+        }
+        .case-toggle-left { flex:1; }
+        .case-toggle-arrow {
+            font-size: 12px;
+            color: #667eea;
+            transition: transform 0.2s;
+            margin-left: 8px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .case-expandable.expanded .case-toggle-arrow { transform: rotate(90deg); }
+        .case-summary {
+            font-size: 12px;
+            color: #888;
+            margin-top: 4px;
+            line-height: 1.5;
+        }
+        .case-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        .case-expandable.expanded .case-detail {
+            max-height: 800px;
+            padding-top: 10px;
+        }
+        .case-detail-section { margin-bottom: 8px; }
+        .case-detail-label { font-size: 11px; font-weight: 600; color: #667eea; margin-bottom: 2px; }
+        .case-detail-text { font-size: 12px; color: #666; line-height: 1.5; }
+
+        /* 教育场景列表 */
+        .edu-scene-list { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
+        .edu-scene-item { background: #f8f9ff; border-radius: 10px; padding: 12px 14px; border-left: 3px solid #667eea; }
+        .edu-scene-name { font-size: 14px; font-weight: 600; color: #333; margin-bottom: 4px; }
+        .edu-scene-desc { font-size: 12px; color: #666; line-height: 1.5; }
+
+        /* TTS 音色 */
+        .voice-section { margin-top:12px; }
+        .voice-category { font-size: 13px; font-weight: 600; color: #333; margin:10px 0 6px 0; display: flex; align-items: center; }
+        .voice-category .flag { margin-right: 6px; font-size:15px; }
+        .voice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap:8px; }
+        .voice-item { background: #f8f9ff; border-radius:8px; padding:10px 12px; font-size:13px; border:1px solid #e8ecff; transition: all 0.2s; position: relative; }
+        .voice-item:hover { border-color: #667eea; background: #f0f4ff; }
+        .voice-name { font-weight: 600; color: #333; display: flex; align-items: center; justify-content: space-between; }
+        .voice-tag { font-size:10px; padding:2px 6px; border-radius:4px; font-weight:500; }
+        .tag-model { background: #667eea; color: white; }
+        .tag-premium { background: #52c41a; color: white; }
+        .voice-meta { font-size:12px; color: #666; margin-top:4px; }
+        .voice-scene { font-size:11px; color: #888; margin-top:3px; }
+        .voice-audio-row { display: flex; align-items: center; margin-top:8px; gap:8px; }
+        .play-btn { width:32px; height:32px; border-radius:50%; background: #667eea; color: white; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size:14px; transition: all 0.2s; flex-shrink:0; }
+        .play-btn:hover { background: #5568d3; transform: scale(1.1); }
+        .play-btn.playing { background: #f5222d; }
+        .audio-status { font-size:11px; color: #999; flex:1; }
+        .audio-status.loaded { color: #52c41a; }
+        .audio-status.missing { color: #faad14; }
+        .voice-item audio { display: none; }
+
+        /* TI-One 功能模块交互 */
+        .tione-func-list { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
+        .tione-func-item {
+            background: #f8f9ff;
+            border-radius: 10px;
+            border-left: 3px solid #667eea;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .tione-func-item:hover { background: #f0f4ff; border-left-color: #5568d3; }
+        .tione-func-item.expanded { border-left-color: #fa8c16; background: #fafbff; }
+        .tione-func-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 14px;
+        }
+        .tione-func-name { font-size: 14px; font-weight: 600; color: #333; }
+        .tione-func-brief { font-size: 12px; color: #888; margin-top: 3px; }
+        .tione-func-arrow { font-size: 12px; color: #667eea; transition: transform 0.2s; flex-shrink: 0; }
+        .tione-func-item.expanded .tione-func-arrow { transform: rotate(90deg); }
+        .tione-func-detail {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        .tione-func-item.expanded .tione-func-detail {
+            max-height: 600px;
+            padding: 0 14px 14px 14px;
+        }
+        .tione-func-detail-text { font-size: 12px; color: #666; line-height: 1.6; }
+        .tione-func-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+        .tione-func-tag { font-size: 11px; padding: 2px 8px; background: #e6f7ff; color: #1890ff; border-radius: 10px; }
+
+        .highlight-card { border:2px solid #667eea; }
+
+        @media (max-width:768px) {
+            .products-grid { grid-template-columns:1fr; }
+            .header h1 { font-size:28px; }
+            .stats { grid-template-columns: repeat(3, 1fr); }
+            .voice-grid { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🎓 腾讯云教育产品卡片</h1>
+        <p>教育场景快速参考 | 痛点 · 定义 · 功能 · 场景 · 案例 · 指标</p>
+    </div>
+
+    <div class="products-grid">
+
+        <!-- 1. TTS 语音合成 -->
+        <div class="product-card highlight-card">
+            <div class="product-header">
+                <div class="product-icon">🔊</div>
+                <div>
+                    <div class="product-title">TTS 语音合成</div>
+                    <div class="product-subtitle">Text-to-Speech | 文本转拟人化语音</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">产品定义</div>
+                <p style="font-size:14px; color:#555;">腾讯云语音合成（TTS）提供将文本转化为拟人化语音的能力，支持多种语言、音色和情感风格。采用大模型技术，合成语音自然度高，在多人盲测中接近真人录音效果。</p>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🎯 解决的教育痛点</div>
+                <ul class="pain-list">
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 教育内容制作成本高、周期长</div>
+                        真人配音演员成本高，教材朗读、有声读物每次更新都要重新录制。<br>
+                        <span class="pain-solution">✅ TTS一键批量合成，10万字长文一次生成，内容更新当天即可上线。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 多语种/小语种内容几乎无法覆盖</div>
+                        外语教材、听力素材需要专业外教录音，成本极高，小语种（日语、韩语等）几乎找不到合适配音。<br>
+                        <span class="pain-solution">✅ 支持100+语种和方言，WeWinny/WeJames等英音音色可直接用于外语教学，零边际成本。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ AI口语陪练发音机械，学习体验差</div>
+                        传统TTS合成音不自然，学员不愿意跟读，AI陪练产品留存率低。<br>
+                        <span class="pain-solution">✅ 大模型音色（智斌/智菊/智宇）情感丰富、接近真人，盲测中有声书完播率提升30%。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 个性化学习语音反馈单一</div>
+                        所有学员听到的是同一个标准化声音，无法根据场景切换语气（鼓励/纠正/讲解）。<br>
+                        <span class="pain-solution">✅ 11种情感风格+自定义音色，可根据学员表现动态切换鼓励/严肃/温和等语气。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">核心功能</div>
+                <ul class="features-list">
+                    <li>实时语音合成：API调用，毫秒级响应，适合实时教学互动</li>
+                    <li>长文本语音合成：支持10万字长文转语音，适合教材朗读</li>
+                    <li>超自然大模型音色：情感丰富，接近真人，提升学习沉浸感</li>
+                    <li>精品音色：多情感、多方言、多语种，覆盖全球语言学习</li>
+                    <li>自定义音色：支持音色克隆与定制，打造品牌专属教学声音</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">推荐音色（教育 & 外语）</div>
+                <div class="voice-section">
+                    <div class="voice-category"><span class="flag">🇬🇧</span> 外语类音色（英语）</div>
+                    <div class="voice-grid">
+                        <div class="voice-item">
+                            <div class="voice-name">WeWinny <span class="voice-tag tag-model">大模型</span></div>
+                            <div class="voice-meta">👩 专业女声 | 英文</div>
+                            <div class="voice-scene">外语内容讲解、听力素材、配音</div>
+                            <div class="voice-audio-row">
+                                <button class="play-btn" onclick="event.stopPropagation(); togglePlay(this, 'WeWinny')">▶</button>
+                                <span class="audio-status missing">音频文件未加载</span>
+                                <audio preload="none" src="http://127.0.0.1:8080/audio/WeWinny.mp3"></audio>
+                            </div>
+                        </div>
+                        <div class="voice-item">
+                            <div class="voice-name">WeJames <span class="voice-tag tag-model">大模型</span></div>
+                            <div class="voice-meta">👨 磁性男声 | 英文</div>
+                            <div class="voice-scene">外语内容讲解、听力素材、配音</div>
+                            <div class="voice-audio-row">
+                                <button class="play-btn" onclick="event.stopPropagation(); togglePlay(this, 'WeJames')">▶</button>
+                                <span class="audio-status missing">音频文件未加载</span>
+                                <audio preload="none" src="http://127.0.0.1:8080/audio/WeJames.mp3"></audio>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="voice-section">
+                    <div class="voice-category"><span class="flag">🇨🇳</span> 教育类音色（中文）</div>
+                    <div class="voice-grid">
+                        <div class="voice-item">
+                            <div class="voice-name">智斌 <span class="voice-tag tag-model">大模型</span></div>
+                            <div class="voice-meta">👨 男声 | 中文</div>
+                            <div class="voice-scene">阅读、知识讲解、有声读物</div>
+                            <div class="voice-audio-row">
+                                <button class="play-btn" onclick="event.stopPropagation(); togglePlay(this, 'ZhiBin')">▶</button>
+                                <span class="audio-status missing">音频文件未加载</span>
+                                <audio preload="none" src="http://127.0.0.1:8080/audio/ZhiBin.mp3"></audio>
+                            </div>
+                        </div>
+                        <div class="voice-item">
+                            <div class="voice-name">智菊 <span class="voice-tag tag-model">大模型</span></div>
+                            <div class="voice-meta">👩 女声 | 中文</div>
+                            <div class="voice-scene">阅读、知识讲解、有声读物</div>
+                            <div class="voice-audio-row">
+                                <button class="play-btn" onclick="event.stopPropagation(); togglePlay(this, 'ZhiJu')">▶</button>
+                                <span class="audio-status missing">音频文件未加载</span>
+                                <audio preload="none" src="http://127.0.0.1:8080/audio/ZhiJu.mp3"></audio>
+                            </div>
+                        </div>
+                        <div class="voice-item">
+                            <div class="voice-name">智宇 <span class="voice-tag tag-model">大模型</span></div>
+                            <div class="voice-meta">👨 男声 | 中文</div>
+                            <div class="voice-scene">阅读、知识讲解、有声读物</div>
+                            <div class="voice-audio-row">
+                                <button class="play-btn" onclick="event.stopPropagation(); togglePlay(this, 'ZhiYu')">▶</button>
+                                <span class="audio-status missing">音频文件未加载</span>
+                                <audio preload="none" src="http://127.0.0.1:8080/audio/ZhiYu.mp3"></audio>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">教育应用场景</div>
+                <div class="edu-scene-list">
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">📖 教材/课文朗读</div>
+                        <div class="edu-scene-desc">将教材内容转化为标准语音，支持中英文对照朗读，帮助学生纠正发音，提升听力。大模型音色情感丰富，提升学习沉浸感。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🎧 听力训练素材</div>
+                        <div class="edu-scene-desc">快速生成不同语速、口音的听力材料，支持英语、日语等多语种，降低内容生产成本。一次制作，无限复用。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🤖 AI口语陪练</div>
+                        <div class="edu-scene-desc">为AI语言学习产品提供自然语音输出，模拟真人对话场景，支持多轮交互。大模型音色让学员更愿意跟读练习。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">📚 有声读物/知识播客</div>
+                        <div class="edu-scene-desc">将海量教育内容批量转化为有声书，支持情感丰富的大模型音色，提升收听体验和学习时长。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🌐 多语种教学</div>
+                        <div class="edu-scene-desc">支持中英日韩等多语种合成，为外语学习App提供标准发音示范和口语练习反馈。覆盖100+语种，小语种也能做。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">关键指标</div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">100+</div>
+                        <div class="stat-label">可用音色</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">11种</div>
+                        <div class="stat-label">情感风格</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">&lt;200ms</div>
+                        <div class="stat-label">实时合成延迟</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" style="margin-bottom:0;">
+                <div class="section-title">教育领域客户案例（点击展开详情）</div>
+                <div style="margin-top:10px;">
+
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">📚 阅文集团 — 教育类有声阅读</div>
+                                <div class="case-summary">将海量网文/知识内容转化为有声书，使用大模型音色，情感自然，提升用户收听时长和留存率。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">项目背景</div>
+                                <div class="case-detail-text">阅文集团旗下海量教育类网文和知识内容需要转化为有声形式，传统真人配音成本高、周期长，无法满足海量内容的快速上线需求。</div>
+                            </div>
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">解决方案</div>
+                                <div class="case-detail-text">采用TTS大模型音色批量合成有声书，支持情感丰富输出，接近真人录音效果，盲测中用户难以区分真人与合成音。</div>
+                            </div>
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">客户价值</div>
+                                <div class="case-detail-text">有声书完播率提升30%，内容制作成本降低70%，海量教育内容实现零边际成本快速上线，用户收听时长显著增加。</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">🤖 Kimi（月之暗面）— AI长文本对话</div>
+                                <div class="case-summary">为AI助手提供超长文本语音合成，支持10万字长文一次性朗读，用于知识讲解和内容回顾场景。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">项目背景</div>
+                                <div class="case-detail-text">Kimi作为长文本AI助手，需要将超长知识内容转化为语音输出，传统TTS对长文本支持差，超过1万字就会出现截断或效果下降。</div>
+                            </div>
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">解决方案</div>
+                                <div class="case-detail-text">TTS长文本语音合成支持10万字一次性输入，配合大模型音色，输出自然流畅的长篇知识讲解语音，无需分段处理。</div>
+                            </div>
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">客户价值</div>
+                                <div class="case-detail-text">用户可通过语音"听"完整个文档/课件，学习场景更加灵活（通勤、运动等），产品使用时长和用户粘性显著提升。</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">🎓 在线教育平台 — 课件语音化</div>
+                                <div class="case-summary">将图文课件自动转化为语音讲解，支持多语种切换，降低真人录制成本，实现课程内容快速上线。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">项目背景</div>
+                                <div class="case-detail-text">在线教育平台拥有海量图文课件，但缺乏语音讲解版本，学员反馈"只看图文太枯燥"、学习完课率低。真人录制成本高，更新周期长。</div>
+                            </div>
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">解决方案</div>
+                                <div class="case-detail-text">TTS批量将图文课件转化为语音讲解，支持中英文切换，大模型音色提供接近真人的讲解体验，内容更新当天即可生成新版语音课件。</div>
+                            </div>
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">客户价值</div>
+                                <div class="case-detail-text">课件制作成本降低60%，课程上线周期从2周缩短至1天，学员完课率提升25%，尤其在通勤/运动场景学习效果显著改善。</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">🌐 外语学习App — 发音示范与口语评测</div>
+                                <div class="case-summary">使用WeWinny、WeJames等标准音色为学员提供发音示范，支持跟读对比和口语评分，提升语言学习体验。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">项目背景</div>
+                                <div class="case-detail-text">外语学习App需要为学员提供标准发音示范，但专业外教录音成本极高，且无法根据每个学员的练习内容动态生成示范音频，学习效率低。</div>
+                            </div>
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">解决方案</div>
+                                <div class="case-detail-text">采用WeWinny（英音女声）和WeJames（美音男声）大模型音色，为每一条学习内容进行实时语音合成，配合ASR实现跟读对比和口语评分。</div>
+                            </div>
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">客户价值</div>
+                                <div class="case-detail-text">学员可随时获取任意内容的标准发音示范，跟读对比准确率提升40%，产品付费转化率提升18%，零边际成本支持100+语种扩展。</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. TRTC 实时音视频 -->
+        <div class="product-card">
+            <div class="product-header">
+                <div class="product-icon">📹</div>
+                <div>
+                    <div class="product-title">TRTC 实时音视频</div>
+                    <div class="product-subtitle">Tencent Real-Time Communication | 24年技术积累</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">产品定义</div>
+                <p style="font-size:14px; color:#555;">基于QQ 24年音视频技术积累，提供低延时、高质量的全球实时互动能力。专为在线教育场景优化，支持小班课、大班课、1v1教学、音乐教学等多种模式。</p>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🎯 解决的教育痛点</div>
+                <ul class="pain-list">
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 跨国教学延时高，师生互动体验差</div>
+                        出海教育平台延时>1s，学生提问后老师隔很久才回应，互动感尽失，完课率低。<br>
+                        <span class="pain-solution">✅ 端到端延时&lt;300ms，全球2000+ CDN节点就近接入，跨国1v1外教体验如同面对面。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 学生弱网环境下课堂卡顿、掉线</div>
+                        学生宿舍/老家网络差，上课中途卡顿、花屏，家长投诉多，退费率高。<br>
+                        <span class="pain-solution">✅ 80%抗丢包率 + 腾讯会议同款3A引擎智能降噪，弱网也能流畅上课。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 大班课万人并发不稳定，学生无法上麦互动</div>
+                        名师大班课学生想提问但上不了麦，举手功能失效，互动率低，课程体验差。<br>
+                        <span class="pain-solution">✅ 支持百万级大房间，学生无缝上下麦，1s以内超低延时观看，举手/答题等互动全支持。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 音乐/语言教学音质差，高音质需求无法满足</div>
+                        普通RTC采样率只有16kHz，钢琴、声乐、语言发音细节丢失，音乐教学场景无法使用。<br>
+                        <span class="pain-solution">✅ 48kHz采样率 + 192kbps码率 + 音乐场景专属降噪算法，高保真还原乐器与人声。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">核心功能</div>
+                <ul class="features-list">
+                    <li>超低延时互动：端到端&lt;300ms，保障师生实时互动体验</li>
+                    <li>腾讯会议同款3A引擎：智能降噪、回声消除、自动增益</li>
+                    <li>云端录制：千人千面录制方案，课后随时回放复习</li>
+                    <li>全球加速：2000+ CDN节点，覆盖全球学员就近接入</li>
+                    <li>屏幕共享+白板：音视频白板同步，1s以内超低延时观看</li>
+                    <li>音乐场景优化：48kHz采样率，192kbps码率，还原高音质</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">在线教育场景方案</div>
+                <div class="edu-scene-list">
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">👥 小班课（2-20人）</div>
+                        <div class="edu-scene-desc">腾讯会议同款3A引擎，智能降噪算法，针对低端设备的性能优化，千人千面的云端录制，确保每位学生画面独立清晰。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🏫 大班课（百人~百万级）</div>
+                        <div class="edu-scene-desc">1s以内的超低延时观看，音视频白板同步，百万观众大房间，学生无缝上下麦，支持举手、答题等互动。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🎯 超级小班课</div>
+                        <div class="edu-scene-desc">业务层子房间及推拉流风格API设计，灵活分组讨论，老师可巡回各子房间指导，提升互动率。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">👨‍🏫 1v1在线教学</div>
+                        <div class="edu-scene-desc">全球部署、二级运营商网络优化，解决最后一公里用户就近接入，轻量级的全景录制方案，所见即所得。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🎵 在线音乐教学</div>
+                        <div class="edu-scene-desc">音乐场景降噪算法，保证音乐不失真，48kHz采样率，192kbps码率还原高音质效果，满足乐器教学需求。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🤖 AI课堂</div>
+                        <div class="edu-scene-desc">服务端推送媒体流（支持裸流及视频文件），高性能服务端SDK节省算力，AI虚拟老师实时授课。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">关键指标</div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">&lt;300ms</div>
+                        <div class="stat-label">端到端延时</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">80%</div>
+                        <div class="stat-label">抗丢包率</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">30亿+</div>
+                        <div class="stat-label">日上行时长(分钟)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" style="margin-bottom:0;">
+                <div class="section-title">教育领域客户案例</div>
+                <div style="margin-top:10px;">
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">🎓 在线教育头部平台 — 百万级大班直播课</div>
+                                <div class="case-summary">使用TRTC支撑百万级同时在线大班课，1s以内超低延时观看，学生无缝上下麦互动，日承载千万级学员。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">客户价值</div>
+                                <div class="case-detail-text">互动率提升50%，学生完课率提升35%，大量并发场景下服务稳定性99.95%+，支撑平台业务高速增长。</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">🎹 在线音乐教育平台 — 乐器1v1教学</div>
+                                <div class="case-summary">采用48kHz高音质方案，还原钢琴、小提琴等乐器真实音色，师生远程教学如同面对面。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section">
+                                <div class="case-detail-label">客户价值</div>
+                                <div class="case-detail-text">乐器教学音质满意度从60%提升至95%，退费率降低40%，高音质成为产品核心差异化竞争力。</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. ASR 语音识别 -->
+        <div class="product-card">
+            <div class="product-header">
+                <div class="product-icon">🎤</div>
+                <div>
+                    <div class="product-title">ASR 语音识别</div>
+                    <div class="product-subtitle">Automatic Speech Recognition | 语音转文字PaaS</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">产品定义</div>
+                <p style="font-size:14px; color:#555;">提供语音转文字能力，支持实时语音识别、录音文件识别、一句话识别等多种模式。覆盖普通话、英语及27种方言，识别准确率高达99.9%。</p>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🎯 解决的教育痛点</div>
+                <ul class="pain-list">
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 课堂录音/直播内容无法检索，学员找不到重点</div>
+                        课程录像几小时长，学员想复习某个知识点要手动拖进度条，效率极低，学习体验差。<br>
+                        <span class="pain-solution">✅ 实时生成字幕 + 录音文件识别批量转稿，支持关键词搜索定位到具体时间点，复习效率提升5倍。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 听障学员无法参与直播课，教育公平性不足</div>
+                        没有字幕的直播课，听障学员完全跟不上，教育机构面临无障碍合规风险。<br>
+                        <span class="pain-solution">✅ 实时语音识别生成课堂字幕，延时&lt;200ms，听障学员可同步阅读，满足教育无障碍要求。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 口语评测准确率低，口音/专业术语识别效果差</div>
+                        传统ASR无法识别学生口音、专业英语单词，AI口语评测产品效果差，用户投诉多。<br>
+                        <span class="pain-solution">✅ 中英混合大模型ASR，针对教育场景优化，口音/专业术语识别率提升20%，评测更准确。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 课堂质量靠人工抽检，覆盖率低、成本高</div>
+                        教育机构人工抽检录音覆盖率仅5%，大部分课堂质量问题无法及时发现，老师教学水平无法量化。<br>
+                        <span class="pain-solution">✅ 100%全量质检，自动分析师生发言比例、识别课堂关键词、检测教学规范，质检成本降低80%。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">核心功能</div>
+                <ul class="features-list">
+                    <li>实时语音识别：边说边出文字，毫秒级延迟，课堂实时字幕</li>
+                    <li>录音文件识别：批量处理历史课程音频，自动生成文字稿</li>
+                    <li>说话人分离：区分老师和学生，生成结构化课堂纪要</li>
+                    <li>中英混合识别：精准识别学生口音、专业术语、英文单词</li>
+                    <li>热词定制：提升教育领域专业术语识别率</li>
+                    <li>智能标点与断句：自动生成标点，提升可读性</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">教育应用场景</div>
+                <div class="edu-scene-list">
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">📝 课堂实时字幕</div>
+                        <div class="edu-scene-desc">直播/录播课程实时生成字幕，帮助听障学员和外语学习者理解内容，提升课程可访问性。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">📄 课程自动转稿</div>
+                        <div class="edu-scene-desc">将历史课程录音批量转为文字，生成可搜索的课程笔记，方便学员课后复习和检索知识点。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🗣️ AI口语评测</div>
+                        <div class="edu-scene-desc">识别学员口语发音，对比标准发音给出评分和纠错建议，支持英语、普通话等多语种口语练习。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">📊 课堂质量分析</div>
+                        <div class="edu-scene-desc">通过说话人分离和语音分析，统计师生发言比例、识别课堂关键词，辅助教学质量评估。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🔍 语音搜索</div>
+                        <div class="edu-scene-desc">将课程音频内容全部转文字后建立索引，学员可通过关键词搜索快速定位到相关知识点。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">关键指标</div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">99.9%</div>
+                        <div class="stat-label">识别准确率</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">27种</div>
+                        <div class="stat-label">方言支持</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">&lt;200ms</div>
+                        <div class="stat-label">实时识别延迟</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" style="margin-bottom:0;">
+                <div class="section-title">教育领域标杆案例（点击展开详情）</div>
+                <div style="margin-top:10px;">
+
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">📱 小米 — 录音机App（课堂笔记场景）</div>
+                                <div class="case-summary">流式语音识别+说话人分离，角色分离准确率第一梯队，综合成本比友商低30%-40%。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section"><div class="case-detail-label">项目背景</div><div class="case-detail-text">小米手机内置的录音机应用是用户高频使用的工具之一，尤其在会议记录、课堂笔记、采访录音等场景下具有重要作用。传统的录音机应用仅提供录音和播放功能，用户需要回放整个录音文件才能找到关键信息，效率低下。</div></div>
+                            <div class="case-detail-section"><div class="case-detail-label">解决方案</div><div class="case-detail-text">16k_zh_en_sd 实现流式语音识别 + 不同说话人角色分离，角色分离准确率第一梯队水平，效果不输友商，同时价格更低，整体性价比更高。</div></div>
+                            <div class="case-detail-section"><div class="case-detail-label">客户价值</div><div class="case-detail-text">在保持与友商语音服务同等技术水平的前提下，为客户带来 30%-40% 的综合成本优化。学生用录音机记录课堂内容，AI自动整理重点并区分老师/学生发言。</div></div>
+                        </div>
+                    </div>
+
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">📱 荣耀/小米 — AI视频字幕（教育内容无障碍）</div>
+                                <div class="case-summary">中英文混合大模型ASR，跳变次数减少80%+，教育视频内容可实时生成字幕。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section"><div class="case-detail-label">项目背景</div><div class="case-detail-text">在手机市场竞争白热化与AI技术高速迭代的背景下，品牌方致力于通过AI技术赋能终端设备，深度融合语音交互等场景化应用，构建差异化竞争优势。</div></div>
+                            <div class="case-detail-section"><div class="case-detail-label">解决方案</div><div class="case-detail-text">研发全新架构的中英文混合大模型ASR，支持输出字级别的稳态时间戳和标点。在耗时不增加、字准不降低的情况下，跳变次数减少80%以上。</div></div>
+                            <div class="case-detail-section"><div class="case-detail-label">客户价值</div><div class="case-detail-text">基于16K中文引擎实现流式精准字幕生成，突破用户信息接收屏障。教育视频内容可实时生成字幕，方便听障学员和外语学习者。</div></div>
+                        </div>
+                    </div>
+
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">📚 得到(Get笔记) — AI笔记工具（课堂/会议记录）</div>
+                                <div class="case-summary">迭代96层16k_zh_en中英混大模型，满足课堂笔记、灵感捕捉等高要求语音识别场景。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section"><div class="case-detail-label">项目背景</div><div class="case-detail-text">得到Get笔记作为新一代AI笔记工具，集成了录音文件识别、实时语音识别来帮助客户记录瞬时灵感，高效整理分析长音频重点内容。</div></div>
+                            <div class="case-detail-section"><div class="case-detail-label">解决方案</div><div class="case-detail-text">迭代了96层16k_zh_en中英混大模型，提升中文和英文专有名称识别效果，满足会议、课堂笔记、灵感捕捉等场景高要求的语音识别效果。</div></div>
+                            <div class="case-detail-section"><div class="case-detail-label">客户价值</div><div class="case-detail-text">学生可用Get笔记记录课堂内容，AI自动整理重点，支持中英混合识别，专业术语不漏识别，复习效率大幅提升。</div></div>
+                        </div>
+                    </div>
+
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">🤖 百应科技 — 智能外呼/客服质检（教育行业外呼）</div>
+                                <div class="case-summary">实时语音识别8k中文引擎+虚拟号识别，毫秒级判定接听时机，课程推广话术精准触达。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section"><div class="case-detail-label">项目背景</div><div class="case-detail-text">百应科技作为国内首批大数据技术商用企业，核心业务是为政企提供数字化劳动力，其中电话机器人、智能工作手机是其核心业务，为全球42000+企业提供服务。</div></div>
+                            <div class="case-detail-section"><div class="case-detail-label">解决方案</div><div class="case-detail-text">实时语音识别8k_0中文引擎 + 虚拟号识别，毫秒级判定接听时机，在真人接通时才启动智能外呼话术播报。</div></div>
+                            <div class="case-detail-section"><div class="case-detail-label">客户价值</div><div class="case-detail-text">在教育培训行业的课程推广、学员回访等外呼场景中，确保话术精准触达，外呼转化率提升，学员回访覆盖率从5%提升至100%。</div></div>
+                        </div>
+                    </div>
+
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">🌏 昆仑万维Linky — AI虚拟角色（15国语种混合识别）</div>
+                                <div class="case-summary">跨境实时语音识别，15国语种混合大模型引擎，一个引擎完成15国语种自动识别，无需切换。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section"><div class="case-detail-label">项目背景</div><div class="case-detail-text">Linky是昆仑万维旗下Skywork AI推出的AI虚拟角色产品，用户可以和各种AI角色进行交互，在多个国家的社交类下载榜中位列前十。</div></div>
+                            <div class="case-detail-section"><div class="case-detail-label">解决方案</div><div class="case-detail-text">跨境实时语音识别 — 15国语种混合大模型引擎，一个引擎完成15国语种的自动识别，实现外语识别免切换。</div></div>
+                            <div class="case-detail-section"><div class="case-detail-label">客户价值</div><div class="case-detail-text">适用于国际学校、多语言学习App等教育场景，无需手动切换语种引擎，产品体验大幅提升，用户粘性增强。</div></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. VOD 云点播 -->
+        <div class="product-card">
+            <div class="product-header">
+                <div class="product-icon">🎬</div>
+                <div>
+                    <div class="product-title">VOD 云点播</div>
+                    <div class="product-subtitle">Video on Demand | 音视频全生命周期VPaaS</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">产品定义</div>
+                <p style="font-size:14px; color:#555;">提供音视频上传、存储、转码、加速、播放的全生命周期服务。专为教育场景优化的视觉增强和极速高清转码，可节省50%+流量成本，同时提升画质。</p>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🎯 解决的教育痛点</div>
+                <ul class="pain-list">
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 教育视频存储和带宽成本高昂</div>
+                         K12、职业教育等机构课程视频量大，CDN流量费每月数十万，成本压力巨大，利润被挤压。<br>
+                        <span class="pain-solution">✅ 极速高清转码智能压缩，同画质下节省50%+流量，某职教平台年节省CDN成本200万+。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 精品课程内容被恶意盗版传播</div>
+                        高价制作的独家课程被学员录屏、盗传，版权收入损失严重，机构维权成本高。<br>
+                        <span class="pain-solution">✅ 商业级DRM（宽凳/爱迪德）+ 离线缓存保护 + 视频加密，全程保护课程内容，盗版无法播放。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 出海教育平台全球播放卡顿，体验差</div>
+                        东南亚、中东学员访问国内服务器速度慢，视频起播时间长，中途卡顿，退课率高。<br>
+                        <span class="pain-solution">✅ 全球2000+ CDN加速节点 + 多码率自适应，根据学员网络自动切换清晰度，全球播放流畅。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 视频内容无法被AI理解，智能推荐难实现</div>
+                        海量视频课程内容无法被搜索引擎和AI分析，学员找不到合适课程，平台推荐准确率低。<br>
+                        <span class="pain-solution">✅ AI视频理解 + 自动生成字幕/摘要/关键词，视频内容结构化，支持精准搜索和个性化推荐。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">核心功能</div>
+                <ul class="features-list">
+                    <li>极速高清转码：智能压缩，同画质节省50%+流量成本</li>
+                    <li>全球加速：2000+ CDN节点，海外学员就近访问</li>
+                    <li>商业级DRM：宽凳/爱迪德版权保护，防止课程盗版</li>
+                    <li>AI视频理解：自动生成字幕、摘要、知识点标签</li>
+                    <li>多码率自适应：根据网络自动切换清晰度，流畅不卡顿</li>
+                    <li>离线缓存保护：限制课程视频转发，保护版权内容</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">教育应用场景</div>
+                <div class="edu-scene-list">
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">📹 录播课程托管</div>
+                        <div class="edu-scene-desc">海量课程视频安全存储，极速高清转码降低流量成本，支持倍速播放、断点续播，提升学员学习体验。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🔄 直播回放</div>
+                        <div class="edu-scene-desc">直播结束后自动生成回放，支持云端剪辑和知识点打点，学员可反复观看重点段落。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🛡️ 版权课程保护</div>
+                        <div class="edu-scene-desc">商业级DRM + 视频加密 + 离线缓存保护，防止精品课程被录屏盗版，保护机构核心资产。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🌍 出海教育全球分发</div>
+                        <div class="edu-scene-desc">全球2000+ CDN节点覆盖，东南亚/中东/欧美学员都能流畅观看，支持多语言字幕嵌入。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🤖 AI视频内容理解</div>
+                        <div class="edu-scene-desc">自动识别视频中的知识点、生成摘要和字幕，支持AI智能推荐相关课程，提升完课率。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">关键指标</div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">50%+</div>
+                        <div class="stat-label">流量成本节省</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">99.5%</div>
+                        <div class="stat-label">上传成功率</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2000+</div>
+                        <div class="stat-label">全球CDN节点</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" style="margin-bottom:0;">
+                <div class="section-title">教育领域客户案例</div>
+                <div style="margin-top:10px;">
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">🎓 腾讯课堂 — 录播课程平台</div>
+                                <div class="case-summary">使用VOD托管百万级课程视频，极速高清转码节省流量成本，DRM保护独家课程内容，支持千万学员同时在线观看。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section"><div class="case-detail-label">客户价值</div><div class="case-detail-text">流量成本降低55%，课程内容盗版率降低90%，学员视频播放卡顿率&lt;1%，平台完课率提升30%。</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Global SMS 海外短信 -->
+        <div class="product-card">
+            <div class="product-header">
+                <div class="product-icon">💬</div>
+                <div>
+                    <div class="product-title">Global SMS 海外短信</div>
+                    <div class="product-subtitle">Global Short Message Service | 国际/港澳台短信</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">产品定义</div>
+                <p style="font-size:14px; color:#555;">提供覆盖全球220+国家和地区的国际/港澳台短信服务，支持验证码、通知短信、营销短信三大场景。10万+企业客户信赖之选，高到达率、低延时、合规稳定。</p>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🎯 解决的教育痛点</div>
+                <ul class="pain-list">
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 海外验证码到达率低，用户注册/登录失败多</div>
+                        出海教育App验证码被运营商拦截或延迟，海外学员注册失败，转化漏斗在第一步就大量流失。<br>
+                        <span class="pain-solution">✅ 专用验证码通道 + 智能路由，海外验证码到达率&gt;95%，延时&lt;10s，注册转化率提升20%。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 上课提醒短信被拦截或延迟，学员错过课程</div>
+                        通知短信进入垃圾箱，学员没看到上课提醒，错过直播课，完课率和满意度下降。<br>
+                        <span class="pain-solution">✅ 教育行业专属通知通道，内容白名单机制，上课提醒短信到达率&gt;98%，支持定时精准发送。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 课程营销短信打开率低，转化效果差</div>
+                        传统营销短信无短链接、无个性化，学员收到后直接删除，营销ROI低。<br>
+                        <span class="pain-solution">✅ 支持个性化变量（学员姓名/课程名称）+ 短链接跳转小程序/App，营销短信点击率提升3倍，ROI可追踪。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 多国业务需对接不同短信通道，运营复杂成本高</div>
+                        教育出海覆盖多个国家和地区，每个国家要单独谈短信供应商，通道质量参差不齐，运营管理复杂。<br>
+                        <span class="pain-solution">✅ 一套API覆盖220+国家，统一控制台管理，智能路由选择最优通道，多国运营效率提升，综合成本降低。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">核心功能</div>
+                <ul class="features-list">
+                    <li>验证码短信：专用通道，&lt;10s到达，防刷保护，注册登录必备</li>
+                    <li>通知短信：教育上课提醒、作业通知、考试通知，到达率&gt;98%</li>
+                    <li>营销短信：课程推广、活动通知、沉默学员召回，支持短链接和变量</li>
+                    <li>全球覆盖：220+国家和地区，一站式接入，无需多国对接</li>
+                    <li>智能路由：自动选择最优通道，平衡成本与到达率</li>
+                    <li>数据统计：发送记录、到达率、点击率全链路数据可追踪</li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">教育应用场景</div>
+                <div class="edu-scene-list">
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🔐 海外用户注册/登录验证</div>
+                        <div class="edu-scene-desc">出海教育App新用户注册、密码找回验证码，&lt;10s到达，防刷保护，保障海外学员顺畅完成注册。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">⏰ 上课提醒通知</div>
+                        <div class="edu-scene-desc">直播课前15分钟自动发送上课提醒，支持定时发送，到达率&gt;98%，减少学员错过课程的情况。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">📝 作业/考试通知</div>
+                        <div class="edu-scene-desc">作业截止提醒、考试安排通知，支持个性化变量（学员姓名、课程名称），提升通知打开率和执行力。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">📢 课程营销推广</div>
+                        <div class="edu-scene-desc">新课程上线、限时优惠活动通知，支持短链接跳转App/小程序，点击率和转化率全链路追踪。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🔄 沉默学员召回</div>
+                        <div class="edu-scene-desc">针对超过7天未登录的学员发送召回短信，附带来App/小程序的短链接，沉默激活率提升15%。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">关键指标</div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">220+</div>
+                        <div class="stat-label">覆盖国家/地区</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">&lt;10s</div>
+                        <div class="stat-label">验证码到达延时</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">10万+</div>
+                        <div class="stat-label">企业客户</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" style="margin-bottom:0;">
+                <div class="section-title">教育领域客户案例</div>
+                <div style="margin-top:10px;">
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">🌏 出海教育App — 海外用户注册验证</div>
+                                <div class="case-summary">面向东南亚市场的语言学习App，使用Global SMS发送注册验证码，到达率从70%提升至96%，注册转化率提升20%。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section"><div class="case-detail-label">客户价值</div><div class="case-detail-text">注册转化率提升20%，海外用户注册流程顺畅，因验证码问题导致的用户流失降低80%，支撑平台海外市场高速增长。</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. TI-One 训练平台 -->
+        <div class="product-card">
+            <div class="product-header">
+                <div class="product-icon">🧠</div>
+                <div>
+                    <div class="product-title">TI-One 训练平台</div>
+                    <div class="product-subtitle">Tencent Cloud AI Training Platform | 一站式大模型训推平台</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">产品定义</div>
+                <p style="font-size:14px; color:#555;">腾讯云大模型训推平台TI-One是专为AI工程师打造的一站式大模型训练推理平台，支持从数据接入、模型训练、模型管理到模型服务的全流程开发，兼容多种训练方式和算法框架。</p>
+            </div>
+
+            <div class="section">
+                <div class="section-title">🎯 解决的教育痛点</div>
+                <ul class="pain-list">
+                    <li class="pain-item">
+                        <div class="pain-title">❌ AI教育公司模型训练门槛高，算法人才难招</div>
+                        AI教育创业公司缺乏专业算法工程师，模型微调/fine-tuning无法自主完成，依赖外部团队，迭代慢。<br>
+                        <span class="pain-solution">✅ 自动学习模块仅需四步即可完成模型训练，无需算法背景，教育公司可自主完成模型迭代。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ AI教学实验环境搭建复杂，学生难以入手</div>
+                        高校AI课程教学需要每个学生配置训练环境，框架版本冲突、GPU资源分配复杂，教学效率低。<br>
+                        <span class="pain-solution">✅ 交互式建模提供开箱即用的Notebook环境，内置多种框架，学生打开浏览器即可开始AI实验。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 模型训练成本高，GPU利用率低</div>
+                        教育AI公司自购GPU集群成本高，训练任务排队、资源闲置并存，综合成本高昂。<br>
+                        <span class="pain-solution">✅ TI-ACC加速提升训练性能100%+，资源组管理支持弹性伸缩，按任务需求动态分配GPU，成本降低50%。</span>
+                    </li>
+                    <li class="pain-item">
+                        <div class="pain-title">❌ 教育AI数据集标注成本高、质量难保证</div>
+                        教育AI需要大量标注数据（题库、口语对话、作文批改等），人工标注成本高，质量参差不齐。<br>
+                        <span class="pain-solution">✅ 数据中心提供智能数据标注工具，支持按教育场景定制标注模板，标注效率提升5倍，质量可控。</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="section">
+                <div class="section-title">全部功能模块（点击展开详情）</div>
+                <div class="tione-func-list">
+
+                    <div class="tione-func-item" onclick="toggleTioneFunc(this)">
+                        <div class="tione-func-header">
+                            <div>
+                                <div class="tione-func-name">🚀 自动学习</div>
+                                <div class="tione-func-brief">仅需四步快速上手，集成腾讯AI实验室算法沉淀，输出高质量模型，无需算法背景</div>
+                            </div>
+                            <span class="tione-func-arrow">▶</span>
+                        </div>
+                        <div class="tione-func-detail">
+                            <div class="tione-func-detail-text">
+                                自动学习模块集成了腾讯AI实验室的通用算法沉淀与行业交付经验，可模拟高级算法研究员的训练流程，让没有算法背景的教育行业开发者也能训练出高质量模型。支持图像分类、物体检测、OCR等多种教育场景任务，四步操作即可完成从数据上传到模型部署的全流程。
+                                <div style="margin-top:8px; font-weight:600; font-size:12px; color:#667eea;">教育场景应用：</div>
+                                <div style="font-size:12px; color:#666; margin-top:4px; line-height:1.6;">
+                                    • <b>作业自动批改</b>：训练自定义OCR模型，识别手写作业并自动评分<br>
+                                    • <b>课堂行为分析</b>：训练行为识别模型，检测学生上课注意力/举手/趴桌等行为<br>
+                                    • <b>教育图像分类</b>：几何图形识别、实验器材分类、生物标本识别等
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tione-func-item" onclick="toggleTioneFunc(this)">
+                        <div class="tione-func-header">
+                            <div>
+                                <div class="tione-func-name">📊 数据中心</div>
+                                <div class="tione-func-brief">提供数据集管理、智能数据标注服务，支持按教育业务场景标注，满足海量训练数据需求</div>
+                            </div>
+                            <span class="tione-func-arrow">▶</span>
+                        </div>
+                        <div class="tione-func-detail">
+                            <div class="tione-func-detail-text">
+                                数据中心提供完整的数据集管理与智能数据标注服务，支持按业务场景定制标注模板。针对教育行业，可提供题库标注、口语对话标注、作文批改标注等多种场景化标注工具。支持多人协作标注、标注质量审核、数据集版本管理，满足教育AI模型训练的海量数据需求。
+                                <div style="margin-top:8px; font-weight:600; font-size:12px; color:#667eea;">教育场景应用：</div>
+                                <div style="font-size:12px; color:#666; margin-top:4px; line-height:1.6;">
+                                    • <b>口语对话数据标注</b>：标注发音优劣、语法错误类型，用于训练口语评测模型<br>
+                                    • <b>题库数据管理</b>：管理海量题目+答案+解析数据，支持按知识点/难度分级<br>
+                                    • <b>作文批改数据标注</b>：标注作文评分维度，用于训练自动批改模型
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tione-func-item" onclick="toggleTioneFunc(this)">
+                        <div class="tione-func-header">
+                            <div>
+                                <div class="tione-func-name">⚙️ 任务式建模</div>
+                                <div class="tione-func-brief">支持自定义提交训练任务，一键提交，托管式云端算力，兼容多种分布式框架与数据源</div>
+                            </div>
+                            <span class="tione-func-arrow">▶</span>
+                        </div>
+                        <div class="tione-func-detail">
+                            <div class="tione-func-detail-text">
+                                任务式建模支持用户自定义提交训练任务，可通过前端控制台或SDK命令一键提交，享受托管式云端算力。兼容TensorFlow、PyTorch等多种分布式框架与数据源，适配不同自定义训练场景。教育AI公司可用此模块完成教育大模型的预训练、微调（fine-tuning）、继续训练等任务，无需关心底层资源调度。
+                                <div style="margin-top:8px; font-weight:600; font-size:12px; color:#667eea;">教育场景应用：</div>
+                                <div style="font-size:12px; color:#666; margin-top:4px; line-height:1.6;">
+                                    • <b>教育大模型微调</b>：基于通用大模型，用教育领域数据微调，打造专属教育AI<br>
+                                    • <b>口语评测模型训练</b>：用标注好的口语数据训练定制化评测模型<br>
+                                    • <b>作文自动批改模型</b>：训练能理解作文内容并给出评分的NLP模型
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tione-func-item" onclick="toggleTioneFunc(this)">
+                        <div class="tione-func-header">
+                            <div>
+                                <div class="tione-func-name">📓 交互式建模（Notebook）</div>
+                                <div class="tione-func-brief">提供专业代码开发环境，内置多种训练框架，支持实时资源监控，适合AI教学与实验</div>
+                            </div>
+                            <span class="tione-func-arrow">▶</span>
+                        </div>
+                        <div class="tione-func-detail">
+                            <div class="tione-func-detail-text">
+                                交互式建模提供专业的代码开发环境Notebook，内置Python、R、TensorFlow、PyTorch等多种训练框架，配套开放套件Tikit，支持实时资源监控、生命周期脚本管理。高校AI课程可直接使用此环境进行教学，学生打开浏览器即可开始AI实验，无需本地配置环境。
+                                <div style="margin-top:8px; font-weight:600; font-size:12px; color:#667eea;">教育场景应用：</div>
+                                <div style="font-size:12px; color:#666; margin-top:4px; line-height:1.6;">
+                                    • <b>高校AI实验教学</b>：学生直接在Notebook环境完成深度学习作业，老师统一查看<br>
+                                    • <b>AI教育公司研发</b>：算法工程师在统一环境中开发，代码/模型/数据全托管<br>
+                                    • <b>AI夏令营/集训</b>：短期培训项目，快速为所有学员分配统一实验环境
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tione-func-item" onclick="toggleTioneFunc(this)">
+                        <div class="tione-func-header">
+                            <div>
+                                <div class="tione-func-name">🗃️ 模型管理</div>
+                                <div class="tione-func-brief">统一模型纳管与优化，支持平台训练模型与外部第三方模型，按标准模型包规范统一纳管</div>
+                            </div>
+                            <span class="tione-func-arrow">▶</span>
+                        </div>
+                        <div class="tione-func-detail">
+                            <div class="tione-func-detail-text">
+                                模型管理提供统一模型纳管与优化能力，模型仓库可管理平台训练模型与外部第三方模型，按标准模型包规范统一纳管。模型优化模块支持多框架模型推理加速，可显著提升模型推理性能。教育AI公司可将自研模型、开源教育模型、第三方模型统一纳管，并实现推理加速，降低线上服务成本。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tione-func-item" onclick="toggleTioneFunc(this)">
+                        <div class="tione-func-header">
+                            <div>
+                                <div class="tione-func-name">⚡ TI-ACC 加速</div>
+                                <div class="tione-func-brief">内置训练+推理全链路加速能力，可提升100%+性能，降低服务器成本</div>
+                            </div>
+                            <span class="tione-func-arrow">▶</span>
+                        </div>
+                        <div class="tione-func-detail">
+                            <div class="tione-func-detail-text">
+                                TI-ACC加速服务内置训练+推理全链路加速能力，训练加速支持计算优化、通信优化、并行训练、显存优化；推理加速支持通用模型转换、深层性能优化、低精度加速。可提升训练/推理性能100%+，大幅降低教育AI公司的服务器成本和训练时间。
+                                <div style="margin-top:8px; font-weight:600; font-size:12px; color:#667eea;">教育场景价值：</div>
+                                <div style="font-size:12px; color:#666; margin-top:4px; line-height:1.6;">
+                                    • <b>训练时间缩短</b>：教育大模型微调时间从3天缩短至1天内<br>
+                                    • <b>推理成本降低</b>：AI口语陪练推理延时降低，单用户服务成本降低50%<br>
+                                    • <b>支持更大模型</b>：显存优化支持在同等GPU上训练更大规模的教育模型
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tione-func-item" onclick="toggleTioneFunc(this)">
+                        <div class="tione-func-header">
+                            <div>
+                                <div class="tione-func-name">🚀 模型服务</div>
+                                <div class="tione-func-brief">提供自动化模型部署工具，无需人工配置环境，支持弹性伸缩，根据业务需求动态调整实例数量</div>
+                            </div>
+                            <span class="tione-func-arrow">▶</span>
+                        </div>
+                        <div class="tione-func-detail">
+                            <div class="tione-func-detail-text">
+                                模型服务模块提供自动化模型部署工具，无需人工配置环境、部署模型。支持弹性伸缩，可根据业务需求动态调整实例数量。教育AI公司的模型训练完成后，可直接通过此模块一键部署为API服务，无需DevOps团队介入，大幅降低AI模型上线门槛。
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tione-func-item" onclick="toggleTioneFunc(this)">
+                        <div class="tione-func-header">
+                            <div>
+                                <div class="tione-func-name">🧰 Tikit SDK 开发套件</div>
+                                <div class="tione-func-brief">提供Python SDK，覆盖数据上传下载、训练任务提交、模型注册等平台功能，支持本地IDE使用</div>
+                            </div>
+                            <span class="tione-func-arrow">▶</span>
+                        </div>
+                        <div class="tione-func-detail">
+                            <div class="tione-func-detail-text">
+                                Tikit SDK是TI-One提供的Python开发套件，覆盖数据上传下载、数据集使用、训练任务提交、资源组信息查询、模型注册等平台功能。可在平台Notebook或本地IDE环境中使用，让开发者用代码而非点击操作来完成所有平台功能，适合批量实验、CI/CD集成等高级用法。
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">教育应用场景</div>
+                <div class="edu-scene-list">
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🎓 高校AI课程教学</div>
+                        <div class="edu-scene-desc">交互式建模Notebook环境，学生打开浏览器即可开始AI实验，内置多种框架，老师统一管理和查看学生实验进度。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🤖 教育AI公司模型训练</div>
+                        <div class="edu-scene-desc">任务式建模+TI-ACC加速，支持教育大模型预训练/微调，训练性能提升100%+，GPU成本降低50%。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">📝 AI作业批改/口语评测模型开发</div>
+                        <div class="edu-scene-desc">数据中心提供标注工具+自动学习模块，教育公司可自主完成OCR批改、口语评测等专用模型的训练和部署。</div>
+                    </div>
+                    <div class="edu-scene-item">
+                        <div class="edu-scene-name">🔬 AI科研与竞赛</div>
+                        <div class="edu-scene-desc">资源组管理提供专属GPU资源池，支持多个科研项目并行训练，弹性伸缩适配业务波动，科研效率大幅提升。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section">
+                <div class="section-title">关键指标</div>
+                <div class="stats">
+                    <div class="stat-item">
+                        <div class="stat-number">100%+</div>
+                        <div class="stat-label">训练/推理性能提升</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">全流程</div>
+                        <div class="stat-label">数据→训练→推理</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">多框架</div>
+                        <div class="stat-label">TensorFlow/PyTorch等</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section" style="margin-bottom:0;">
+                <div class="section-title">教育领域客户案例</div>
+                <div style="margin-top:10px;">
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">🎓 高校AI学院 — AI实验教学平台</div>
+                                <div class="case-summary">使用交互式建模Notebook环境，学生打开浏览器即可开始AI实验，无需配置本地环境，教学效率提升50%。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section"><div class="case-detail-label">客户价值</div><div class="case-detail-text">学生实验环境配置时间从2小时缩短至5分钟，教学资源准备效率提升80%，学生AI实验完成率从70%提升至95%。</div></div>
+                        </div>
+                    </div>
+                    <div class="case-expandable" onclick="toggleCase(this)">
+                        <div class="case-toggle">
+                            <div class="case-toggle-left">
+                                <div style="font-size:13px; font-weight:600; color:#333;">🤖 AI教育创业公司 — 教育大模型微调</div>
+                                <div class="case-summary">使用任务式建模+TI-ACC加速，完成教育大模型微调，训练时间从3天缩短至1天，推理成本降低50%。</div>
+                            </div>
+                            <span class="case-toggle-arrow">▶</span>
+                        </div>
+                        <div class="case-detail">
+                            <div class="case-detail-section"><div class="case-detail-label">客户价值</div><div class="case-detail-text">模型迭代周期从2周缩短至3天，GPU训练成本降低50%，产品AI能力持续领先竞品，融资时技术壁垒更明显。</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // 音频播放控制
+        let currentAudio = null;
+        let currentBtn = null;
+
+        document.querySelectorAll('.voice-item').forEach(item => {
+            const audio = item.querySelector('audio');
+            const status = item.querySelector('.audio-status');
+            if (!audio || !status) return;
+
+            audio.addEventListener('canplaythrough', function onLoad() {
+                status.textContent = '✅ 已加载，点击播放';
+                status.className = 'audio-status loaded';
+                audio.removeEventListener('canplaythrough', onLoad);
+            }, { once: true });
+
+            audio.addEventListener('error', function onError() {
+                status.textContent = '⚠️ 音频文件未找到';
+                status.className = 'audio-status missing';
+                audio.removeEventListener('error', onError);
+            }, { once: true });
+
+            audio.load();
+        });
+
+        function togglePlay(btn, name) {
+            const item = btn.closest('.voice-item');
+            const audio = item ? item.querySelector('audio') : null;
+            const status = item ? item.querySelector('.audio-status') : null;
+            if (!audio) return;
+
+            if (currentAudio && currentAudio !== audio) {
+                currentAudio.pause();
+                if (currentBtn) { currentBtn.textContent = '▶'; currentBtn.classList.remove('playing'); }
+            }
+
+            if (audio.paused) {
+                audio.play().then(() => {
+                    btn.textContent = '⏸';
+                    btn.classList.add('playing');
+                    if (status) { status.textContent = '🔊 播放中...'; status.className = 'audio-status loaded'; }
+                    currentAudio = audio;
+                    currentBtn = btn;
+                }).catch(() => {
+                    if (status) { status.textContent = '⚠️ 无法播放，请检查音频文件'; status.className = 'audio-status missing'; }
+                });
+            } else {
+                audio.pause();
+                btn.textContent = '▶';
+                btn.classList.remove('playing');
+                if (status) { status.textContent = '⏸ 已暂停'; }
+                currentAudio = null;
+                currentBtn = null;
+            }
+        }
+
+        document.querySelectorAll('audio').forEach(a => {
+            a.addEventListener('ended', () => {
+                document.querySelectorAll('.play-btn').forEach(b => { b.textContent = '▶'; b.classList.remove('playing'); });
+                currentAudio = null;
+                currentBtn = null;
+            });
+        });
+
+        // 可展开案例（折叠时显示摘要）
+        function toggleCase(el) { el.classList.toggle('expanded'); }
+
+        // TI-One 功能模块展开/收起
+        function toggleTioneFunc(el) { el.classList.toggle('expanded'); }
+    </script>
+</body>
+</html>

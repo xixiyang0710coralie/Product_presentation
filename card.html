@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>腾讯云教育产品矩阵</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+        font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        padding: 40px 20px;
+    }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .header {
+        text-align: center;
+        color: white;
+        margin-bottom: 50px;
+    }
+    .header h1 { font-size: 32px; font-weight: 700; margin-bottom: 10px; }
+    .header p { font-size: 15px; opacity: 0.85; }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 24px;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 16px;
+        padding: 32px 28px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        position: relative;
+        overflow: hidden;
+    }
+    .product-card::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0;
+        width: 5px;
+        height: 100%;
+        border-radius: 16px 0 0 16px;
+    }
+    .product-card:nth-child(1)::before { background: #667eea; }
+    .product-card:nth-child(2)::before { background: #6366f1; }
+    .product-card:nth-child(3)::before { background: #f093fb; }
+    .product-card:nth-child(4)::before { background: #4facfe; }
+    .product-card:nth-child(5)::before { background: #43e97b; }
+    .product-card:nth-child(6)::before { background: #fa709a; }
+    .product-card:nth-child(7)::before { background: #fee140; }
+    .product-card:nth-child(8)::before { background: #00d4aa; }
+
+    .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 18px 50px rgba(0,0,0,0.2);
+    }
+
+    .product-icon {
+        font-size: 38px;
+        margin-bottom: 16px;
+    }
+    .product-name {
+        font-size: 20px;
+        font-weight: 700;
+        color: #1a1a2e;
+        margin-bottom: 10px;
+    }
+    .product-tag {
+        display: inline-block;
+        background: #f0f0f8;
+        color: #667eea;
+        font-size: 11px;
+        font-weight: 600;
+        padding: 3px 10px;
+        border-radius: 20px;
+        margin-bottom: 14px;
+    }
+    .product-definition {
+        font-size: 13px;
+        color: #999;
+        line-height: 1.7;
+        margin-bottom: 18px;
+    }
+    .product-highlights {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+    .highlight-tag {
+        background: #f8f9fe;
+        color: #555;
+        font-size: 11px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: 1px solid #eee;
+    }
+    .card-footer {
+        margin-top: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .view-detail {
+        font-size: 13px;
+        color: #667eea;
+        font-weight: 600;
+    }
+    .arrow-icon {
+        font-size: 16px;
+        color: #667eea;
+        transition: transform 0.2s;
+    }
+    .product-card:hover .arrow-icon {
+        transform: translateX(4px);
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>🎓 腾讯云教育产品矩阵</h1>
+        <p>点击产品卡片，查看详细介绍、教育场景解决方案与客户案例</p>
+    </div>
+
+    <div class="product-grid">
+
+        <!-- TRTC+ASR 一体化 -->
+        <div class="product-card" style="border-top:4px solid #667eea;" onclick="location.href='trtc_asr.html'">
+            <div class="product-icon">🎙️</div>
+            <div class="product-tag">TRTC全链路集成 · Voice Agent 首选</div>
+            <div class="product-name">TRTC + ASR 一体化</div>
+            <div class="product-definition">TRTC 全链路深度集成 ASR 语音识别，专为 Voice Agent、AI 口语陪练、远程课堂字幕设计，端到端延迟 &lt;300ms，一套 SDK 搞定音视频传输 + 语音识别。</div>
+            <div class="product-highlights">
+                <span class="highlight-tag">Voice Agent</span>
+                <span class="highlight-tag">AI口语陪练</span>
+                <span class="highlight-tag">远程课堂字幕</span>
+                <span class="highlight-tag">&lt;300ms 延迟</span>
+            </div>
+            <div class="card-footer">
+                <span class="view-detail">查看详情 →</span>
+            </div>
+        </div>
+
+        <!-- 混元大模型 -->
+        <div class="product-card" style="border-top:4px solid #6366f1;" onclick="location.href='hunyuan.html'">
+            <div class="product-icon">🧠</div>
+            <div class="product-tag">全链路自研 · 国产大模型旗舰</div>
+            <div class="product-name">混元大模型</div>
+            <div class="product-definition">腾讯全链路自研大模型，2024年9月混元Turbo获中文大模型SuperCLUE基准国内第一，多模态SuperCLUE-V同期国内第一，支持1B~万亿全尺寸矩阵。</div>
+            <div class="product-highlights">
+                <span class="highlight-tag">混元Turbo</span>
+                <span class="highlight-tag">万亿MoE</span>
+                <span class="highlight-tag">多模态</span>
+                <span class="highlight-tag">私有化部署</span>
+            </div>
+            <div class="card-footer">
+                <span class="view-detail">查看详情 →</span>
+            </div>
+        </div>
+
+        <!-- TTS -->
+        <div class="product-card" onclick="location.href='tts.html'">
+            <div class="product-icon">🔊</div>
+            <div class="product-tag">AI 语音 · 教育内容生产</div>
+            <div class="product-name">TTS 语音合成</div>
+            <div class="product-definition">将文本转化为拟人化语音，提供46个音色、11种情感，支持大模型音色，适用于教材朗读、AI口语陪练、听力素材制作等教育场景。</div>
+            <div class="product-highlights">
+                <span class="highlight-tag">教材朗读</span>
+                <span class="highlight-tag">AI陪练发音</span>
+                <span class="highlight-tag">听力素材</span>
+                <span class="highlight-tag">多语种教学</span>
+            </div>
+            <div class="card-footer">
+                <span class="view-detail">查看详情 →</span>
+            </div>
+        </div>
+
+        <!-- TRTC -->
+        <div class="product-card" onclick="location.href='trtc.html'">
+            <div class="product-icon">📹</div>
+            <div class="product-tag">实时互动 · 在线课堂</div>
+            <div class="product-name">TRTC 实时音视频</div>
+            <div class="product-definition">基于腾讯24年音视频技术积累，提供全球超低延时实时互动能力，支持小班课、大班课、1v1教学、AI课堂等全场景教育解决方案。</div>
+            <div class="product-highlights">
+                <span class="highlight-tag">小班课</span>
+                <span class="highlight-tag">大班课</span>
+                <span class="highlight-tag">1v1教学</span>
+                <span class="highlight-tag">AI课堂</span>
+            </div>
+            <div class="card-footer">
+                <span class="view-detail">查看详情 →</span>
+            </div>
+        </div>
+
+        <!-- ASR -->
+        <div class="product-card" onclick="location.href='asr.html'">
+            <div class="product-icon">📝</div>
+            <div class="product-tag">语音识别 · 课堂智能化</div>
+            <div class="product-name">ASR 语音识别</div>
+            <div class="product-definition">将语音精准转化为文字，支持中文、英文、中英文混合及27种方言，提供流式识别、录音文件识别、说话人分离等能力，助力课堂字幕、AI口语评测。</div>
+            <div class="product-highlights">
+                <span class="highlight-tag">课堂字幕</span>
+                <span class="highlight-tag">口语评测</span>
+                <span class="highlight-tag">课程转写</span>
+                <span class="highlight-tag">多语种识别</span>
+            </div>
+            <div class="card-footer">
+                <span class="view-detail">查看详情 →</span>
+            </div>
+        </div>
+
+        <!-- VOD -->
+        <div class="product-card" onclick="location.href='vod.html'">
+            <div class="product-icon">🎬</div>
+            <div class="product-tag">视频处理 · 课程托管</div>
+            <div class="product-name">VOD 云点播</div>
+            <div class="product-definition">提供音视频上传、存储、转码、加速、播放一体化服务，支持AI视频理解、版权保护、全球加速，为录播课程、直播回放提供完整解决方案。</div>
+            <div class="product-highlights">
+                <span class="highlight-tag">录播课程</span>
+                <span class="highlight-tag">直播回放</span>
+                <span class="highlight-tag">版权保护</span>
+                <span class="highlight-tag">全球加速</span>
+            </div>
+            <div class="card-footer">
+                <span class="view-detail">查看详情 →</span>
+            </div>
+        </div>
+
+        <!-- SMS -->
+        <div class="product-card" onclick="location.href='sms.html'">
+            <div class="product-icon">🌐</div>
+            <div class="product-tag">全球通信 · 教育通知</div>
+            <div class="product-name">Global SMS 海外短信</div>
+            <div class="product-definition">覆盖全球220+国家/地区的短信服务，支持验证码、通知短信、营销短信，为出海教育平台提供稳定可靠的全球通信能力。</div>
+            <div class="product-highlights">
+                <span class="highlight-tag">上课提醒</span>
+                <span class="highlight-tag">验证码</span>
+                <span class="highlight-tag">课程营销</span>
+                <span class="highlight-tag">全球覆盖</span>
+            </div>
+            <div class="card-footer">
+                <span class="view-detail">查看详情 →</span>
+            </div>
+        </div>
+
+        <!-- TI-One -->
+        <div class="product-card" onclick="location.href='tione.html'">
+            <div class="product-icon">🤖</div>
+            <div class="product-tag">AI 训练 · 教育模型定制</div>
+            <div class="product-name">TI-One 训练平台</div>
+            <div class="product-definition">一站式机器学习平台，支持Notebook、任务式建模、自动学习等多种开发模式，为教育机构提供AI模型训练、部署和管理能力，支持教育大模型定制。</div>
+            <div class="product-highlights">
+                <span class="highlight-tag">模型训练</span>
+                <span class="highlight-tag">Notebook</span>
+                <span class="highlight-tag">自动学习</span>
+                <span class="highlight-tag">模型部署</span>
+            </div>
+            <div class="card-footer">
+                <span class="view-detail">查看详情 →</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>

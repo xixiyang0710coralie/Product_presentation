@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ASR 语音识别 - 腾讯云教育产品详情</title>
+<style>
+    * { margin:0; padding:0; box-sizing: border-box; }
+    body { font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif; background: #f5f7fa; color: #333; line-height: 1.6; }
+    .header { background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; padding: 40px 20px; }
+    .header-inner { max-width: 1100px; margin: 0 auto; }
+    .back-link { color: rgba(255,255,255,0.8); font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; margin-bottom: 16px; }
+    .back-link:hover { color: white; }
+    .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .header .subtitle { font-size: 14px; opacity: 0.85; }
+
+    .container { max-width: 1100px; margin: 0 auto; padding: 30px 20px; }
+
+    .section { background: white; border-radius: 12px; padding: 28px; margin-bottom: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+    .section-title { font-size: 16px; font-weight: 700; color: #1a1a2e; margin-bottom: 16px; padding-left: 12px; border-left: 4px solid #4facfe; }
+
+    .pain-list { list-style: none; }
+    .pain-list li { padding: 10px 0; border-bottom: 1px solid #f0f0f0; display: flex; gap: 10px; align-items: flex-start; }
+    .pain-list li:last-child { border-bottom: none; }
+    .pain-icon { flex-shrink: 0; width: 22px; height: 22px; background: #fff0f0; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 11px; margin-top: 2px; }
+    .pain-text { font-size: 13px; color: #555; line-height: 1.7; }
+    .pain-text strong { color: #c0392b; }
+
+    .product-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .matrix-item { background: #f0f8ff; border-radius: 8px; padding: 14px; border-left: 3px solid #4facfe; }
+    .matrix-name { font-size: 13px; font-weight: 700; color: #333; margin-bottom: 4px; }
+    .matrix-desc { font-size: 12px; color: #666; line-height: 1.5; }
+
+    .scene-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .scene-tag { background: #f0f8ff; color: #4facfe; font-size: 12px; padding: 6px 14px; border-radius: 20px; font-weight: 500; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px; }
+    .stat-box { background: #f8f9fe; border-radius: 10px; padding: 18px; text-align: center; }
+    .stat-number { font-size: 26px; font-weight: 800; color: #4facfe; }
+    .stat-label { font-size: 12px; color: #888; margin-top: 4px; }
+
+    .case-expandable { border-bottom: 1px solid #f0f0f0; padding: 14px 0; cursor: pointer; }
+    .case-expandable:last-child { border-bottom: none; }
+    .case-toggle { display: flex; align-items: center; justify-content: space-between; }
+    .case-company { font-size: 14px; font-weight: 600; color: #333; }
+    .case-arrow { color: #4facfe; font-size: 12px; transition: transform 0.2s; }
+    .case-expandable.expanded .case-arrow { transform: rotate(90deg); }
+    .case-detail { max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; }
+    .case-expandable.expanded .case-detail { max-height: 800px; padding-top: 12px; }
+    .case-detail-row { margin-bottom: 8px; }
+    .case-detail-label { font-size: 11px; font-weight: 600; color: #4facfe; margin-bottom: 2px; }
+    .case-detail-text { font-size: 12px; color: #666; line-height: 1.6; }
+
+    .comp-table { width: 100%; border-collapse: collapse; margin: 12px 0 20px 0; font-size: 13px; }
+    .comp-table th { background: #f0f8ff; color: #333; font-weight: 600; padding: 10px 12px; text-align: center; border: 1px solid #e8e8e8; }
+    .comp-table td { padding: 9px 12px; text-align: center; border: 1px solid #e8e8e8; color: #555; }
+    .comp-table tr:nth-child(even) td { background: #fafbfc; }
+    .comp-table .highlight { background: #e8f8ef; color: #27ae60; font-weight: 700; }
+    .conclusion-box { background: #e8f8ef; border-radius: 8px; padding: 16px; margin-top: 16px; border-left: 4px solid #27ae60; }
+    .conclusion-text { font-size: 14px; color: #27ae60; font-weight: 600; line-height: 1.7; }
+</style>
+</head>
+<body>
+
+<div class="header">
+    <div class="header-inner">
+        <a class="back-link" href="index.html">← 返回产品矩阵</a>
+        <h1>📝 ASR 语音识别</h1>
+        <div class="subtitle">将语音精准转化为文字，为教育智能化提供底层AI语音能力</div>
+    </div>
+</div>
+
+<div class="container">
+
+    <div class="section">
+        <div class="section-title">产品定义</div>
+        <p style="font-size:14px; color:#555; line-height:1.8;">
+            <strong>ASR（Automatic Speech Recognition）</strong>是将语音精准转化为文字的PaaS服务。支持中文、英文、中英文混合识别及27种方言，提供<strong>流式识别、录音文件识别、实时识别、说话人分离、口语转书面语</strong>等全能力矩阵，助力教育场景课堂字幕、AI口语评测、课程自动转稿等应用。
+        </p>
+    </div>
+
+    <div class="section">
+        <div class="section-title">🎯 解决的教育痛点</div>
+        <ul class="pain-list">
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：课堂内容无法检索，学员复习效率低。</strong> 直播课、录播课均为音视频形式，学员无法快速定位知识点，复习效率低，完课率差。</div>
+            </li>
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：听障学员无法参与课堂，教育公平性不足。</strong> 缺乏实时字幕能力，听障学员和外语学习者无法有效参与在线课堂。</div>
+            </li>
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：AI口语评测识别准确率低，评分不公平。</strong> 学生口音、方言、专业术语识别率低，导致AI口语评测产品体验差，家长投诉。</div>
+            </li>
+            <li>
+                <div class="pain-icon">❌</div>
+                <div class="pain-text"><strong>痛点：人工质检覆盖率低（仅5%），教学质量无法保障。</strong> 教育平台大量课程/客服录音无法全量质检，教学质量监控存在盲区。</div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="section">
+        <div class="section-title">📦 产品矩阵</div>
+        <div class="product-matrix">
+            <div class="matrix-item"><div class="matrix-name">🎙️ 实时语音识别</div><div class="matrix-desc">流式识别，毫秒级返回结果，适用课堂实时字幕、AI口语陪练</div></div>
+            <div class="matrix-item"><div class="matrix-name">📂 录音文件识别</div><div class="matrix-desc">异步处理，支持极速版（&lt;5分钟出结果），适用课程转稿</div></div>
+            <div class="matrix-item"><div class="matrix-name">🎵 说话人分离</div><div class="matrix-desc">区分3-8人角色，适用课堂录音纪要、多人讨论记录</div></div>
+            <div class="matrix-item"><div class="matrix-name">✍️ 口语转书面语</div><div class="matrix-desc">将口语化表达转为书面语，适用AI课堂纪要自动生成</div></div>
+            <div class="matrix-item"><div class="matrix-name">🌏 中英文混合大模型</div><div class="matrix-desc">96层大模型，支持中英混说自动识别，适用双语教学场景</div></div>
+            <div class="matrix-item"><div class="matrix-name">🌐 15国语种混合识别</div><div class="matrix-desc">一个引擎识别15国语种，无需手动切换，适用国际学校</div></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">📚 教育应用场景</div>
+        <div class="scene-tags">
+            <span class="scene-tag">课堂实时字幕</span>
+            <span class="scene-tag">AI口语评测</span>
+            <span class="scene-tag">课程自动转稿</span>
+            <span class="scene-tag">听障学员无障碍</span>
+            <span class="scene-tag">课堂质量分析</span>
+            <span class="scene-tag">多人讨论纪要</span>
+            <span class="scene-tag">双语教学识别</span>
+            <span class="scene-tag">教学录音归档</span>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">📊 关键指标</div>
+        <div class="stats-grid">
+            <div class="stat-box"><div class="stat-number">99.9%</div><div class="stat-label">中文识别准确率</div></div>
+            <div class="stat-box"><div class="stat-number">27</div><div class="stat-label">支持方言数</div></div>
+            <div class="stat-box"><div class="stat-number">&lt;5min</div><div class="stat-label">1小时音频转写</div></div>
+            <div class="stat-box"><div class="stat-number">15</div><div class="stat-label">混合识别语种</div></div>
+            <div class="stat-box"><div class="stat-number">3-8人</div><div class="stat-label">说话人分离</div></div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="section-title">👥 教育领域标杆案例（点击展开详情）</div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">📱 小米录音机App — 课堂笔记场景</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">小米手机内置录音机是用户高频工具，课堂笔记、会议记录场景下，传统录音应用仅能录音播放，用户需回放整段录音才能找到关键信息，效率低下。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">16k_zh_en_sd 流式识别 + 说话人分离（角色分离准确率第一梯队），在保持与友商同等技术水平前提下，综合成本降低30%-40%。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值（教育关联）</div>
+                    <div class="case-detail-text">学生用小米手机录音课堂内容，录完自动生成文字纪要，按说话人区分"老师讲解"和"同学提问"，复习效率提升5倍+。教育场景性价比最优方案。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">📚 得到(Get笔记) — AI课堂/会议笔记</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">Get笔记是新一代AI笔记工具，需帮助用户记录课堂/会议内容，自动整理重点，用户来自不同地域，涉及多地口音、多场景噪音。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">迭代96层16k_zh_en中英混大模型，提升中文和英文专有名称识别效果，满足课堂笔记、会议记录等高要求场景，支持突发流量自动扩容。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值（教育关联）</div>
+                    <div class="case-detail-text">学生用Get笔记记录课堂，AI自动整理重点、生成摘要，支持中英文混合课堂（如双语教学、外教授课），笔记准确率99%+，复习效率大幅提升。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">🤖 互盾科技 — 录音转文字助手（无网课堂记录）</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">互盾科技"录音转文字助手App"核心功能是解决会议/课堂实时记录问题，但用户常在无网/弱网环境下使用（如教室、会议室地下室），传统在线识别无法工作。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">实时语音识别客户端离在线SDK，根据网络情况自动切换在线版/离线版，无网环境下仍可持续识别，网络恢复后自动同步结果。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值（教育关联）</div>
+                    <div class="case-detail-text">学生可在无网教室、地下室自习室等环境下记录课堂内容，识别可用性从60%提升至99%，课程记录不中断，学习数据不丢失。</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="case-expandable" onclick="toggleCase(this)">
+            <div class="case-toggle">
+                <span class="case-company">🌏 昆仑万维Linky — 15国语种混合识别（国际学校/多语种教育）</span>
+                <span class="case-arrow">▶</span>
+            </div>
+            <div class="case-detail">
+                <div class="case-detail-row">
+                    <div class="case-detail-label">项目背景</div>
+                    <div class="case-detail-text">Linky是AI虚拟角色产品，用户遍布全球多国，不同国家使用语种差异大，传统方案需提前选择语种引擎，产品体验差，国际学校多语种教学场景同理。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">解决方案</div>
+                    <div class="case-detail-text">跨境实时语音识别——15国语种混合大模型引擎，一个引擎完成15国语种自动识别，无需手动切换语种，支持国际学校多语种课堂自动转稿。</div>
+                </div>
+                <div class="case-detail-row">
+                    <div class="case-detail-label">客户价值（教育关联）</div>
+                    <div class="case-detail-text">国际学校/多语种教育机构，学生用任意语言发言均可被自动识别和转写，无需手动切换语种引擎，课堂智能化程度大幅提升，支持EMI（英文授课）等多语种教学场景。</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="section">
+        <div class="section-title">📊 竞品对比</div>
+
+        <p style="font-size:13px; color:#555; margin-bottom:14px;">WER（Word Error Rate，词错误率）<strong style="color:#c0392b;">越低越好</strong>，<span style="color:#27ae60; font-weight:700;">绿色标注</span>为腾讯云领先或优势项。</p>
+
+        <div style="overflow-x:auto; margin-bottom:20px;">
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th>对比维度</th>
+                        <th>腾讯云</th>
+                        <th>火山引擎</th>
+                        <th>阿里云</th>
+                        <th>谷歌</th>
+                        <th>微软</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left; font-weight:600;">中文普通话 WER</td>
+                        <td>7.06%</td>
+                        <td>7.66%</td>
+                        <td>11.21%</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left; font-weight:600;">英语 8 项平均 WER</td>
+                        <td class="highlight">4.14%</td>
+                        <td>7.13%</td>
+                        <td>4.38%</td>
+                        <td>10.18%</td>
+                        <td>21.50%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div style="background:#f8f9fe; border-radius:8px; padding:14px 18px; margin-bottom:20px;">
+            <div style="font-size:13px; font-weight:700; color:#333; margin-bottom:6px;">重口音对比（四川 / 陕西 / 广东 / 福建）</div>
+            <div style="font-size:13px; color:#27ae60; font-weight:700;">✅ 腾讯云在四大重口音场景全面领先</div>
+        </div>
+
+        <div style="overflow-x:auto; margin-bottom:20px;">
+            <div style="font-size:13px; font-weight:700; color:#333; margin-bottom:8px;">小语种 WER 对比（越低越好）</div>
+            <table class="comp-table">
+                <thead>
+                    <tr>
+                        <th>语种</th>
+                        <th>腾讯云</th>
+                        <th>火山引擎</th>
+                        <th>阿里云</th>
+                        <th>谷歌</th>
+                        <th>微软</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td style="text-align:left; font-weight:600;">日语</td>
+                        <td class="highlight">全场最低 WER</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left; font-weight:600;">泰语</td>
+                        <td class="highlight">全场最低 WER</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left; font-weight:600;">韩语</td>
+                        <td class="highlight">全场最低 WER</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                    <tr>
+                        <td style="text-align:left; font-weight:600;">马来语</td>
+                        <td class="highlight">全场最低 WER</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                        <td>—</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="conclusion-box">
+            <div class="conclusion-text">💡 核心结论：中文识别各家差距不大，小语种能力才是真正的选型依据。腾讯云在小语种 WER 上全面领先，是跨国教育、国际学校场景的最优选择。</div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function toggleCase(el) { el.classList.toggle('expanded'); }
+</script>
+</body>
+</html>
